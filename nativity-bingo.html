@@ -85,6 +85,24 @@ ul.features li::before{content:"✓";position:absolute;left:0;color:var(--evergr
 footer{text-align:center;font-size:13px;color:#8a7fa0;padding:28px 20px}
 .bundle-note{background:#f3edff;border-left:4px solid var(--gold);padding:12px 16px;border-radius:6px;
   font-size:15px;margin-bottom:22px}
+
+.more{margin-top:40px;border-top:1px solid #e8e1f2;padding-top:28px}
+.more h2{font-size:22px;color:var(--purple-dark);margin-bottom:6px;line-height:1.25}
+.more-sub{font-size:15px;color:#4b3d63;margin-bottom:16px}
+.more-list{list-style:none;display:grid;gap:12px;margin:0;padding:0}
+.more-list a{display:flex;gap:14px;align-items:center;text-decoration:none;background:#fff;border:1px solid #e8e1f2;border-radius:12px;padding:12px}
+.more-list a:hover,.more-list a:focus-visible{border-color:var(--purple);box-shadow:0 4px 14px rgba(59,31,110,.12)}
+.more-list img{width:72px;height:auto;border-radius:6px;flex:none}
+.more-body{flex:1;min-width:0}
+.more-title{display:block;font-weight:700;color:var(--purple-dark);font-size:16px;line-height:1.3}
+.more-desc{display:block;font-size:14px;color:#4b3d63;margin-top:2px}
+.more-price{font-weight:800;color:var(--purple-dark);font-size:17px;white-space:nowrap}
+.more-was{display:block;font-size:13px;font-weight:400;color:#888;text-decoration:line-through;text-align:right}
+.more-list li.best a{border:2px solid var(--gold);background:#fffaf0}
+.more-tag{display:inline-block;background:var(--cranberry);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:20px;margin-bottom:4px}
+.more-links{font-size:14px;margin-top:18px;color:#4b3d63}
+.more-links a{color:var(--purple);font-weight:600}
+@media (max-width:480px){.more-list a{display:grid;grid-template-columns:72px 1fr;column-gap:14px;row-gap:4px;align-items:start}.more-list img{grid-row:1 / span 2}.more-body{grid-column:2}.more-price{grid-column:2;display:flex;gap:8px;align-items:baseline}.more-was{display:inline;text-align:left}}
 </style>
 
 </head>
@@ -120,6 +138,19 @@ footer{text-align:center;font-size:13px;color:#8a7fa0;padding:28px 20px}
   <a class="buy-btn" href="https://biblequizdaily.gumroad.com/l/NativityBingo">Buy Now — Instant PDF Download</a>
 
   <p class="trust-line">Instant PDF download &middot; All original content &middot; Public-domain ASV Scripture</p>
+
+  <section class="more" aria-labelledby="more-h">
+    <h2 id="more-h">More Printable Christmas Bible Activities</h2>
+    <p class="more-sub">Get everything in one bundle and save, or add another printable to your Christmas lineup.</p>
+    <ul class="more-list">
+      <li class="best"><a href="/christmas-ministry-kit"><img src="/christmas-ministry-kit-thumb.jpg" alt="Christmas Ministry Kit bundle cover" width="200" height="283" loading="lazy" decoding="async"><span class="more-body"><span class="more-tag">Best value &middot; Save $4.96</span><span class="more-title">Christmas Ministry Kit (Bundle)</span><span class="more-desc">All 5 printable Nativity activities + a free 25-day Advent devotional</span></span><span class="more-price">$16.99<span class="more-was">$21.95</span></span></a></li>
+      <li><a href="/nativity-bible-quiz"><img src="/nativity-bible-quiz-thumb.jpg" alt="Nativity Bible Quiz printable cover" width="200" height="283" loading="lazy" decoding="async"><span class="more-body"><span class="more-title">Nativity Bible Quiz</span><span class="more-desc">Printable Christmas Bible trivia: 30 questions with answer key</span></span><span class="more-price">$3.99</span></a></li>
+      <li><a href="/christmas-bible-crossword"><img src="/christmas-bible-crossword-thumb.jpg" alt="Christmas Bible Crossword printable cover" width="200" height="283" loading="lazy" decoding="async"><span class="more-body"><span class="more-title">Christmas Bible Crossword</span><span class="more-desc">Printable Nativity crossword puzzles in 3 difficulty levels</span></span><span class="more-price">$4.99</span></a></li>
+      <li><a href="/christmas-scavenger-hunt"><img src="/christmas-scavenger-hunt-thumb.jpg" alt="Christmas Scavenger Hunt printable cover" width="200" height="283" loading="lazy" decoding="async"><span class="more-body"><span class="more-title">Christmas Scavenger Hunt</span><span class="more-desc">Printable Bible scavenger hunt: 20 Nativity verse clues</span></span><span class="more-price">$3.99</span></a></li>
+      <li><a href="/who-said-it-christmas-edition"><img src="/who-said-it-christmas-edition-thumb.jpg" alt="Who Said It? Christmas Edition printable cover" width="200" height="283" loading="lazy" decoding="async"><span class="more-body"><span class="more-title">Who Said It? Christmas Edition</span><span class="more-desc">Printable Nativity Bible quote cards: 25 “who said it?” cards</span></span><span class="more-price">$3.99</span></a></li>
+    </ul>
+    <p class="more-links">Looking for a free option? Try our <a href="/christmas-bible-quiz">free Christmas Bible quiz</a> or browse all <a href="/shop">Bible printables in the shop</a>.</p>
+  </section>
 </main>
 
 <footer>&copy; 2026 BibleQuizDaily.com</footer>
