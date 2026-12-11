@@ -5,6 +5,17 @@
     <link rel="canonical" href="https://www.biblequizdaily.com/quiz">
     <meta name="robots" content="noindex, follow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Old quiz links -> new on-page quiz pages (these 7 quizzes now play on their landing pages) -->
+    <script>
+    (function(){
+        var map={'genesis':'genesis-quiz','books-of-bible':'books-of-the-bible-quiz','books_of_bible':'books-of-the-bible-quiz','books-bible':'books-of-the-bible-quiz','moses':'moses-quiz','12-disciples':'12-disciples-quiz','miracles-of-jesus':'miracles-of-jesus-quiz','who-am-i':'who-am-i-bible-quiz','who-said-it':'who-said-it-bible-quiz'};
+        try{
+            var c=new URLSearchParams(window.location.search).get('category');
+            if(c&&Object.prototype.hasOwnProperty.call(map,c)){ window.location.replace('/'+map[c]); }
+        }catch(e){}
+    })();
+    </script>
+
     <title>Bible Quiz - Test Your Knowledge</title>
     <meta name="description" content="Take free Bible quizzes and test your knowledge of Scripture. Multiple categories available.">
     

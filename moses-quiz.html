@@ -176,6 +176,148 @@
         @media (max-width: 768px) { .intro-card h1 { font-size: 28px; } .quiz-stats { flex-direction: column; } } 100%{left:160%} } 50% { box-shadow: 0 6px 36px rgba(255,215,0,0.80); } }
         @media (max-width: 700px) { }
     </style>
+<script>document.documentElement.classList.add("js");</script>
+<style id="qa-css">
+        /* ON-PAGE QUESTIONS & ANSWERS */
+        .qa-list { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+        .qa-item { background: #f8f9ff; border: 1.5px solid #e4dff5; border-radius: 14px; padding: 20px 22px; }
+        .qa-q { font-size: 17px; font-weight: 700; color: var(--text-dark); line-height: 1.5; margin-bottom: 12px; }
+        .qa-q span { color: var(--primary); margin-right: 6px; }
+        .qa-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .qa-opt { font-family: inherit; text-align: left; background: white; border-radius: 10px; padding: 12px 14px; font-size: 15px; color: #3a3a4a; border: 2px solid #ece8f7; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; line-height: 1.4; }
+        .qa-opt b { color: var(--primary-dark); margin-right: 6px; }
+        .qa-opt:hover:not(:disabled) { border-color: var(--primary); transform: translateX(3px); }
+        .qa-opt:disabled { cursor: default; }
+        .qa-opt.correct { background: #51cf66; border-color: #51cf66; color: white; }
+        .qa-opt.incorrect { background: #ff6b6b; border-color: #ff6b6b; color: white; }
+        .qa-opt.correct b, .qa-opt.incorrect b { color: white; }
+        .qa-item.answered .qa-opt:not(.correct):not(.incorrect) { opacity: .55; }
+        .qa-ans { margin-top: 12px; padding: 14px 16px; background: #edfbef; border-left: 4px solid #51cf66; border-radius: 0 10px 10px 0; font-size: 15px; color: #2d3436; line-height: 1.6; }
+        .qa-item.wrong .qa-ans { background: #fff1f1; border-left-color: #ff6b6b; }
+        .qa-verdict { display: none; font-weight: 800; margin-right: 6px; }
+        .qa-item.right .qa-verdict.ok, .qa-item.wrong .qa-verdict.no { display: inline; }
+        .qa-verdict.ok { color: #166534; } .qa-verdict.no { color: #c0392b; }
+        .qa-ans strong { color: #166534; }
+        .qa-ref { display: block; margin-top: 6px; font-style: italic; color: var(--primary); font-weight: 600; font-size: 14px; }
+        .js .qa-item:not(.answered) .qa-ans { display: none; }
+
+        /* STICKY SCORE TRACKER */
+        .tracker { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 500; background: #2d1b69; color: white; border-radius: 30px; padding: 10px 20px; font-size: 14px; font-weight: 700; display: none; gap: 16px; align-items: center; box-shadow: 0 8px 28px rgba(0,0,0,.3); white-space: nowrap; }
+        .tracker.show { display: flex; }
+        .tracker .t-ok { color: #8ef0a0; } .tracker .t-no { color: #ffb0b0; }
+
+        /* RESULTS */
+        .results { display: none; margin-top: 30px; background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%); border: 2px solid #e4dff5; border-radius: 18px; padding: 30px 24px; text-align: center; }
+        .results.show { display: block; }
+        .score-circle { width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; box-shadow: 0 12px 32px rgba(102,126,234,.4); }
+        .score-pct { font-size: 46px; font-weight: 900; line-height: 1; }
+        .score-raw { font-size: 14px; font-weight: 700; opacity: .85; margin-top: 4px; }
+        .results h2 { font-family: 'Merriweather', serif; font-size: 26px; color: var(--text-dark); margin-bottom: 8px; }
+        .results-msg { font-size: 17px; color: var(--text-light); margin-bottom: 22px; }
+        .share-label { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+        .share-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 26px; }
+        .share-btn { font-family: inherit; border: none; cursor: pointer; color: white; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 24px; }
+        .share-fb { background: #1877F2; } .share-wa { background: #25D366; } .share-x { background: #111; } .share-copy { background: #6c5ce7; }
+        .next-quiz { display: flex; align-items: center; gap: 14px; text-align: left; text-decoration: none; background: white; border: 2px solid var(--primary); border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; }
+        .next-quiz:hover { background: #f4f2ff; }
+        .next-emoji { font-size: 34px; flex-shrink: 0; }
+        .next-label { font-size: 11px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: var(--primary); }
+        .next-title { font-family: 'Merriweather', serif; font-size: 17px; font-weight: 900; color: var(--text-dark); line-height: 1.3; }
+        .next-arrow { margin-left: auto; font-size: 22px; color: var(--primary); font-weight: 900; }
+        .retry-btn { font-family: inherit; background: none; border: 2px solid #b2bec3; color: var(--text-light); font-weight: 700; font-size: 15px; padding: 10px 22px; border-radius: 24px; cursor: pointer; margin-top: 6px; }
+        @media (max-width: 560px) { .esv-card .esv-img { width: 100% !important; height: 220px; } .esv-card .esv-img img { width: 100% !important; object-fit: contain !important; } }
+        @media (max-width: 768px) { .intro-card { padding: 26px 20px; } .intro-card h1 { font-size: 28px; } .quiz-stats { flex-direction: column; } .qa-opts { grid-template-columns: 1fr; } .results { padding: 24px 16px; } }
+    .ck-wrap { max-width: 860px; margin: 4px auto 52px; padding: 0 20px; }
+    .ck { display: block; text-decoration: none; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 0 0 #e8c650, 0 8px 32px rgba(59,31,110,.13); border: 1.5px solid #e8e2f4; transition: box-shadow .22s, transform .22s; }
+    .ck:hover { box-shadow: 0 2px 0 0 #e8c650, 0 16px 48px rgba(59,31,110,.2); transform: translateY(-2px); }
+    .ck-top { background: linear-gradient(135deg, #1e1250 0%, #2d1b69 55%, #4b2f86 100%); padding: 18px 24px 16px; display: flex; align-items: center; gap: 12px; }
+    .ck-emoji { font-size: 32px; flex-shrink: 0; }
+    .ck-pain { font-family: 'Merriweather', serif; font-size: 16px; font-weight: 900; color: white; line-height: 1.4; flex: 1; }
+    .ck-pain em { font-style: normal; color: #e8c650; }
+    .ck-bottom { display: flex; align-items: stretch; }
+    .ck-img-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 16px 20px; background: #faf8ff; border-right: 1.5px solid #e8e2f4; min-width: 130px; }
+    .ck-img-wrap img { width: 84px; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.25); display: block; }
+    .ck-solution { flex: 1; padding: 16px 16px 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .ck-label { font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #5a3e8a; }
+    .ck-list { display: flex; flex-direction: column; gap: 3px; }
+    .ck-item { font-size: 12px; color: #4a3a6a; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+    .ck-item::before { content: '✓'; color: #166534; font-weight: 900; font-size: 11px; flex-shrink: 0; }
+    .ck-cta-col { flex-shrink: 0; border-left: 1.5px solid #e8e2f4; padding: 16px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #faf8ff; min-width: 148px; text-align: center; }
+    .ck-save { font-size: 10px; font-weight: 900; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
+    .ck-price { display: flex; align-items: baseline; gap: 6px; }
+    .ck-was { font-size: 12px; color: #b0a8c0; text-decoration: line-through; font-weight: 600; }
+    .ck-now { font-family: 'Merriweather', serif; font-size: 34px; font-weight: 900; color: #2d1b69; line-height: 1; }
+    .ck-btn { display: block; width: 100%; background: linear-gradient(135deg, #5a3e8a, #2d1b69); color: white; font-size: 13px; font-weight: 900; padding: 11px 12px; border-radius: 9px; text-align: center; box-shadow: 0 4px 14px rgba(59,31,110,.3); transition: transform .2s; }
+    .ck:hover .ck-btn { transform: scale(1.03); }
+    .ck-fine { font-size: 10px; color: #9a8ab0; font-weight: 600; }
+    /* bigger version inside the results card */
+    .ck-results .ck-top { padding: 20px 24px 18px; }
+    .ck-results .ck-pain { font-size: 19px; }
+    .ck-results .ck-emoji { font-size: 38px; }
+    .ck-results .ck-img-wrap { min-width: 160px; padding: 20px; }
+    .ck-results .ck-img-wrap img { width: 120px; }
+    .ck-results .ck-label { font-size: 11px; }
+    .ck-results .ck-item { font-size: 14px; }
+    .ck-results .ck-now { font-size: 40px; }
+    .ck-results .ck-btn { font-size: 15px; padding: 14px 12px; }
+    @media(max-width:620px) { .ck-results .ck-img-wrap img { width: 150px; } .ck-results .ck-pain { font-size: 17px; } }
+    /* compact strip used between questions */
+    .ck-strip { display: flex; align-items: center; gap: 14px; text-decoration: none; background: linear-gradient(135deg, #1e1250 0%, #4b2f86 100%); border-radius: 14px; padding: 12px 16px; margin: 6px 0; box-shadow: 0 2px 0 0 #e8c650, 0 6px 20px rgba(59,31,110,.18); }
+    .ck-strip img { width: 52px; border-radius: 5px; box-shadow: 0 4px 12px rgba(0,0,0,.35); flex-shrink: 0; }
+    .ck-strip-text { flex: 1; min-width: 0; }
+    .ck-strip-title { font-family: 'Merriweather', serif; font-size: 15px; font-weight: 900; color: white; line-height: 1.3; }
+    .ck-strip-sub { font-size: 12px; color: #dcc8ff; font-weight: 600; margin-top: 2px; }
+    .ck-strip-btn { flex-shrink: 0; background: #FFD700; color: #2d1b69; font-size: 12px; font-weight: 900; padding: 8px 14px; border-radius: 20px; white-space: nowrap; }
+    @media(max-width:620px) {
+        .ck-top { padding: 14px 16px 12px; }
+        .ck-pain { font-size: 14px; }
+        .ck-bottom { flex-wrap: wrap; }
+        .ck-img-wrap { border-right: none; border-bottom: 1.5px solid #e8e2f4; width: 100%; padding: 14px 20px; }
+        .ck-cta-col { border-left: none; border-top: 1.5px solid #e8e2f4; width: 100%; padding: 14px 16px; }
+        .ck-strip { flex-wrap: wrap; }
+        .ck-strip-btn { width: 100%; text-align: center; }
+    }
+
+/* compact stats + mobile tightening (quiz-first layout) */
+.qa-list .ck-strip{margin:4px 0}
+.results .ck{text-align:left}
+@media(max-width:640px){
+ .container{margin-top:16px!important}
+ .intro-card{padding:20px!important}
+ .intro-card h1{font-size:24px!important;margin-bottom:10px!important}
+ .intro-card .subtitle{font-size:15px!important;margin-top:0!important;margin-bottom:6px!important}
+ .qa-item{padding:16px 14px}
+ .share-btn{flex:1 1 45%}
+}
+
+/* stats + topics as compact lists instead of tiles */
+.intro-card .quiz-stats{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:2px 0!important;margin:10px 0 14px!important;font-size:16px}
+.intro-card .quiz-stats .stat-item{background:none!important;padding:0!important;border-radius:0;display:inline-flex;align-items:baseline;gap:6px;text-align:left}
+.intro-card .quiz-stats .stat-item+.stat-item::before{content:"\00b7";margin:0 10px;color:#b2bec3;font-weight:900}
+.intro-card .quiz-stats .stat-number{font-size:16px!important;font-weight:800}
+.intro-card .quiz-stats .stat-label{font-size:15px!important}
+.topics-covered{background:none!important;padding:0!important;margin-top:12px!important}
+.topics-covered h2{font-size:18px!important;margin-bottom:6px!important}
+.topics-covered .topics-grid{display:block!important;columns:3;column-gap:24px;margin-top:4px!important}
+.topics-covered .topic-item{background:none!important;border-left:none!important;border-radius:0;padding:4px 0!important;font-size:15px;break-inside:avoid;font-weight:600}
+.topics-covered>p{margin-top:10px!important;font-size:15px!important;line-height:1.6!important}
+@media(max-width:640px){.topics-covered .topics-grid{columns:2;column-gap:14px}.topics-covered .topic-item{font-size:14px;padding:3px 0!important}.intro-card .quiz-stats{font-size:15px;gap:2px 16px!important}.intro-card .quiz-stats .stat-item+.stat-item::before{display:none}.intro-card>p,.intro-card p{font-size:15.5px!important;line-height:1.6!important;margin-bottom:8px!important}}
+
+</style>
+<style id="rq-css">
+.rq-card{max-width:900px;margin:22px auto;padding:0 20px}
+.rq-in{background:#fff;border-radius:16px;padding:18px 22px 10px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.rq-in h3{font-family:'Merriweather',serif;font-size:19px;color:#2d3436;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid #eef0f6}
+.ql-list{list-style:none;display:grid;grid-template-columns:1fr;gap:0 28px;margin:0;padding:0}
+@media(min-width:700px){.ql-list{grid-template-columns:repeat(2,1fr)}}
+.ql-item a{display:flex;align-items:center;gap:11px;padding:10px 6px;border-bottom:1px solid #e9edf1;text-decoration:none;color:#2d3436;border-radius:8px;transition:background .12s}
+.ql-item a:hover{background:#eef1ff}.ql-item a:hover .ql-title{color:#667eea}
+.ql-icon{font-size:20px;width:26px;text-align:center;flex-shrink:0}
+.ql-title{font-weight:700;font-size:15.5px;flex:1;min-width:0}
+.ql-go{color:#b2bec3;font-weight:900}
+footer li{margin-bottom:6px!important}
+@media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
+</style>
 </head>
 <body>
         <header>
@@ -194,40 +336,12 @@
                     </div>
                 </li>
                 <li><a href="free-resources">Free Downloads</a></li>
-                <li><a href="complete-easter-bundle">&#128423; Easter Products</a></li>
-                <li><a href="ultimate-easter-sunday-school-kit">Blog</a></li>
+                <li></li>
+                <li><a href="blog">Blog</a></li>
                 <li><a href="shop" class="nav-shop-btn">&#128722; Shop</a></li>
             </ul>
         </nav>
     </header>
-
-    <div style="max-width: 1200px; margin: 20px auto; padding: 0 20px;">
-        <div style="background: linear-gradient(135deg, #f0f3ff 0%, #fff 100%); border: 2px solid #c5cff8; border-radius: 16px; padding: 24px;">
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-                <span style="font-size: 28px;">🎯</span>
-                <h3 style="font-size: 20px; font-weight: 800; color: #2d3436; margin: 0;">More Free Bible Quizzes</h3>
-            </div>
-            
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;">
-                <a href="genesis-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">📖</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Genesis Quiz</span>
-                </a>
-                <a href="miracles-of-jesus-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">✨</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Miracles of Jesus</span>
-                </a>
-                <a href="parables-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">📚</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Parables Quiz</span>
-                </a>
-                <a href="anxiety-bible-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">🙏</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Anxiety Bible Quiz</span>
-                </a>
-            </div>
-        </div>
-    </div>
 
     <!-- CHRISTMAS MINISTRY KIT BANNER -->
         <style>
@@ -300,8 +414,30 @@
             </div>
           </a>
         </div>
+<style>
+/* compact Christmas kit banner on phones (keeps the quiz close to the top) */
+.xk-wrap{margin:14px auto 18px!important}
+@media(max-width:760px){
+ .xk-wrap{padding:0 14px!important;margin:12px auto 14px!important}
+ .xk-top{padding:11px 14px!important;gap:10px!important}
+ .xk-emoji{font-size:24px!important}
+ .xk-eyebrow{font-size:10px!important;margin-bottom:2px!important}
+ .xk-head{font-size:15px!important}
+ .xk-body{flex-direction:row!important}
+ .xk-img{border-bottom:none!important;border-right:1.5px solid #ece6f8!important;padding:10px!important}
+ .xk-img img{width:60px!important}
+ .xk-list{display:none!important}
+ .xk-cta{width:auto!important;flex:1;border-top:none!important;border-left:none!important;padding:10px 12px!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:6px 10px!important}
+ .xk-save{order:1;font-size:10px!important;padding:3px 9px!important}
+ .xk-was{order:2;font-size:12px!important}
+ .xk-now{order:3;font-size:26px!important}
+ .xk-btn{order:4;font-size:13px!important;padding:9px 8px!important}
+ .xk-fine{display:none!important}
+}
+</style>
 
-    <div class="container">
+
+<div class="container">
         <div class="intro-card">
             <h1>⚡ Moses Bible Quiz</h1>
             <p class="subtitle" style="font-size: 18px; color: #ff9800; font-weight: 600; margin-top: -10px; margin-bottom: 20px;">30 Free KJV Questions with Instant Answers | The Great Deliverer</p>
@@ -322,8 +458,6 @@
                 </div>
             </div>
 
-            <a href="quiz.html?category=moses" class="btn btn-primary">⚡ Start Moses Quiz</a>
-
             <div class="topics-covered">
                 <h2>🔥 What You'll Discover:</h2>
                 <div class="topics-grid">
@@ -342,8 +476,282 @@
                     <strong>Perfect for:</strong> Learning about Old Testament leadership, God's deliverance, and how God uses ordinary people for extraordinary purposes.
                 </p>
             </div>
+
+            <h2 id="quiz" style="font-family: 'Merriweather', serif; font-size: 26px; color: #2d3436; margin: 18px 0 6px;">Take the Moses Quiz</h2>
+            <p style="font-size: 16px; color: #636e72; line-height: 1.6; margin-bottom: 16px;">Tap an answer for each question. You&rsquo;ll see right away if you got it, with the verse to back it up. Answer all 30 to get your score.</p>
+            <div class="qa-list">
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>1.</span>Why did Moses&#x27; mother hide him as a baby?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He was sick</button><button type="button" class="qa-opt"><b>B</b>Pharaoh ordered all Hebrew baby boys to be killed</button><button type="button" class="qa-opt"><b>C</b>She wanted to protect him from wild animals</button><button type="button" class="qa-opt"><b>D</b>He was crying too much</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Pharaoh ordered all Hebrew baby boys to be killed</strong><br>Pharaoh commanded that every Hebrew baby boy be thrown into the Nile River.<span class="qa-ref">Exodus 1:22</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>2.</span>Where did Moses&#x27; mother hide him?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>In a cave</button><button type="button" class="qa-opt"><b>B</b>In a basket among the reeds</button><button type="button" class="qa-opt"><b>C</b>In a barn</button><button type="button" class="qa-opt"><b>D</b>Under the house</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) In a basket among the reeds</strong><br>Moses&#x27; mother placed him in a papyrus basket and put it among the reeds along the Nile.<span class="qa-ref">Exodus 2:3</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>3.</span>Who found baby Moses in the basket?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>An Egyptian servant</button><button type="button" class="qa-opt"><b>B</b>Pharaoh&#x27;s daughter</button><button type="button" class="qa-opt"><b>C</b>A Hebrew woman</button><button type="button" class="qa-opt"><b>D</b>Moses&#x27; sister</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Pharaoh&#x27;s daughter</strong><br>Pharaoh&#x27;s daughter went down to the Nile to bathe and discovered the basket with Moses.<span class="qa-ref">Exodus 2:5</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>4.</span>True or False: Moses grew up in Pharaoh&#x27;s palace.</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>True</button><button type="button" class="qa-opt"><b>B</b>False</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) True</strong><br>True. Pharaoh&#x27;s daughter adopted Moses and raised him as her own son in the palace.<span class="qa-ref">Exodus 2:10</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>5.</span>What was Moses doing when God spoke to him from the burning bush?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Praying</button><button type="button" class="qa-opt"><b>B</b>Tending his father-in-law&#x27;s flock</button><button type="button" class="qa-opt"><b>C</b>Building a house</button><button type="button" class="qa-opt"><b>D</b>Traveling to Egypt</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Tending his father-in-law&#x27;s flock</strong><br>Moses was tending the flock of Jethro, his father-in-law, when he saw the burning bush.<span class="qa-ref">Exodus 3:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>6.</span>What was special about the burning bush?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>It was very tall</button><button type="button" class="qa-opt"><b>B</b>It burned but was not consumed</button><button type="button" class="qa-opt"><b>C</b>It was golden</button><button type="button" class="qa-opt"><b>D</b>It talked</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) It burned but was not consumed</strong><br>The bush was on fire but did not burn up—this caught Moses&#x27; attention.<span class="qa-ref">Exodus 3:2</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>7.</span>What did God tell Moses to do before approaching the burning bush?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Bow down</button><button type="button" class="qa-opt"><b>B</b>Take off his sandals</button><button type="button" class="qa-opt"><b>C</b>Close his eyes</button><button type="button" class="qa-opt"><b>D</b>Bring an offering</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Take off his sandals</strong><br>God told Moses to take off his sandals because he was standing on holy ground.<span class="qa-ref">Exodus 3:5</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>8.</span>What did God command Moses to tell Pharaoh?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>&#x27;Build me a temple&#x27;</button><button type="button" class="qa-opt"><b>B</b>&#x27;Let my people go&#x27;</button><button type="button" class="qa-opt"><b>C</b>&#x27;Worship the true God&#x27;</button><button type="button" class="qa-opt"><b>D</b>&#x27;Stop being cruel&#x27;</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) &#x27;Let my people go&#x27;</strong><br>God commanded Moses to tell Pharaoh, &#x27;Let my people go, so that they may worship me.&#x27;<span class="qa-ref">Exodus 5:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>9.</span>How many plagues did God send on Egypt?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>7</button><button type="button" class="qa-opt"><b>B</b>10</button><button type="button" class="qa-opt"><b>C</b>12</button><button type="button" class="qa-opt"><b>D</b>15</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 10</strong><br>God sent ten plagues on Egypt to convince Pharaoh to let the Israelites go.<span class="qa-ref">Exodus 7-12</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>10.</span>What was the final plague that convinced Pharaoh to let the Israelites go?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Locusts</button><button type="button" class="qa-opt"><b>B</b>Darkness</button><button type="button" class="qa-opt"><b>C</b>Death of the firstborn</button><button type="button" class="qa-opt"><b>D</b>Hail</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Death of the firstborn</strong><br>The death of the firstborn was the tenth and final plague that broke Pharaoh&#x27;s will.<span class="qa-ref">Exodus 12:29-32</span></div>
+              </div>
+            <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
+              <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
+              <div class="ck-strip-text">
+                <div class="ck-strip-title">Running a Christmas Bible study or party?</div>
+                <div class="ck-strip-sub">5 printable Nativity activities + free Advent devotional &middot; $16.99</div>
+              </div>
+              <div class="ck-strip-btn">See the Kit &rarr;</div>
+            </a>
+
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>11.</span>What was the name of Moses&#x27; sister who watched over him as a baby?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Rachel</button><button type="button" class="qa-opt"><b>B</b>Leah</button><button type="button" class="qa-opt"><b>C</b>Miriam</button><button type="button" class="qa-opt"><b>D</b>Deborah</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Miriam</strong><br>Miriam, Moses&#x27; sister, watched the basket and later became a prophetess.<span class="qa-ref">Exodus 15:20</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>12.</span>What was the name of Moses&#x27; brother who helped him speak to Pharaoh?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Joshua</button><button type="button" class="qa-opt"><b>B</b>Aaron</button><button type="button" class="qa-opt"><b>C</b>Caleb</button><button type="button" class="qa-opt"><b>D</b>Hur</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Aaron</strong><br>God appointed Aaron, Moses&#x27; brother, to be his spokesman.<span class="qa-ref">Exodus 4:14</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>13.</span>Why did Moses flee Egypt as a young man?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He was exiled</button><button type="button" class="qa-opt"><b>B</b>He killed an Egyptian who was beating a Hebrew slave</button><button type="button" class="qa-opt"><b>C</b>He stole from Pharaoh</button><button type="button" class="qa-opt"><b>D</b>He wanted adventure</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) He killed an Egyptian who was beating a Hebrew slave</strong><br>Moses killed an Egyptian who was beating a Hebrew and fled when Pharaoh tried to kill him.<span class="qa-ref">Exodus 2:12</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>14.</span>Where did Moses flee to after leaving Egypt?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Canaan</button><button type="button" class="qa-opt"><b>B</b>Midian</button><button type="button" class="qa-opt"><b>C</b>Babylon</button><button type="button" class="qa-opt"><b>D</b>Jerusalem</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Midian</strong><br>Moses fled to Midian, where he met his wife and tended sheep for 40 years.<span class="qa-ref">Exodus 2:15</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>15.</span>Who was Moses&#x27; father-in-law?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Pharaoh</button><button type="button" class="qa-opt"><b>B</b>Jethro (also called Reuel)</button><button type="button" class="qa-opt"><b>C</b>Aaron</button><button type="button" class="qa-opt"><b>D</b>Joshua</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Jethro (also called Reuel)</strong><br>Jethro (also called Reuel) was a priest of Midian and Moses&#x27; father-in-law.<span class="qa-ref">Exodus 3:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>16.</span>What excuse did Moses give for not wanting to speak to Pharaoh?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He was too young</button><button type="button" class="qa-opt"><b>B</b>He was slow of speech and tongue</button><button type="button" class="qa-opt"><b>C</b>He was afraid</button><button type="button" class="qa-opt"><b>D</b>He didn&#x27;t know what to say</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) He was slow of speech and tongue</strong><br>Moses objected, saying he was slow of speech and tongue (possibly a speech impediment).<span class="qa-ref">Exodus 4:10</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>17.</span>What did Moses&#x27; staff turn into when he threw it on the ground?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A sword</button><button type="button" class="qa-opt"><b>B</b>A snake</button><button type="button" class="qa-opt"><b>C</b>Water</button><button type="button" class="qa-opt"><b>D</b>Fire</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) A snake</strong><br>When Moses threw his staff on the ground, it became a snake.<span class="qa-ref">Exodus 4:3</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>18.</span>What was the first plague God sent on Egypt?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Frogs</button><button type="button" class="qa-opt"><b>B</b>Water turned to blood</button><button type="button" class="qa-opt"><b>C</b>Locusts</button><button type="button" class="qa-opt"><b>D</b>Boils</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Water turned to blood</strong><br>The first plague turned all the water in Egypt to blood.<span class="qa-ref">Exodus 7:20</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>19.</span>What did the Israelites put on their doorframes to protect them from the final plague?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Oil</button><button type="button" class="qa-opt"><b>B</b>Water</button><button type="button" class="qa-opt"><b>C</b>The blood of a lamb</button><button type="button" class="qa-opt"><b>D</b>Ashes</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) The blood of a lamb</strong><br>The Israelites put lamb&#x27;s blood on the doorframes so the destroyer would pass over their homes.<span class="qa-ref">Exodus 12:7</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>20.</span>What body of water did Moses part for the Israelites to cross?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Jordan River</button><button type="button" class="qa-opt"><b>B</b>The Mediterranean Sea</button><button type="button" class="qa-opt"><b>C</b>The Red Sea</button><button type="button" class="qa-opt"><b>D</b>The Nile River</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) The Red Sea</strong><br>Moses stretched out his hand over the Red Sea, and God parted the waters.<span class="qa-ref">Exodus 14:21</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>21.</span>What happened to Pharaoh&#x27;s army when they chased the Israelites into the sea?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>They turned back</button><button type="button" class="qa-opt"><b>B</b>They drowned when the waters returned</button><button type="button" class="qa-opt"><b>C</b>They were struck by lightning</button><button type="button" class="qa-opt"><b>D</b>They surrendered</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) They drowned when the waters returned</strong><br>The waters flowed back and covered Pharaoh&#x27;s chariots and horsemen—the entire army.<span class="qa-ref">Exodus 14:28</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>22.</span>What did God provide for the Israelites to eat in the wilderness?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Fish</button><button type="button" class="qa-opt"><b>B</b>Manna</button><button type="button" class="qa-opt"><b>C</b>Grapes</button><button type="button" class="qa-opt"><b>D</b>Honey</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Manna</strong><br>God rained down bread from heaven called manna for the Israelites to eat.<span class="qa-ref">Exodus 16:4</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>23.</span>How did Moses get water from a rock in the desert?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He prayed and it appeared</button><button type="button" class="qa-opt"><b>B</b>He struck the rock with his staff</button><button type="button" class="qa-opt"><b>C</b>He dug a well</button><button type="button" class="qa-opt"><b>D</b>God made it rain</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) He struck the rock with his staff</strong><br>God told Moses to strike the rock at Horeb with his staff, and water came out.<span class="qa-ref">Exodus 17:6</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>24.</span>On what mountain did Moses receive the Ten Commandments?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Mount Nebo</button><button type="button" class="qa-opt"><b>B</b>Mount Sinai</button><button type="button" class="qa-opt"><b>C</b>Mount Carmel</button><button type="button" class="qa-opt"><b>D</b>Mount of Olives</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Mount Sinai</strong><br>God called Moses to the top of Mount Sinai and gave him the Ten Commandments.<span class="qa-ref">Exodus 19:20</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>25.</span>What were the Ten Commandments written on?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Papyrus scrolls</button><button type="button" class="qa-opt"><b>B</b>Two stone tablets</button><button type="button" class="qa-opt"><b>C</b>Clay tablets</button><button type="button" class="qa-opt"><b>D</b>Animal skins</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Two stone tablets</strong><br>God gave Moses two tablets of stone inscribed by the finger of God.<span class="qa-ref">Exodus 31:18</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>26.</span>What did the Israelites make and worship while Moses was on Mount Sinai?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A silver statue</button><button type="button" class="qa-opt"><b>B</b>A golden calf</button><button type="button" class="qa-opt"><b>C</b>An altar to Baal</button><button type="button" class="qa-opt"><b>D</b>A bronze serpent</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) A golden calf</strong><br>Aaron made a golden calf, and the people worshiped it, breaking the first commandment.<span class="qa-ref">Exodus 32:4</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>27.</span>What did Moses do when he saw the golden calf?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He prayed</button><button type="button" class="qa-opt"><b>B</b>He broke the stone tablets in anger</button><button type="button" class="qa-opt"><b>C</b>He left the camp</button><button type="button" class="qa-opt"><b>D</b>He cried</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) He broke the stone tablets in anger</strong><br>Moses&#x27; anger burned and he threw the tablets out of his hands, breaking them.<span class="qa-ref">Exodus 32:19</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>28.</span>How old was Moses when he died?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>100 years old</button><button type="button" class="qa-opt"><b>B</b>110 years old</button><button type="button" class="qa-opt"><b>C</b>120 years old</button><button type="button" class="qa-opt"><b>D</b>130 years old</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 120 years old</strong><br>Moses was a hundred and twenty years old when he died, yet his eyes were not weak.<span class="qa-ref">Deuteronomy 34:7</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>29.</span>Why was Moses not allowed to enter the Promised Land?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He was too old</button><button type="button" class="qa-opt"><b>B</b>He struck the rock in anger instead of speaking to it</button><button type="button" class="qa-opt"><b>C</b>He built the golden calf</button><button type="button" class="qa-opt"><b>D</b>He doubted God</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) He struck the rock in anger instead of speaking to it</strong><br>Moses struck the rock twice in anger instead of speaking to it as God commanded.<span class="qa-ref">Numbers 20:11-12</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>30.</span>From what mountain did Moses view the Promised Land before he died?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Mount Sinai</button><button type="button" class="qa-opt"><b>B</b>Mount Horeb</button><button type="button" class="qa-opt"><b>C</b>Mount Nebo</button><button type="button" class="qa-opt"><b>D</b>Mount Carmel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Mount Nebo</strong><br>Moses climbed Mount Nebo from the plains of Moab and God showed him the Promised Land.<span class="qa-ref">Deuteronomy 34:1</span></div>
+              </div>
+            </div>
+            <!-- RESULTS (shown after the last answer) -->
+            <div class="results" id="results" aria-live="polite">
+                <div class="score-circle">
+                    <div class="score-pct" id="scorePct">0%</div>
+                    <div class="score-raw" id="scoreRaw">0 / 30</div>
+                </div>
+                <h2>Quiz Complete!</h2>
+                <p class="results-msg" id="resultsMsg"></p>
+
+                <div class="share-label">Challenge your friends:</div>
+                <div class="share-row">
+                    <button class="share-btn share-fb" data-net="facebook">📘 Facebook</button>
+                    <button class="share-btn share-wa" data-net="whatsapp">💬 WhatsApp</button>
+                    <button class="share-btn share-x" data-net="x">✖ Post on X</button>
+                    <button class="share-btn share-copy" data-net="copy" id="copyBtn">🔗 Copy link</button>
+                </div>
+
+                <a href="books-of-the-bible-quiz" class="next-quiz" id="nextQuiz">
+                    <span class="next-emoji">📚</span>
+                    <span>
+                        <span class="next-label" style="display:block;">Up next</span>
+                        <span class="next-title" style="display:block;">Books of the Bible Quiz: 55 Questions</span>
+                    </span>
+                    <span class="next-arrow">&rarr;</span>
+                </a>
+
+                <div style="text-align: left; margin: 4px 0 6px;">
+                  <a href="christmas-ministry-kit" class="ck ck-results" aria-label="Christmas Ministry Kit Bundle">
+                    <div class="ck-top">
+                      <div class="ck-emoji">🎄</div>
+                      <div class="ck-pain">Hosting a Christmas party, class or <em>Bible study</em>?</div>
+                    </div>
+                    <div class="ck-bottom">
+                      <div class="ck-img-wrap">
+                        <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle: 5 printable Nativity Bible activities">
+                      </div>
+                      <div class="ck-solution">
+                        <div class="ck-label">Christmas Ministry Kit &mdash; print at home</div>
+                        <div class="ck-list">
+                          <div class="ck-item">Nativity Bingo &mdash; 50 cards + caller&rsquo;s card</div>
+                          <div class="ck-item">Christmas crossword &mdash; 3 difficulty levels</div>
+                          <div class="ck-item">Scavenger hunt &amp; &ldquo;Who Said It?&rdquo; cards</div>
+                          <div class="ck-item">Bonus: 25-day Advent devotional (free)</div>
+                        </div>
+                      </div>
+                      <div class="ck-cta-col">
+                        <div class="ck-save">SAVE 23%</div>
+                        <div class="ck-price">
+                          <div class="ck-was">$21.95</div>
+                          <div class="ck-now">$16.99</div>
+                        </div>
+                        <div class="ck-btn">Get the Christmas Kit &rarr;</div>
+                        <div class="ck-fine">&#9889; Instant download</div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+
+                <!-- AMAZON AFFILIATE: ESV STUDY BIBLE (from Books of the Bible page) -->
+                <div style="text-align: left; margin-top: 18px;">
+                    <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 12px; padding: 12px 16px; text-align: center; margin-bottom: 14px;">
+                        <p style="font-size: 13px; color: #856404; margin: 0; font-weight: 600;">
+                            <span style="font-size: 16px;">&#9888;&#65039;</span> <strong>AFFILIATE DISCLOSURE:</strong> As an Amazon Associate, BibleQuizDaily earns from qualifying purchases. This helps us keep all Bible quizzes 100% free!
+                        </p>
+                    </div>
+                    <div class="esv-card" style="background:white;border-radius:16px;box-shadow:0 2px 16px rgba(0,0,0,0.08);overflow:hidden;border:2px solid #e4dff5;display:flex;align-items:stretch;flex-wrap:wrap;margin-bottom:18px;">
+                        <div class="esv-img" style="position:relative;flex-shrink:0;width:200px;background:#ede8fa;overflow:hidden;min-height:160px;">
+                            <img id="esv-main-img" src="esv.jpg" alt="ESV Study Bible" style="width:200px;height:100%;min-height:160px;object-fit:cover;display:block;transition:opacity 0.25s ease;">
+                            <button onclick="esvPrev()" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;color:#5a3e8a;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;">&#8249;</button>
+                            <button onclick="esvNext()" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;color:#5a3e8a;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;">&#8250;</button>
+                        </div>
+                        <div style="flex:1;padding:20px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-width:0;">
+                            <div style="flex:1;min-width:180px;">
+                                <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#5a3e8a;margin-bottom:5px;">&#128214; Recommended Bible Resource</div>
+                                <div style="font-family:'Merriweather',serif;font-size:18px;font-weight:900;color:#1a1a1a;margin-bottom:4px;line-height:1.3;">ESV Study Bible</div>
+                                <div style="font-size:13px;color:#636e72;font-weight:600;margin-bottom:8px;">20,000 study notes &middot; 200+ full-colour maps &middot; 95 scholars</div>
+                                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                                    <span style="background:#ede8fa;color:#5a3e8a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">Deep Study Notes</span>
+                                    <span style="background:#ede8fa;color:#5a3e8a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">Charts &amp; Timelines</span>
+                                </div>
+                            </div>
+                            <div style="flex-shrink:0;text-align:center;">
+                                <a href="https://amzn.to/4bvYyk3" target="_blank" rel="noopener sponsored" style="display:inline-flex;align-items:center;gap:8px;background:#FF9900;color:white;padding:12px 22px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 4px 14px rgba(255,153,0,.35);">&#128722; View on Amazon</a>
+                                <div style="font-size:11px;color:#636e72;margin-top:6px;font-style:italic;">Supports our free quizzes &#10084;&#65039;</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                (function(){
+                    var imgs=['esv.jpg','esv1.jpg','esv2.jpg','esv3.jpg','esv4.jpg'];
+                    var cur=0;
+                    function upd(i){var el=document.getElementById('esv-main-img');el.style.opacity='0';setTimeout(function(){el.src=imgs[i];el.style.opacity='1';},200);cur=i;}
+                    window.esvNext=function(){upd((cur+1)%imgs.length);};
+                    window.esvPrev=function(){upd((cur-1+imgs.length)%imgs.length);};
+                })();
+                </script>
+
+
+                <button class="retry-btn" id="retryBtn">↻ Try again</button>
+            </div>
+
+
+
         </div>
     </div>
+
+    
+
+    <div class="rq-card"><div class="rq-in"><h3>More Free Bible Quizzes</h3><ul class="ql-list"><li class="ql-item"><a href="genesis-quiz"><span class="ql-icon">📖</span><span class="ql-title">Genesis Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="miracles-of-jesus-quiz"><span class="ql-icon">✨</span><span class="ql-title">Miracles of Jesus</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="parables-quiz"><span class="ql-icon">📚</span><span class="ql-title">Parables Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="anxiety-bible-quiz"><span class="ql-icon">🙏</span><span class="ql-title">Anxiety Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li></ul></div></div>
+
 
     <!-- SEO CONTENT SECTION -->
     <div style="max-width: 900px; margin: 60px auto 0; padding: 0 20px;">
@@ -418,7 +826,7 @@
             <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>What should I study to improve my score?</strong> Focus on Exodus chapters 1-20 and 32-34. Pay attention to the details—how many plagues were there? What did God provide to eat in the wilderness? What happened when Moses went up Mount Sinai? The more you read the actual text, the better you'll remember the stories.</p>
             
             <div style="text-align: center; margin-top: 40px;">
-                <a href="quiz.html?category=moses" class="btn btn-primary" style="display: inline-block; padding: 18px 45px; background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%); color: white; text-decoration: none; border-radius: 30px; font-size: 20px; font-weight: 700;">⚡ Start Moses Quiz</a>
+                <a href="#quiz" class="btn btn-primary" style="display: inline-block; padding: 18px 45px; background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%); color: white; text-decoration: none; border-radius: 30px; font-size: 20px; font-weight: 700;">⚡ Start Moses Quiz</a>
             </div>
         </div>
     </div>
@@ -465,6 +873,12 @@
         window.esvPrev=function(){upd((cur-1+imgs.length)%imgs.length);};
     })();
     </script>
+        <div class="tracker" id="tracker" aria-hidden="true">
+        <span><span id="tAnswered">0</span>/<span id="tTotal">30</span> answered</span>
+        <span class="t-ok">✓ <span id="tOk">0</span></span>
+        <span class="t-no">✗ <span id="tNo">0</span></span>
+    </div>
+
     <footer style="background: #2d3436; color: white; padding: 60px 24px 32px; margin-top: 80px;">
         <div style="max-width: 1400px; margin: 0 auto;">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
@@ -512,5 +926,96 @@
             </div>
         </div>
     </footer>
+<script>
+    (function () {
+        var QUIZ = { id: 'moses', name: 'Moses Quiz', url: 'https://www.biblequizdaily.com/moses-quiz' };
+        function track(ev, params) { try { if (typeof gtag !== 'undefined') gtag('event', ev, Object.assign({ quiz_category: QUIZ.id }, params || {})); } catch (e) {} }
+
+        var items = Array.prototype.slice.call(document.querySelectorAll('.qa-item'));
+        var total = items.length, answered = 0, score = 0;
+        var tracker = document.getElementById('tracker');
+        document.getElementById('tTotal').textContent = total;
+
+        function updateTracker() {
+            document.getElementById('tAnswered').textContent = answered;
+            document.getElementById('tOk').textContent = score;
+            document.getElementById('tNo').textContent = answered - score;
+            tracker.classList.toggle('show', answered > 0 && answered < total);
+        }
+
+        items.forEach(function (item, qi) {
+            var correct = parseInt(item.getAttribute('data-correct'), 10);
+            var opts = Array.prototype.slice.call(item.querySelectorAll('.qa-opt'));
+            opts.forEach(function (btn, oi) {
+                btn.addEventListener('click', function () {
+                    if (item.classList.contains('answered')) return;
+                    if (answered === 0) track('quiz_start', { quiz_name: QUIZ.name });
+                    item.classList.add('answered');
+                    opts.forEach(function (b) { b.disabled = true; });
+                    opts[correct].classList.add('correct');
+                    if (oi === correct) { score++; item.classList.add('right'); }
+                    else { btn.classList.add('incorrect'); item.classList.add('wrong'); }
+                    answered++;
+                    updateTracker();
+                    if (answered === total) showResults();
+                });
+            });
+        });
+
+        function message(p) {
+            var M = ["Outstanding! You have excellent Bible knowledge! 🌟", "Great job! You know your Scripture well! 📖", "Good work! A few details slipped past you. 📖", "Not bad! Keep studying and try again. 📚", "Keep studying! God's Word is a treasure worth searching. 💎"];
+            if (p >= 90) return M[0];
+            if (p >= 75) return M[1];
+            if (p >= 60) return M[2];
+            if (p >= 40) return M[3];
+            return M[4];
+        }
+
+        var lastPct = 0;
+        function showResults() {
+            lastPct = Math.round(score / total * 100);
+            document.getElementById('scorePct').textContent = lastPct + '%';
+            document.getElementById('scoreRaw').textContent = score + ' / ' + total;
+            document.getElementById('resultsMsg').textContent = message(lastPct);
+            var r = document.getElementById('results');
+            r.classList.add('show');
+            setTimeout(function () { r.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
+            track('quiz_complete', { score: lastPct, correct_answers: score, total_questions: total });
+        }
+
+        function shareText() { return 'I scored ' + lastPct + '% on the ' + QUIZ.name + ' at BibleQuizDaily! Can you beat me? 📖'; }
+        document.querySelectorAll('.share-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var net = b.getAttribute('data-net'), u = encodeURIComponent(QUIZ.url), t = encodeURIComponent(shareText());
+                track('share', { method: net, score: lastPct });
+                if (net === 'facebook') window.open('https://www.facebook.com/sharer/sharer.php?u=' + u, '_blank');
+                else if (net === 'whatsapp') window.open('https://wa.me/?text=' + t + '%20' + u, '_blank');
+                else if (net === 'x') window.open('https://twitter.com/intent/tweet?text=' + t + '&url=' + u, '_blank');
+                else if (net === 'copy') {
+                    var done = function () { b.textContent = '✓ Link copied'; setTimeout(function () { b.textContent = '🔗 Copy link'; }, 2000); };
+                    if (navigator.clipboard) navigator.clipboard.writeText(shareText() + ' ' + QUIZ.url).then(done, function () { window.prompt('Copy this link:', QUIZ.url); });
+                    else window.prompt('Copy this link:', QUIZ.url);
+                }
+            });
+        });
+
+        document.getElementById('nextQuiz').addEventListener('click', function () { track('next_quiz_click', { next: this.getAttribute('href') }); });
+        document.querySelectorAll('a[href="christmas-ministry-kit"]').forEach(function (a) {
+            a.addEventListener('click', function () { track('banner_click', { product: 'christmas-ministry-kit' }); });
+        });
+
+        document.getElementById('retryBtn').addEventListener('click', function () {
+            items.forEach(function (item) {
+                item.classList.remove('answered', 'right', 'wrong');
+                item.querySelectorAll('.qa-opt').forEach(function (b) { b.disabled = false; b.classList.remove('correct', 'incorrect'); });
+            });
+            answered = 0; score = 0; updateTracker();
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+            track('quiz_retry');
+        });
+    })();
+(function(){function sw(id,t){document.getElementById(id).src=t.src;t.parentElement.querySelectorAll('img').forEach(function(x){x.style.border='2px solid transparent'});t.style.border='2px solid #667eea';}window.changeFlashCardImage=function(t){sw('flashCardImage',t)};window.changeBibleGuideImage=function(t){sw('bibleGuideImage',t)};})();
+</script>
 </body>
 </html>

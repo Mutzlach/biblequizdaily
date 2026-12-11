@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <link rel="canonical" href="https://www.biblequizdaily.com/books-of-the-bible-quiz">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Books of the Bible Quiz: 50 Free Questions — Can You Name All 66? (KJV)</title>
-    <meta name="description" content="How many of the 66 books can you name? Take this free KJV quiz covering book order, Old and New Testament categories, authors and key facts. 50 questions, instant answers, no signup needed.">
+    <title>Books of the Bible Quiz: 55 Free Questions — Can You Name All 66? (KJV)</title>
+    <meta name="description" content="How many of the 66 books can you name? Take this free KJV quiz covering book order, Old and New Testament categories, authors and key facts. 55 questions, instant answers, no signup needed.">
     <meta name="keywords" content="books of the bible quiz, 66 books quiz, old testament books quiz, new testament books quiz, bible books in order, name all books of bible, biblical books test">
         <meta property="og:url" content="https://www.biblequizdaily.com/books-of-the-bible-quiz">
-<meta property="og:title" content="📚 Books of the Bible Quiz - 50 Questions">
-    <meta property="og:description" content="Can you name all 66 books of the Bible? Test your knowledge with 50 questions covering book names, order, categories, and authors from Genesis to Revelation!">
+<meta property="og:title" content="📚 Books of the Bible Quiz - 55 Questions">
+    <meta property="og:description" content="Can you name all 66 books of the Bible? Test your knowledge with 55 questions covering book names, order, categories, and authors from Genesis to Revelation!">
     <meta name="p:domain_verify" content="ff2dce6f2aa45e6f2689b853350c789a"/>
     
     <!-- Google Analytics -->
@@ -26,7 +26,7 @@
     {
       "@context": "https://schema.org",
       "@type": "LearningResource",
-      "name": "Books of the Bible Quiz - 50 Free Questions on All 66 Books",
+      "name": "Books of the Bible Quiz - 55 Free Questions on All 66 Books",
       "description": "Comprehensive quiz testing knowledge of all 66 books of the Bible including names, order, categories, and authors. Three difficulty levels from beginner to expert.",
       "url": "https://www.biblequizdaily.com/books-of-the-bible-quiz",
       "learningResourceType": "Quiz",
@@ -83,7 +83,7 @@
           "name": "How many questions are in this quiz?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "This quiz contains 50 multiple-choice questions divided into three difficulty levels: Easy (1-15), Medium (16-35), and Hard (36-50)."
+            "text": "This quiz contains 55 multiple-choice questions divided into three difficulty levels: Easy (1-15), Medium (16-35), and Hard (36-55)."
           }
         },
         {
@@ -107,7 +107,7 @@
           "name": "How long does the quiz take?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most people complete all 50 questions in 15-20 minutes. Each question appears one at a time with immediate feedback."
+            "text": "Most people complete all 55 questions in 15-20 minutes. Each question appears one at a time with immediate feedback."
           }
         },
         {
@@ -160,6 +160,148 @@
         @media (max-width: 900px) {
         }
     </style>
+<script>document.documentElement.classList.add("js");</script>
+<style id="qa-css">
+        /* ON-PAGE QUESTIONS & ANSWERS */
+        .qa-list { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+        .qa-item { background: #f8f9ff; border: 1.5px solid #e4dff5; border-radius: 14px; padding: 20px 22px; }
+        .qa-q { font-size: 17px; font-weight: 700; color: var(--text-dark); line-height: 1.5; margin-bottom: 12px; }
+        .qa-q span { color: var(--primary); margin-right: 6px; }
+        .qa-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .qa-opt { font-family: inherit; text-align: left; background: white; border-radius: 10px; padding: 12px 14px; font-size: 15px; color: #3a3a4a; border: 2px solid #ece8f7; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; line-height: 1.4; }
+        .qa-opt b { color: var(--primary-dark); margin-right: 6px; }
+        .qa-opt:hover:not(:disabled) { border-color: var(--primary); transform: translateX(3px); }
+        .qa-opt:disabled { cursor: default; }
+        .qa-opt.correct { background: #51cf66; border-color: #51cf66; color: white; }
+        .qa-opt.incorrect { background: #ff6b6b; border-color: #ff6b6b; color: white; }
+        .qa-opt.correct b, .qa-opt.incorrect b { color: white; }
+        .qa-item.answered .qa-opt:not(.correct):not(.incorrect) { opacity: .55; }
+        .qa-ans { margin-top: 12px; padding: 14px 16px; background: #edfbef; border-left: 4px solid #51cf66; border-radius: 0 10px 10px 0; font-size: 15px; color: #2d3436; line-height: 1.6; }
+        .qa-item.wrong .qa-ans { background: #fff1f1; border-left-color: #ff6b6b; }
+        .qa-verdict { display: none; font-weight: 800; margin-right: 6px; }
+        .qa-item.right .qa-verdict.ok, .qa-item.wrong .qa-verdict.no { display: inline; }
+        .qa-verdict.ok { color: #166534; } .qa-verdict.no { color: #c0392b; }
+        .qa-ans strong { color: #166534; }
+        .qa-ref { display: block; margin-top: 6px; font-style: italic; color: var(--primary); font-weight: 600; font-size: 14px; }
+        .js .qa-item:not(.answered) .qa-ans { display: none; }
+
+        /* STICKY SCORE TRACKER */
+        .tracker { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 500; background: #2d1b69; color: white; border-radius: 30px; padding: 10px 20px; font-size: 14px; font-weight: 700; display: none; gap: 16px; align-items: center; box-shadow: 0 8px 28px rgba(0,0,0,.3); white-space: nowrap; }
+        .tracker.show { display: flex; }
+        .tracker .t-ok { color: #8ef0a0; } .tracker .t-no { color: #ffb0b0; }
+
+        /* RESULTS */
+        .results { display: none; margin-top: 30px; background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%); border: 2px solid #e4dff5; border-radius: 18px; padding: 30px 24px; text-align: center; }
+        .results.show { display: block; }
+        .score-circle { width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; box-shadow: 0 12px 32px rgba(102,126,234,.4); }
+        .score-pct { font-size: 46px; font-weight: 900; line-height: 1; }
+        .score-raw { font-size: 14px; font-weight: 700; opacity: .85; margin-top: 4px; }
+        .results h2 { font-family: 'Merriweather', serif; font-size: 26px; color: var(--text-dark); margin-bottom: 8px; }
+        .results-msg { font-size: 17px; color: var(--text-light); margin-bottom: 22px; }
+        .share-label { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+        .share-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 26px; }
+        .share-btn { font-family: inherit; border: none; cursor: pointer; color: white; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 24px; }
+        .share-fb { background: #1877F2; } .share-wa { background: #25D366; } .share-x { background: #111; } .share-copy { background: #6c5ce7; }
+        .next-quiz { display: flex; align-items: center; gap: 14px; text-align: left; text-decoration: none; background: white; border: 2px solid var(--primary); border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; }
+        .next-quiz:hover { background: #f4f2ff; }
+        .next-emoji { font-size: 34px; flex-shrink: 0; }
+        .next-label { font-size: 11px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: var(--primary); }
+        .next-title { font-family: 'Merriweather', serif; font-size: 17px; font-weight: 900; color: var(--text-dark); line-height: 1.3; }
+        .next-arrow { margin-left: auto; font-size: 22px; color: var(--primary); font-weight: 900; }
+        .retry-btn { font-family: inherit; background: none; border: 2px solid #b2bec3; color: var(--text-light); font-weight: 700; font-size: 15px; padding: 10px 22px; border-radius: 24px; cursor: pointer; margin-top: 6px; }
+        @media (max-width: 560px) { .esv-card .esv-img { width: 100% !important; height: 220px; } .esv-card .esv-img img { width: 100% !important; object-fit: contain !important; } }
+        @media (max-width: 768px) { .intro-card { padding: 26px 20px; } .intro-card h1 { font-size: 28px; } .quiz-stats { flex-direction: column; } .qa-opts { grid-template-columns: 1fr; } .results { padding: 24px 16px; } }
+    .ck-wrap { max-width: 860px; margin: 4px auto 52px; padding: 0 20px; }
+    .ck { display: block; text-decoration: none; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 0 0 #e8c650, 0 8px 32px rgba(59,31,110,.13); border: 1.5px solid #e8e2f4; transition: box-shadow .22s, transform .22s; }
+    .ck:hover { box-shadow: 0 2px 0 0 #e8c650, 0 16px 48px rgba(59,31,110,.2); transform: translateY(-2px); }
+    .ck-top { background: linear-gradient(135deg, #1e1250 0%, #2d1b69 55%, #4b2f86 100%); padding: 18px 24px 16px; display: flex; align-items: center; gap: 12px; }
+    .ck-emoji { font-size: 32px; flex-shrink: 0; }
+    .ck-pain { font-family: 'Merriweather', serif; font-size: 16px; font-weight: 900; color: white; line-height: 1.4; flex: 1; }
+    .ck-pain em { font-style: normal; color: #e8c650; }
+    .ck-bottom { display: flex; align-items: stretch; }
+    .ck-img-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 16px 20px; background: #faf8ff; border-right: 1.5px solid #e8e2f4; min-width: 130px; }
+    .ck-img-wrap img { width: 84px; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.25); display: block; }
+    .ck-solution { flex: 1; padding: 16px 16px 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .ck-label { font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #5a3e8a; }
+    .ck-list { display: flex; flex-direction: column; gap: 3px; }
+    .ck-item { font-size: 12px; color: #4a3a6a; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+    .ck-item::before { content: '✓'; color: #166534; font-weight: 900; font-size: 11px; flex-shrink: 0; }
+    .ck-cta-col { flex-shrink: 0; border-left: 1.5px solid #e8e2f4; padding: 16px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #faf8ff; min-width: 148px; text-align: center; }
+    .ck-save { font-size: 10px; font-weight: 900; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
+    .ck-price { display: flex; align-items: baseline; gap: 6px; }
+    .ck-was { font-size: 12px; color: #b0a8c0; text-decoration: line-through; font-weight: 600; }
+    .ck-now { font-family: 'Merriweather', serif; font-size: 34px; font-weight: 900; color: #2d1b69; line-height: 1; }
+    .ck-btn { display: block; width: 100%; background: linear-gradient(135deg, #5a3e8a, #2d1b69); color: white; font-size: 13px; font-weight: 900; padding: 11px 12px; border-radius: 9px; text-align: center; box-shadow: 0 4px 14px rgba(59,31,110,.3); transition: transform .2s; }
+    .ck:hover .ck-btn { transform: scale(1.03); }
+    .ck-fine { font-size: 10px; color: #9a8ab0; font-weight: 600; }
+    /* bigger version inside the results card */
+    .ck-results .ck-top { padding: 20px 24px 18px; }
+    .ck-results .ck-pain { font-size: 19px; }
+    .ck-results .ck-emoji { font-size: 38px; }
+    .ck-results .ck-img-wrap { min-width: 160px; padding: 20px; }
+    .ck-results .ck-img-wrap img { width: 120px; }
+    .ck-results .ck-label { font-size: 11px; }
+    .ck-results .ck-item { font-size: 14px; }
+    .ck-results .ck-now { font-size: 40px; }
+    .ck-results .ck-btn { font-size: 15px; padding: 14px 12px; }
+    @media(max-width:620px) { .ck-results .ck-img-wrap img { width: 150px; } .ck-results .ck-pain { font-size: 17px; } }
+    /* compact strip used between questions */
+    .ck-strip { display: flex; align-items: center; gap: 14px; text-decoration: none; background: linear-gradient(135deg, #1e1250 0%, #4b2f86 100%); border-radius: 14px; padding: 12px 16px; margin: 6px 0; box-shadow: 0 2px 0 0 #e8c650, 0 6px 20px rgba(59,31,110,.18); }
+    .ck-strip img { width: 52px; border-radius: 5px; box-shadow: 0 4px 12px rgba(0,0,0,.35); flex-shrink: 0; }
+    .ck-strip-text { flex: 1; min-width: 0; }
+    .ck-strip-title { font-family: 'Merriweather', serif; font-size: 15px; font-weight: 900; color: white; line-height: 1.3; }
+    .ck-strip-sub { font-size: 12px; color: #dcc8ff; font-weight: 600; margin-top: 2px; }
+    .ck-strip-btn { flex-shrink: 0; background: #FFD700; color: #2d1b69; font-size: 12px; font-weight: 900; padding: 8px 14px; border-radius: 20px; white-space: nowrap; }
+    @media(max-width:620px) {
+        .ck-top { padding: 14px 16px 12px; }
+        .ck-pain { font-size: 14px; }
+        .ck-bottom { flex-wrap: wrap; }
+        .ck-img-wrap { border-right: none; border-bottom: 1.5px solid #e8e2f4; width: 100%; padding: 14px 20px; }
+        .ck-cta-col { border-left: none; border-top: 1.5px solid #e8e2f4; width: 100%; padding: 14px 16px; }
+        .ck-strip { flex-wrap: wrap; }
+        .ck-strip-btn { width: 100%; text-align: center; }
+    }
+
+/* compact stats + mobile tightening (quiz-first layout) */
+.qa-list .ck-strip{margin:4px 0}
+.results .ck{text-align:left}
+@media(max-width:640px){
+ .container{margin-top:16px!important}
+ .intro-card{padding:20px!important}
+ .intro-card h1{font-size:24px!important;margin-bottom:10px!important}
+ .intro-card .subtitle{font-size:15px!important;margin-top:0!important;margin-bottom:6px!important}
+ .qa-item{padding:16px 14px}
+ .share-btn{flex:1 1 45%}
+}
+
+/* stats + topics as compact lists instead of tiles */
+.intro-card .quiz-stats{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:2px 0!important;margin:10px 0 14px!important;font-size:16px}
+.intro-card .quiz-stats .stat-item{background:none!important;padding:0!important;border-radius:0;display:inline-flex;align-items:baseline;gap:6px;text-align:left}
+.intro-card .quiz-stats .stat-item+.stat-item::before{content:"\00b7";margin:0 10px;color:#b2bec3;font-weight:900}
+.intro-card .quiz-stats .stat-number{font-size:16px!important;font-weight:800}
+.intro-card .quiz-stats .stat-label{font-size:15px!important}
+.topics-covered{background:none!important;padding:0!important;margin-top:12px!important}
+.topics-covered h2{font-size:18px!important;margin-bottom:6px!important}
+.topics-covered .topics-grid{display:block!important;columns:3;column-gap:24px;margin-top:4px!important}
+.topics-covered .topic-item{background:none!important;border-left:none!important;border-radius:0;padding:4px 0!important;font-size:15px;break-inside:avoid;font-weight:600}
+.topics-covered>p{margin-top:10px!important;font-size:15px!important;line-height:1.6!important}
+@media(max-width:640px){.topics-covered .topics-grid{columns:2;column-gap:14px}.topics-covered .topic-item{font-size:14px;padding:3px 0!important}.intro-card .quiz-stats{font-size:15px;gap:2px 16px!important}.intro-card .quiz-stats .stat-item+.stat-item::before{display:none}.intro-card>p,.intro-card p{font-size:15.5px!important;line-height:1.6!important;margin-bottom:8px!important}}
+
+</style>
+<style id="rq-css">
+.rq-card{max-width:900px;margin:22px auto;padding:0 20px}
+.rq-in{background:#fff;border-radius:16px;padding:18px 22px 10px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.rq-in h3{font-family:'Merriweather',serif;font-size:19px;color:#2d3436;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid #eef0f6}
+.ql-list{list-style:none;display:grid;grid-template-columns:1fr;gap:0 28px;margin:0;padding:0}
+@media(min-width:700px){.ql-list{grid-template-columns:repeat(2,1fr)}}
+.ql-item a{display:flex;align-items:center;gap:11px;padding:10px 6px;border-bottom:1px solid #e9edf1;text-decoration:none;color:#2d3436;border-radius:8px;transition:background .12s}
+.ql-item a:hover{background:#eef1ff}.ql-item a:hover .ql-title{color:#667eea}
+.ql-icon{font-size:20px;width:26px;text-align:center;flex-shrink:0}
+.ql-title{font-weight:700;font-size:15.5px;flex:1;min-width:0}
+.ql-go{color:#b2bec3;font-weight:900}
+footer li{margin-bottom:6px!important}
+@media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
+</style>
 </head>
 <body>
     <header>
@@ -173,40 +315,10 @@
                 <a href="new-testament-quiz">New Testament</a>
                 <a href="jesus-life-quiz">Jesus's Life</a>
                 <a href="free-resources">Free Resources</a>
-                <a href="complete-easter-bundle" style="background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%); color: white; padding: 8px 16px; border-radius: 8px; font-weight: 700;">🎁 Easter Products</a>
-                <a href="ultimate-easter-sunday-school-kit" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 14px; border-radius: 8px; font-weight: 700;">✍️ Blog</a>
+                <a href="blog" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 14px; border-radius: 8px; font-weight: 700;">✍️ Blog</a>
             </div>
         </nav>
     </header>
-
-    <div style="max-width: 1200px; margin: 20px auto; padding: 0 20px;">
-        <div style="background: linear-gradient(135deg, #f4ecf7 0%, #fff 100%); border: 2px solid #d7bde2; border-radius: 16px; padding: 24px;">
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-                <span style="font-size: 28px;">🎯</span>
-                <h3 style="font-size: 20px; font-weight: 800; color: #2d3436; margin: 0;">More Free Bible Quizzes</h3>
-            </div>
-            
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;">
-                <a href="bible-geography-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">🗺️</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Bible Geography</span>
-                </a>
-                <a href="genesis-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">📖</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Genesis Quiz</span>
-                </a>
-                <a href="moses-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">⚡</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Moses Quiz</span>
-                </a>
-                <a href="old-testament-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">📜</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Old Testament</span>
-                </a>
-            </div>
-        </div>
-    </div>
-
 
     <!-- CHRISTMAS MINISTRY KIT BANNER -->
         <style>
@@ -279,15 +391,37 @@
             </div>
           </a>
         </div>
+<style>
+/* compact Christmas kit banner on phones (keeps the quiz close to the top) */
+.xk-wrap{margin:14px auto 18px!important}
+@media(max-width:760px){
+ .xk-wrap{padding:0 14px!important;margin:12px auto 14px!important}
+ .xk-top{padding:11px 14px!important;gap:10px!important}
+ .xk-emoji{font-size:24px!important}
+ .xk-eyebrow{font-size:10px!important;margin-bottom:2px!important}
+ .xk-head{font-size:15px!important}
+ .xk-body{flex-direction:row!important}
+ .xk-img{border-bottom:none!important;border-right:1.5px solid #ece6f8!important;padding:10px!important}
+ .xk-img img{width:60px!important}
+ .xk-list{display:none!important}
+ .xk-cta{width:auto!important;flex:1;border-top:none!important;border-left:none!important;padding:10px 12px!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:6px 10px!important}
+ .xk-save{order:1;font-size:10px!important;padding:3px 9px!important}
+ .xk-was{order:2;font-size:12px!important}
+ .xk-now{order:3;font-size:26px!important}
+ .xk-btn{order:4;font-size:13px!important;padding:9px 8px!important}
+ .xk-fine{display:none!important}
+}
+</style>
 
-    <div class="container">
+
+<div class="container">
         <div class="intro-card">
             <h1>📚 Books of the Bible Quiz: Can You Name All 66 Books?</h1>
-            <p style="font-size: 20px; color: #8e44ad; font-weight: 600; margin-bottom: 20px;">Test Your Knowledge from Genesis to Revelation - 50 Questions on Book Names, Order & Categories</p>
+            <p style="font-size: 20px; color: #8e44ad; font-weight: 600; margin-bottom: 20px;">Test Your Knowledge from Genesis to Revelation - 55 Questions on Book Names, Order & Categories</p>
             
             <div class="quiz-stats">
                 <div class="stat-item">
-                    <div class="stat-number">📊 50</div>
+                    <div class="stat-number">📊 55</div>
                     <div class="stat-label">Questions</div>
                 </div>
                 <div class="stat-item">
@@ -305,7 +439,6 @@
             </div>
             
             <div style="text-align: center; margin: 30px 0;">
-                <a href="quiz.html?category=books-of-bible" class="btn btn-primary">📚 Start Books of the Bible Quiz Now</a>
             </div>
             
             <div class="topics-covered">
@@ -319,6 +452,430 @@
                     <div class="topic-item">🔢 Testaments & Divisions</div>
                 </div>
             </div>
+
+            <h2 id="quiz" style="font-family: 'Merriweather', serif; font-size: 26px; color: #2d3436; margin: 18px 0 6px;">Take the Books of the Bible Quiz</h2>
+            <p style="font-size: 16px; color: #636e72; line-height: 1.6; margin-bottom: 16px;">Tap an answer for each question. You&rsquo;ll see right away if you got it, with the verse to back it up. Answer all 55 to get your score.</p>
+            <div class="qa-list">
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>1.</span>What is the first book of the Bible?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Exodus</button><button type="button" class="qa-opt"><b>B</b>Genesis</button><button type="button" class="qa-opt"><b>C</b>Matthew</button><button type="button" class="qa-opt"><b>D</b>Job</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Genesis</strong><br>In the beginning God created the heaven and the earth.<span class="qa-ref">Genesis 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>2.</span>What is the last book of the Bible?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Jude</button><button type="button" class="qa-opt"><b>B</b>Revelation</button><button type="button" class="qa-opt"><b>C</b>3 John</button><button type="button" class="qa-opt"><b>D</b>Malachi</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Revelation</strong><br>The Revelation of Jesus Christ, which God gave unto him, to shew unto his servants things which must shortly come to pass.<span class="qa-ref">Revelation 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>3.</span>Which book contains 150 chapters of songs and prayers?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Proverbs</button><button type="button" class="qa-opt"><b>B</b>Psalms</button><button type="button" class="qa-opt"><b>C</b>Song of Solomon</button><button type="button" class="qa-opt"><b>D</b>Lamentations</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Psalms</strong><br>The LORD is my shepherd; I shall not want.<span class="qa-ref">Psalm 23:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>4.</span>How many Gospel books are in the New Testament?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>3</button><button type="button" class="qa-opt"><b>B</b>4</button><button type="button" class="qa-opt"><b>C</b>5</button><button type="button" class="qa-opt"><b>D</b>12</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 4</strong><br>The beginning of the gospel of Jesus Christ, the Son of God.<span class="qa-ref">Mark 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>5.</span>Which Gospel is known for emphasizing Jesus&#x27;s deity and divine nature?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Matthew</button><button type="button" class="qa-opt"><b>B</b>Mark</button><button type="button" class="qa-opt"><b>C</b>Luke</button><button type="button" class="qa-opt"><b>D</b>John</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) John</strong><br>For God so loved the world, that he gave his only begotten Son.<span class="qa-ref">John 3:16</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>6.</span>Which book contains the most systematic explanation of Christian doctrine?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Acts</button><button type="button" class="qa-opt"><b>B</b>Romans</button><button type="button" class="qa-opt"><b>C</b>Hebrews</button><button type="button" class="qa-opt"><b>D</b>James</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Romans</strong><br>Paul, a servant of Jesus Christ, called to be an apostle, separated unto the gospel of God.<span class="qa-ref">Romans 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>7.</span>Which book tells the story of Israel&#x27;s deliverance from Egypt?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Genesis</button><button type="button" class="qa-opt"><b>B</b>Exodus</button><button type="button" class="qa-opt"><b>C</b>Numbers</button><button type="button" class="qa-opt"><b>D</b>Deuteronomy</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Exodus</strong><br>And Moses went up unto God, and the LORD called unto him out of the mountain.<span class="qa-ref">Exodus 19:3</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>8.</span>Which book is known for its wisdom sayings and practical advice?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ecclesiastes</button><button type="button" class="qa-opt"><b>B</b>Proverbs</button><button type="button" class="qa-opt"><b>C</b>Job</button><button type="button" class="qa-opt"><b>D</b>Psalms</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Proverbs</strong><br>Trust in the LORD with all thine heart; and lean not unto thine own understanding.<span class="qa-ref">Proverbs 3:5</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>9.</span>Which book records the history of the early church?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Romans</button><button type="button" class="qa-opt"><b>B</b>Acts</button><button type="button" class="qa-opt"><b>C</b>1 Corinthians</button><button type="button" class="qa-opt"><b>D</b>Revelation</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Acts</strong><br>The former treatise have I made, O Theophilus, of all that Jesus began both to do and teach.<span class="qa-ref">Acts 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>10.</span>How many books are in the Old Testament?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>27</button><button type="button" class="qa-opt"><b>B</b>39</button><button type="button" class="qa-opt"><b>C</b>46</button><button type="button" class="qa-opt"><b>D</b>66</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 39</strong><br>And the LORD spake unto Moses in the wilderness of Sinai.<span class="qa-ref">Numbers 1:1</span></div>
+              </div>
+            <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
+              <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
+              <div class="ck-strip-text">
+                <div class="ck-strip-title">Running a Christmas Bible study or party?</div>
+                <div class="ck-strip-sub">5 printable Nativity activities + free Advent devotional &middot; $16.99</div>
+              </div>
+              <div class="ck-strip-btn">See the Kit &rarr;</div>
+            </a>
+
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>11.</span>How many books are in the New Testament?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>22</button><button type="button" class="qa-opt"><b>B</b>24</button><button type="button" class="qa-opt"><b>C</b>27</button><button type="button" class="qa-opt"><b>D</b>30</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 27</strong><br>Paul, an apostle of Jesus Christ by the will of God, to the saints which are at Ephesus.<span class="qa-ref">Ephesians 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>12.</span>Which book begins with &#x27;Vanity of vanities, all is vanity&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Job</button><button type="button" class="qa-opt"><b>B</b>Ecclesiastes</button><button type="button" class="qa-opt"><b>C</b>Proverbs</button><button type="button" class="qa-opt"><b>D</b>Song of Solomon</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Ecclesiastes</strong><br>The words of the Preacher, the son of David, king in Jerusalem.<span class="qa-ref">Ecclesiastes 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>13.</span>What are the first five books of the Bible called?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Gospels</button><button type="button" class="qa-opt"><b>B</b>The Pentateuch</button><button type="button" class="qa-opt"><b>C</b>The Prophets</button><button type="button" class="qa-opt"><b>D</b>The Epistles</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The Pentateuch</strong><br>And the LORD called unto Moses, and spake unto him out of the tabernacle of the congregation.<span class="qa-ref">Leviticus 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>14.</span>Which book comes after Joshua in the Old Testament?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ruth</button><button type="button" class="qa-opt"><b>B</b>Judges</button><button type="button" class="qa-opt"><b>C</b>1 Samuel</button><button type="button" class="qa-opt"><b>D</b>2 Samuel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Judges</strong><br>In those days there was no king in Israel: every man did that which was right in his own eyes.<span class="qa-ref">Judges 21:25</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>15.</span>How many books did the Apostle Paul write?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>9</button><button type="button" class="qa-opt"><b>B</b>11</button><button type="button" class="qa-opt"><b>C</b>13</button><button type="button" class="qa-opt"><b>D</b>15</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 13</strong><br>The word of the LORD that came to Joel the son of Pethuel.<span class="qa-ref">Joel 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>16.</span>Which book comes immediately after Genesis?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Leviticus</button><button type="button" class="qa-opt"><b>B</b>Exodus</button><button type="button" class="qa-opt"><b>C</b>Numbers</button><button type="button" class="qa-opt"><b>D</b>Deuteronomy</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Exodus</strong><br>Now these are the names of the children of Israel, which came into Egypt.<span class="qa-ref">Exodus 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>17.</span>Which two books are named after the prophet Samuel?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>1 &amp; 2 Samuel</button><button type="button" class="qa-opt"><b>B</b>1 &amp; 2 Kings</button><button type="button" class="qa-opt"><b>C</b>1 &amp; 2 Chronicles</button><button type="button" class="qa-opt"><b>D</b>Samuel &amp; Saul</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) 1 &amp; 2 Samuel</strong><br>Then Samuel took a vial of oil, and poured it upon his head.<span class="qa-ref">1 Samuel 10:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>18.</span>What is the last book of the Old Testament?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Zechariah</button><button type="button" class="qa-opt"><b>B</b>Malachi</button><button type="button" class="qa-opt"><b>C</b>Haggai</button><button type="button" class="qa-opt"><b>D</b>Revelation</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Malachi</strong><br>The burden of the word of the LORD to Israel by Malachi.<span class="qa-ref">Malachi 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>19.</span>What is the first book of the New Testament?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Mark</button><button type="button" class="qa-opt"><b>B</b>Matthew</button><button type="button" class="qa-opt"><b>C</b>Luke</button><button type="button" class="qa-opt"><b>D</b>John</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Matthew</strong><br>The book of the generation of Jesus Christ, the son of David, the son of Abraham.<span class="qa-ref">Matthew 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>20.</span>Which book tells of the Jews returning from Babylonian exile to rebuild the temple?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Nehemiah</button><button type="button" class="qa-opt"><b>B</b>Ezra</button><button type="button" class="qa-opt"><b>C</b>Esther</button><button type="button" class="qa-opt"><b>D</b>Daniel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Ezra</strong><br>Now in the first year of Cyrus king of Persia, that the word of the LORD by the mouth of Jeremiah might be fulfilled.<span class="qa-ref">Ezra 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>21.</span>Which book describes the rebuilding of Jerusalem&#x27;s walls?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ezra</button><button type="button" class="qa-opt"><b>B</b>Nehemiah</button><button type="button" class="qa-opt"><b>C</b>Esther</button><button type="button" class="qa-opt"><b>D</b>Haggai</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Nehemiah</strong><br>The words of Nehemiah the son of Hachaliah.<span class="qa-ref">Nehemiah 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>22.</span>Which book does NOT mention God&#x27;s name but shows His providence?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ruth</button><button type="button" class="qa-opt"><b>B</b>Esther</button><button type="button" class="qa-opt"><b>C</b>Song of Solomon</button><button type="button" class="qa-opt"><b>D</b>Obadiah</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Esther</strong><br>Now it came to pass in the days of Ahasuerus.<span class="qa-ref">Esther 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>23.</span>Which short book tells the story of a Moabite woman who became King David&#x27;s great-grandmother?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Esther</button><button type="button" class="qa-opt"><b>B</b>Ruth</button><button type="button" class="qa-opt"><b>C</b>Judges</button><button type="button" class="qa-opt"><b>D</b>1 Samuel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Ruth</strong><br>And Naomi said unto her two daughters in law, Go, return each to her mother&#x27;s house.<span class="qa-ref">Ruth 1:8</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>24.</span>How many Major Prophets are in the Old Testament?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>4</button><button type="button" class="qa-opt"><b>B</b>5</button><button type="button" class="qa-opt"><b>C</b>7</button><button type="button" class="qa-opt"><b>D</b>12</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 5</strong><br>The vision of Isaiah the son of Amoz, which he saw concerning Judah and Jerusalem.<span class="qa-ref">Isaiah 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>25.</span>Which prophet is known as the &#x27;weeping prophet&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Isaiah</button><button type="button" class="qa-opt"><b>B</b>Jeremiah</button><button type="button" class="qa-opt"><b>C</b>Ezekiel</button><button type="button" class="qa-opt"><b>D</b>Daniel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Jeremiah</strong><br>The words of Jeremiah the son of Hilkiah, of the priests that were in Anathoth.<span class="qa-ref">Jeremiah 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>26.</span>Which book is Jeremiah&#x27;s poetic lament over Jerusalem&#x27;s destruction?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Jeremiah</button><button type="button" class="qa-opt"><b>B</b>Lamentations</button><button type="button" class="qa-opt"><b>C</b>Ezekiel</button><button type="button" class="qa-opt"><b>D</b>Daniel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Lamentations</strong><br>How doth the city sit solitary, that was full of people!<span class="qa-ref">Lamentations 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>27.</span>Which book contains the stories of the fiery furnace and the lion&#x27;s den?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ezekiel</button><button type="button" class="qa-opt"><b>B</b>Daniel</button><button type="button" class="qa-opt"><b>C</b>Jeremiah</button><button type="button" class="qa-opt"><b>D</b>2 Kings</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Daniel</strong><br>In the third year of the reign of Jehoiakim king of Judah came Nebuchadnezzar king of Babylon unto Jerusalem.<span class="qa-ref">Daniel 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>28.</span>How many Minor Prophets are there?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>5</button><button type="button" class="qa-opt"><b>B</b>10</button><button type="button" class="qa-opt"><b>C</b>12</button><button type="button" class="qa-opt"><b>D</b>15</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 12</strong><br>The word of the LORD that came unto Hosea, the son of Beeri.<span class="qa-ref">Hosea 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>29.</span>Which Minor Prophet predicted Jesus would be born in Bethlehem?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Micah</button><button type="button" class="qa-opt"><b>B</b>Nahum</button><button type="button" class="qa-opt"><b>C</b>Habakkuk</button><button type="button" class="qa-opt"><b>D</b>Haggai</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Micah</strong><br>The word of the LORD that came to Micah the Morasthite.<span class="qa-ref">Micah 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>30.</span>Which book comes between Nahum and Zephaniah?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Micah</button><button type="button" class="qa-opt"><b>B</b>Habakkuk</button><button type="button" class="qa-opt"><b>C</b>Haggai</button><button type="button" class="qa-opt"><b>D</b>Jonah</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Habakkuk</strong><br>The burden which Habakkuk the prophet did see.<span class="qa-ref">Habakkuk 1:1</span></div>
+              </div>
+            <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
+              <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
+              <div class="ck-strip-text">
+                <div class="ck-strip-title">Running a Christmas Bible study or party?</div>
+                <div class="ck-strip-sub">5 printable Nativity activities + free Advent devotional &middot; $16.99</div>
+              </div>
+              <div class="ck-strip-btn">See the Kit &rarr;</div>
+            </a>
+
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>31.</span>Which two prophets encouraged the Jews to rebuild the temple after exile?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Haggai and Zechariah</button><button type="button" class="qa-opt"><b>B</b>Ezra and Nehemiah</button><button type="button" class="qa-opt"><b>C</b>Isaiah and Jeremiah</button><button type="button" class="qa-opt"><b>D</b>Malachi and Joel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Haggai and Zechariah</strong><br>In the second year of Darius the king, in the sixth month, came the word of the LORD by Haggai the prophet.<span class="qa-ref">Haggai 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>32.</span>Which book contains Paul&#x27;s famous passage &#x27;I can do all things through Christ&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ephesians</button><button type="button" class="qa-opt"><b>B</b>Philippians</button><button type="button" class="qa-opt"><b>C</b>Colossians</button><button type="button" class="qa-opt"><b>D</b>1 Thessalonians</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Philippians</strong><br>Paul and Timotheus, the servants of Jesus Christ, to all the saints in Christ Jesus which are at Philippi.<span class="qa-ref">Philippians 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>33.</span>Which three books are known as the &#x27;Pastoral Epistles&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Romans, 1 &amp; 2 Corinthians</button><button type="button" class="qa-opt"><b>B</b>1 &amp; 2 Timothy, Titus</button><button type="button" class="qa-opt"><b>C</b>Ephesians, Philippians, Colossians</button><button type="button" class="qa-opt"><b>D</b>1, 2, 3 John</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 1 &amp; 2 Timothy, Titus</strong><br>Paul, an apostle of Jesus Christ by the commandment of God our Saviour.<span class="qa-ref">1 Timothy 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>34.</span>Which book emphasizes that &#x27;faith without works is dead&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>James</button><button type="button" class="qa-opt"><b>B</b>Hebrews</button><button type="button" class="qa-opt"><b>C</b>Romans</button><button type="button" class="qa-opt"><b>D</b>Galatians</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) James</strong><br>James, a servant of God and of the Lord Jesus Christ, to the twelve tribes which are scattered abroad.<span class="qa-ref">James 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>35.</span>How many epistles did Peter write?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>1</button><button type="button" class="qa-opt"><b>B</b>2</button><button type="button" class="qa-opt"><b>C</b>3</button><button type="button" class="qa-opt"><b>D</b>4</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 2</strong><br>Peter, an apostle of Jesus Christ, to the strangers scattered throughout Pontus, Galatia.<span class="qa-ref">1 Peter 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>36.</span>Which Minor Prophet prophesied the destruction of Nineveh?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Jonah</button><button type="button" class="qa-opt"><b>B</b>Nahum</button><button type="button" class="qa-opt"><b>C</b>Micah</button><button type="button" class="qa-opt"><b>D</b>Habakkuk</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Nahum</strong><br>The burden of Nineveh. The book of the vision of Nahum the Elkoshite.<span class="qa-ref">Nahum 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>37.</span>Which is the shortest book in the Old Testament (only 21 verses)?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Obadiah</button><button type="button" class="qa-opt"><b>B</b>Jonah</button><button type="button" class="qa-opt"><b>C</b>Haggai</button><button type="button" class="qa-opt"><b>D</b>Malachi</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Obadiah</strong><br>The vision of Obadiah. Thus saith the Lord GOD concerning Edom.<span class="qa-ref">Obadiah 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>38.</span>Which is the second-shortest book in the New Testament?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>2 John</button><button type="button" class="qa-opt"><b>B</b>3 John</button><button type="button" class="qa-opt"><b>C</b>Jude</button><button type="button" class="qa-opt"><b>D</b>Philemon</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Jude</strong><br>Jude, the servant of Jesus Christ, and brother of James, to them that are sanctified by God the Father.<span class="qa-ref">Jude 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>39.</span>Which is the shortest book in the New Testament (only 13 verses)?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>2 John</button><button type="button" class="qa-opt"><b>B</b>3 John</button><button type="button" class="qa-opt"><b>C</b>Philemon</button><button type="button" class="qa-opt"><b>D</b>Jude</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 3 John</strong><br>The elder unto the wellbeloved Gaius, whom I love in the truth.<span class="qa-ref">3 John 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>40.</span>Which book comes immediately before Haggai?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Habakkuk</button><button type="button" class="qa-opt"><b>B</b>Zephaniah</button><button type="button" class="qa-opt"><b>C</b>Zechariah</button><button type="button" class="qa-opt"><b>D</b>Nahum</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Zephaniah</strong><br>The word of the LORD that came to Zephaniah the son of Cushi.<span class="qa-ref">Zephaniah 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>41.</span>Which short epistle discusses a runaway slave returning to his master?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Titus</button><button type="button" class="qa-opt"><b>B</b>Philemon</button><button type="button" class="qa-opt"><b>C</b>2 Timothy</button><button type="button" class="qa-opt"><b>D</b>Jude</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Philemon</strong><br>Paul, a prisoner of Jesus Christ, and Timothy our brother, unto Philemon our dearly beloved.<span class="qa-ref">Philemon 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>42.</span>Which prophet had visions of flying scrolls, lampstands, and olive trees?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ezekiel</button><button type="button" class="qa-opt"><b>B</b>Daniel</button><button type="button" class="qa-opt"><b>C</b>Zechariah</button><button type="button" class="qa-opt"><b>D</b>Haggai</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Zechariah</strong><br>In the eighth month, in the second year of Darius, came the word of the LORD unto Zechariah.<span class="qa-ref">Zechariah 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>43.</span>Which Minor Prophet was swallowed by a great fish?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Jonah</button><button type="button" class="qa-opt"><b>B</b>Hosea</button><button type="button" class="qa-opt"><b>C</b>Joel</button><button type="button" class="qa-opt"><b>D</b>Amos</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Jonah</strong><br>Now the word of the LORD came unto Jonah the son of Amittai, saying, Arise, go to Nineveh.<span class="qa-ref">Jonah 1:1-2</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>44.</span>Which prophet was a shepherd before God called him to prophesy?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Amos</button><button type="button" class="qa-opt"><b>B</b>Hosea</button><button type="button" class="qa-opt"><b>C</b>Micah</button><button type="button" class="qa-opt"><b>D</b>Joel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Amos</strong><br>The words of Amos, who was among the herdmen of Tekoa.<span class="qa-ref">Amos 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>45.</span>Which book has an unknown author but emphasizes Jesus as High Priest?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>James</button><button type="button" class="qa-opt"><b>B</b>Hebrews</button><button type="button" class="qa-opt"><b>C</b>1 Peter</button><button type="button" class="qa-opt"><b>D</b>Jude</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Hebrews</strong><br>God, who at sundry times and in divers manners spake in time past unto the fathers by the prophets.<span class="qa-ref">Hebrews 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>46.</span>Which book warns about false teachers and the Day of the Lord?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>1 Peter</button><button type="button" class="qa-opt"><b>B</b>2 Peter</button><button type="button" class="qa-opt"><b>C</b>Jude</button><button type="button" class="qa-opt"><b>D</b>1 John</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 2 Peter</strong><br>Simon Peter, a servant and an apostle of Jesus Christ, to them that have obtained like precious faith.<span class="qa-ref">2 Peter 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>47.</span>How many epistles did the Apostle John write?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>1</button><button type="button" class="qa-opt"><b>B</b>2</button><button type="button" class="qa-opt"><b>C</b>3</button><button type="button" class="qa-opt"><b>D</b>4</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 3</strong><br>That which was from the beginning, which we have heard, which we have seen with our eyes.<span class="qa-ref">1 John 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>48.</span>Which epistle is addressed to &#x27;the elect lady&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>1 John</button><button type="button" class="qa-opt"><b>B</b>2 John</button><button type="button" class="qa-opt"><b>C</b>3 John</button><button type="button" class="qa-opt"><b>D</b>1 Peter</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 2 John</strong><br>The elder unto the elect lady and her children, whom I love in the truth.<span class="qa-ref">2 John 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>49.</span>Which church received two letters from Paul addressing divisions and spiritual gifts?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ephesus</button><button type="button" class="qa-opt"><b>B</b>Philippi</button><button type="button" class="qa-opt"><b>C</b>Corinth</button><button type="button" class="qa-opt"><b>D</b>Thessalonica</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Corinth</strong><br>Paul, called to be an apostle of Jesus Christ through the will of God, and Sosthenes our brother.<span class="qa-ref">1 Corinthians 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>50.</span>Which epistle strongly defends salvation by grace through faith, not works?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Romans</button><button type="button" class="qa-opt"><b>B</b>Galatians</button><button type="button" class="qa-opt"><b>C</b>Ephesians</button><button type="button" class="qa-opt"><b>D</b>Philippians</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Galatians</strong><br>Paul, an apostle, (not of men, neither by man, but by Jesus Christ, and God the Father).<span class="qa-ref">Galatians 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>51.</span>Which three epistles are called the &#x27;Prison Epistles&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Romans, 1 &amp; 2 Corinthians</button><button type="button" class="qa-opt"><b>B</b>Galatians, Ephesians, Philippians</button><button type="button" class="qa-opt"><b>C</b>Ephesians, Philippians, Colossians</button><button type="button" class="qa-opt"><b>D</b>1 &amp; 2 Timothy, Titus</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Ephesians, Philippians, Colossians</strong><br>Paul, an apostle of Jesus Christ by the will of God, to the saints which are at Ephesus.<span class="qa-ref">Ephesians 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>52.</span>Which two epistles discuss the return of Christ and the &#x27;Day of the Lord&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>1 &amp; 2 Thessalonians</button><button type="button" class="qa-opt"><b>B</b>1 &amp; 2 Peter</button><button type="button" class="qa-opt"><b>C</b>1 &amp; 2 Timothy</button><button type="button" class="qa-opt"><b>D</b>1 &amp; 2 Corinthians</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) 1 &amp; 2 Thessalonians</strong><br>Paul and Silvanus and Timotheus, unto the church of the Thessalonians.<span class="qa-ref">1 Thessalonians 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>53.</span>To which young pastor did Paul write two letters of instruction?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Titus</button><button type="button" class="qa-opt"><b>B</b>Timothy</button><button type="button" class="qa-opt"><b>C</b>Philemon</button><button type="button" class="qa-opt"><b>D</b>Silas</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Timothy</strong><br>Paul, an apostle of Jesus Christ by the commandment of God our Saviour, and Lord Jesus Christ.<span class="qa-ref">1 Timothy 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>54.</span>Which Gospel was written last and emphasizes Jesus as the Word made flesh?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Matthew</button><button type="button" class="qa-opt"><b>B</b>Mark</button><button type="button" class="qa-opt"><b>C</b>Luke</button><button type="button" class="qa-opt"><b>D</b>John</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) John</strong><br>Now there was a man of the Pharisees, named Nicodemus, a ruler of the Jews.<span class="qa-ref">John 3:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>55.</span>Which Gospel writer also wrote the book of Acts?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Matthew</button><button type="button" class="qa-opt"><b>B</b>Mark</button><button type="button" class="qa-opt"><b>C</b>Luke</button><button type="button" class="qa-opt"><b>D</b>John</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Luke</strong><br>The former treatise have I made, O Theophilus, of all that Jesus began both to do and teach.<span class="qa-ref">Acts 1:1</span></div>
+              </div>
+            </div>
+            <!-- RESULTS (shown after the last answer) -->
+            <div class="results" id="results" aria-live="polite">
+                <div class="score-circle">
+                    <div class="score-pct" id="scorePct">0%</div>
+                    <div class="score-raw" id="scoreRaw">0 / 55</div>
+                </div>
+                <h2>Quiz Complete!</h2>
+                <p class="results-msg" id="resultsMsg"></p>
+
+                <div class="share-label">Challenge your friends:</div>
+                <div class="share-row">
+                    <button class="share-btn share-fb" data-net="facebook">📘 Facebook</button>
+                    <button class="share-btn share-wa" data-net="whatsapp">💬 WhatsApp</button>
+                    <button class="share-btn share-x" data-net="x">✖ Post on X</button>
+                    <button class="share-btn share-copy" data-net="copy" id="copyBtn">🔗 Copy link</button>
+                </div>
+
+                <a href="12-disciples-quiz" class="next-quiz" id="nextQuiz">
+                    <span class="next-emoji">✝️</span>
+                    <span>
+                        <span class="next-label" style="display:block;">Up next</span>
+                        <span class="next-title" style="display:block;">12 Disciples Quiz: 55 Questions</span>
+                    </span>
+                    <span class="next-arrow">&rarr;</span>
+                </a>
+
+                <div style="text-align: left; margin: 4px 0 6px;">
+                  <a href="christmas-ministry-kit" class="ck ck-results" aria-label="Christmas Ministry Kit Bundle">
+                    <div class="ck-top">
+                      <div class="ck-emoji">🎄</div>
+                      <div class="ck-pain">Hosting a Christmas party, class or <em>Bible study</em>?</div>
+                    </div>
+                    <div class="ck-bottom">
+                      <div class="ck-img-wrap">
+                        <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle: 5 printable Nativity Bible activities">
+                      </div>
+                      <div class="ck-solution">
+                        <div class="ck-label">Christmas Ministry Kit &mdash; print at home</div>
+                        <div class="ck-list">
+                          <div class="ck-item">Nativity Bingo &mdash; 50 cards + caller&rsquo;s card</div>
+                          <div class="ck-item">Christmas crossword &mdash; 3 difficulty levels</div>
+                          <div class="ck-item">Scavenger hunt &amp; &ldquo;Who Said It?&rdquo; cards</div>
+                          <div class="ck-item">Bonus: 25-day Advent devotional (free)</div>
+                        </div>
+                      </div>
+                      <div class="ck-cta-col">
+                        <div class="ck-save">SAVE 23%</div>
+                        <div class="ck-price">
+                          <div class="ck-was">$21.95</div>
+                          <div class="ck-now">$16.99</div>
+                        </div>
+                        <div class="ck-btn">Get the Christmas Kit &rarr;</div>
+                        <div class="ck-fine">&#9889; Instant download</div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+
+                <div id="flashCardsProduct">
+                    <div style="background: linear-gradient(135deg, #f8f9ff 0%, #fff9f9 100%); border: 2px solid #e1e8f0; border-radius: 16px; padding: 28px; margin-bottom: 25px;">
+                        <div style="font-size: 13px; font-weight: 700; color: #667eea; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;">✨ PERFECT FOR MEMORIZATION</div>
+                        <div style="display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start;">
+                            <div>
+                                <img src="bristol_card1.jpg" alt="Bible Flash Cards" id="flashCardImage" style="width: 100%; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                                <div style="display: flex; gap: 8px; margin-top: 10px;">
+                                    <img src="bristol_card1.jpg" onclick="changeFlashCardImage(this)" style="width: 56px; height: 56px; border-radius: 6px; cursor: pointer; border: 2px solid #667eea; object-fit: cover;">
+                                    <img src="bristol_card2.jpg" onclick="changeFlashCardImage(this)" style="width: 56px; height: 56px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; object-fit: cover;">
+                                    <img src="bristol_card3.jpg" onclick="changeFlashCardImage(this)" style="width: 56px; height: 56px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; object-fit: cover;">
+                                    <img src="bristol_card4.jpg" onclick="changeFlashCardImage(this)" style="width: 56px; height: 56px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; object-fit: cover;">
+                                </div>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 18px; font-weight: 700; color: #2d3436; margin-bottom: 10px;">📚 Memorize All 66 Books Faster!</h3>
+                                <p style="color: #636e72; margin-bottom: 14px; font-size: 14px;">Master book names, order, and categories.</p>
+                                <ul style="list-style: none; margin-bottom: 14px; padding: 0;">
+                                    <li style="color: #636e72; font-size: 14px; margin-bottom: 6px; padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; color: #667eea; font-weight: 700;">✓</span> <strong>170 cards</strong> — All 66 books covered</li>
+                                    <li style="color: #636e72; font-size: 14px; margin-bottom: 6px; padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; color: #667eea; font-weight: 700;">✓</span> <strong>Color-coded</strong> — By testament &amp; category</li>
+                                </ul>
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                    <div style="color: #FFD700; font-size: 14px;">★★★★★</div>
+                                    <span style="color: #636e72; font-size: 13px;">4.8 stars (850+ reviews)</span>
+                                </div>
+                                <a href="https://amzn.to/4qEIRey" target="_blank" rel="nofollow noopener" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 13px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">🛒 Get Flash Cards on Amazon</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BIBLE GUIDE (Books of Bible only) -->
+                <div id="bibleGuideProduct">
+                    <div style="background: linear-gradient(135deg, #f8f9ff 0%, #fff9f9 100%); border: 2px solid #e1e8f0; border-radius: 16px; padding: 28px; margin-bottom: 25px;">
+                        <div style="font-size: 13px; font-weight: 700; color: #667eea; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;">✨ COMPLETE STUDY GUIDE</div>
+                        <div style="display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start;">
+                            <div>
+                                <img src="bible_guide1.jpg" alt="Bible Study Guide" id="bibleGuideImage" style="width: 100%; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                                <div style="display: flex; gap: 8px; margin-top: 10px;">
+                                    <img src="bible_guide1.jpg" onclick="changeBibleGuideImage(this)" style="width: 56px; height: 56px; border-radius: 6px; cursor: pointer; border: 2px solid #667eea; object-fit: cover;">
+                                    <img src="bible_guide2.jpg" onclick="changeBibleGuideImage(this)" style="width: 56px; height: 56px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; object-fit: cover;">
+                                    <img src="bible_guide3.jpg" onclick="changeBibleGuideImage(this)" style="width: 56px; height: 56px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; object-fit: cover;">
+                                    <img src="bible_guide4.jpg" onclick="changeBibleGuideImage(this)" style="width: 56px; height: 56px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; object-fit: cover;">
+                                </div>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 18px; font-weight: 700; color: #2d3436; margin-bottom: 10px;">📖 Master Every Book with This Guide!</h3>
+                                <p style="color: #636e72; margin-bottom: 14px; font-size: 14px;">Authors, themes, key verses, timelines — all 66 books.</p>
+                                <ul style="list-style: none; margin-bottom: 14px; padding: 0;">
+                                    <li style="color: #636e72; font-size: 14px; margin-bottom: 6px; padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; color: #667eea; font-weight: 700;">✓</span> <strong>All 66 books</strong> — Complete overview</li>
+                                    <li style="color: #636e72; font-size: 14px; margin-bottom: 6px; padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; color: #667eea; font-weight: 700;">✓</span> <strong>Visual timelines</strong> — See the big picture</li>
+                                </ul>
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                    <div style="color: #FFD700; font-size: 14px;">★★★★★</div>
+                                    <span style="color: #636e72; font-size: 13px;">4.7 stars (1,200+ reviews)</span>
+                                </div>
+                                <a href="https://amzn.to/3ZBefzK" target="_blank" rel="nofollow noopener" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 13px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;">🛒 Get Bible Guide on Amazon</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <button class="retry-btn" id="retryBtn">↻ Try again</button>
+            </div>
+
+
+
 
 <!-- AMAZON AFFILIATE DISCLAIMER -->
     <div style="max-width: 900px; margin: 30px auto 20px; padding: 0 20px;">
@@ -392,7 +949,7 @@
             
             <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;">Knowing the books of the Bible isn't just about memorizing 66 names—it's about understanding how God's Word is organized and how each book fits into His redemptive story. The Law establishes God's standards. History shows His faithfulness across generations. Poetry expresses worship and wisdom. Prophets call people back to covenant. Gospels reveal Jesus. Epistles explain the faith. Revelation promises His return. Each book has a purpose.</p>
             
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;">This comprehensive 50-question quiz tests your knowledge across three difficulty levels. Easy questions (1-15) cover well-known books that every Christian recognizes: Genesis, Psalms, Matthew, John, Romans. Medium questions (16-35) test your knowledge of book order, categories, and less-familiar books like Haggai, Philemon, or 2 Chronicles. Hard questions (36-50) challenge even Bible scholars with detailed knowledge of authorship, original languages, and obscure books like Obadiah, Jude, or 3 John.</p>
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;">This comprehensive 55-question quiz tests your knowledge across three difficulty levels. Easy questions (1-15) cover well-known books that every Christian recognizes: Genesis, Psalms, Matthew, John, Romans. Medium questions (16-35) test your knowledge of book order, categories, and less-familiar books like Haggai, Philemon, or 2 Chronicles. Hard questions (36-55) challenge even Bible scholars with detailed knowledge of authorship, original languages, and obscure books like Obadiah, Jude, or 3 John.</p>
             
             <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 30px;">Whether you're a Sunday School student memorizing books for the first time, a homeschool parent teaching your children Bible structure, or an adult wanting to strengthen your Scripture knowledge, this quiz will help you master the foundation of biblical literacy. You can't find what you're looking for in God's Word if you don't know where to look—and that starts with knowing the books.</p>
             
@@ -430,9 +987,9 @@
             
             <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>What's the difference between Major and Minor Prophets?</strong> "Major" and "Minor" refer to length, not importance. Major Prophets (Isaiah, Jeremiah, Lamentations, Ezekiel, Daniel) are longer books. Minor Prophets (Hosea through Malachi—12 books) are shorter. All were chosen by God and carry His authoritative word; the labels just help with organization.</p>
             
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Is this quiz suitable for children?</strong> Absolutely! The Easy questions (1-15) are perfect for children ages 8-12 learning the books for Sunday School or homeschool. The full 50-question quiz works well for teenagers and adults. Many families use this quiz as a fun competitive game during devotional time.</p>
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Is this quiz suitable for children?</strong> Absolutely! The Easy questions (1-15) are perfect for children ages 8-12 learning the books for Sunday School or homeschool. The full 55-question quiz works well for teenagers and adults. Many families use this quiz as a fun competitive game during devotional time.</p>
             
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>How long does it take?</strong> Most people complete all 50 questions in 15-20 minutes. The quiz progresses one question at a time with immediate feedback. You can see how you're doing as you go, which makes it more engaging than a traditional written test.</p>
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>How long does it take?</strong> Most people complete all 55 questions in 15-20 minutes. The quiz progresses one question at a time with immediate feedback. You can see how you're doing as you go, which makes it more engaging than a traditional written test.</p>
             
             <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Can I use this for Sunday School or homeschool curriculum?</strong> Yes! This quiz is completely free and perfect for educational use. Many Sunday School teachers use it as a pre-test at the beginning of a Bible books unit, then as a post-test to measure learning. Homeschool parents use it as ongoing assessment throughout the year. Youth group leaders make it into a competitive game with prizes.</p>
             
@@ -441,12 +998,23 @@
             <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>Why does knowing the books matter?</strong> Because the Bible is a library, not a single book. When someone references Habakkuk or Philemon, you should know generally where those are and what they contain. It's like knowing the layout of your own house—you can find things faster, you appreciate the structure better, and you feel more at home in God's Word. Biblical literacy starts with knowing the books.</p>
             
             <div style="text-align: center; margin-top: 40px;">
-                <a href="quiz.html?category=books-of-bible" class="btn btn-primary" style="display: inline-block; padding: 18px 45px; background: linear-gradient(135deg, #8e44ad 0%, #a569bd 100%); color: white; text-decoration: none; border-radius: 30px; font-size: 20px; font-weight: 700;">📚 Start Books of the Bible Quiz Now</a>
+                <a href="#quiz" class="btn btn-primary" style="display: inline-block; padding: 18px 45px; background: linear-gradient(135deg, #8e44ad 0%, #a569bd 100%); color: white; text-decoration: none; border-radius: 30px; font-size: 20px; font-weight: 700;">📚 Start Books of the Bible Quiz Now</a>
             </div>
         </div>
     </div>
 
+    
+
+    <div class="rq-card"><div class="rq-in"><h3>More Free Bible Quizzes</h3><ul class="ql-list"><li class="ql-item"><a href="bible-geography-quiz"><span class="ql-icon">🗺️</span><span class="ql-title">Bible Geography</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="genesis-quiz"><span class="ql-icon">📖</span><span class="ql-title">Genesis Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="moses-quiz"><span class="ql-icon">⚡</span><span class="ql-title">Moses Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="old-testament-quiz"><span class="ql-icon">📜</span><span class="ql-title">Old Testament</span><span class="ql-go">&rsaquo;</span></a></li></ul></div></div>
+
+
     <!-- FOOTER -->
+        <div class="tracker" id="tracker" aria-hidden="true">
+        <span><span id="tAnswered">0</span>/<span id="tTotal">55</span> answered</span>
+        <span class="t-ok">✓ <span id="tOk">0</span></span>
+        <span class="t-no">✗ <span id="tNo">0</span></span>
+    </div>
+
     <footer style="background: #2d3436; color: white; padding: 60px 24px 32px; margin-top: 80px;">
         <div style="max-width: 1400px; margin: 0 auto;">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
@@ -506,5 +1074,96 @@
             });
         });
     </script>
+<script>
+    (function () {
+        var QUIZ = { id: 'books-of-bible', name: 'Books of the Bible Quiz', url: 'https://www.biblequizdaily.com/books-of-the-bible-quiz' };
+        function track(ev, params) { try { if (typeof gtag !== 'undefined') gtag('event', ev, Object.assign({ quiz_category: QUIZ.id }, params || {})); } catch (e) {} }
+
+        var items = Array.prototype.slice.call(document.querySelectorAll('.qa-item'));
+        var total = items.length, answered = 0, score = 0;
+        var tracker = document.getElementById('tracker');
+        document.getElementById('tTotal').textContent = total;
+
+        function updateTracker() {
+            document.getElementById('tAnswered').textContent = answered;
+            document.getElementById('tOk').textContent = score;
+            document.getElementById('tNo').textContent = answered - score;
+            tracker.classList.toggle('show', answered > 0 && answered < total);
+        }
+
+        items.forEach(function (item, qi) {
+            var correct = parseInt(item.getAttribute('data-correct'), 10);
+            var opts = Array.prototype.slice.call(item.querySelectorAll('.qa-opt'));
+            opts.forEach(function (btn, oi) {
+                btn.addEventListener('click', function () {
+                    if (item.classList.contains('answered')) return;
+                    if (answered === 0) track('quiz_start', { quiz_name: QUIZ.name });
+                    item.classList.add('answered');
+                    opts.forEach(function (b) { b.disabled = true; });
+                    opts[correct].classList.add('correct');
+                    if (oi === correct) { score++; item.classList.add('right'); }
+                    else { btn.classList.add('incorrect'); item.classList.add('wrong'); }
+                    answered++;
+                    updateTracker();
+                    if (answered === total) showResults();
+                });
+            });
+        });
+
+        function message(p) {
+            var M = ["Outstanding! You have excellent Bible knowledge! 🌟", "Great job! You know your Scripture well! 📖", "Good work! A few details slipped past you. 📖", "Not bad! Keep studying and try again. 📚", "Keep studying! God's Word is a treasure worth searching. 💎"];
+            if (p >= 90) return M[0];
+            if (p >= 75) return M[1];
+            if (p >= 60) return M[2];
+            if (p >= 40) return M[3];
+            return M[4];
+        }
+
+        var lastPct = 0;
+        function showResults() {
+            lastPct = Math.round(score / total * 100);
+            document.getElementById('scorePct').textContent = lastPct + '%';
+            document.getElementById('scoreRaw').textContent = score + ' / ' + total;
+            document.getElementById('resultsMsg').textContent = message(lastPct);
+            var r = document.getElementById('results');
+            r.classList.add('show');
+            setTimeout(function () { r.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
+            track('quiz_complete', { score: lastPct, correct_answers: score, total_questions: total });
+        }
+
+        function shareText() { return 'I scored ' + lastPct + '% on the ' + QUIZ.name + ' at BibleQuizDaily! Can you beat me? 📖'; }
+        document.querySelectorAll('.share-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var net = b.getAttribute('data-net'), u = encodeURIComponent(QUIZ.url), t = encodeURIComponent(shareText());
+                track('share', { method: net, score: lastPct });
+                if (net === 'facebook') window.open('https://www.facebook.com/sharer/sharer.php?u=' + u, '_blank');
+                else if (net === 'whatsapp') window.open('https://wa.me/?text=' + t + '%20' + u, '_blank');
+                else if (net === 'x') window.open('https://twitter.com/intent/tweet?text=' + t + '&url=' + u, '_blank');
+                else if (net === 'copy') {
+                    var done = function () { b.textContent = '✓ Link copied'; setTimeout(function () { b.textContent = '🔗 Copy link'; }, 2000); };
+                    if (navigator.clipboard) navigator.clipboard.writeText(shareText() + ' ' + QUIZ.url).then(done, function () { window.prompt('Copy this link:', QUIZ.url); });
+                    else window.prompt('Copy this link:', QUIZ.url);
+                }
+            });
+        });
+
+        document.getElementById('nextQuiz').addEventListener('click', function () { track('next_quiz_click', { next: this.getAttribute('href') }); });
+        document.querySelectorAll('a[href="christmas-ministry-kit"]').forEach(function (a) {
+            a.addEventListener('click', function () { track('banner_click', { product: 'christmas-ministry-kit' }); });
+        });
+
+        document.getElementById('retryBtn').addEventListener('click', function () {
+            items.forEach(function (item) {
+                item.classList.remove('answered', 'right', 'wrong');
+                item.querySelectorAll('.qa-opt').forEach(function (b) { b.disabled = false; b.classList.remove('correct', 'incorrect'); });
+            });
+            answered = 0; score = 0; updateTracker();
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+            track('quiz_retry');
+        });
+    })();
+(function(){function sw(id,t){document.getElementById(id).src=t.src;t.parentElement.querySelectorAll('img').forEach(function(x){x.style.border='2px solid transparent'});t.style.border='2px solid #667eea';}window.changeFlashCardImage=function(t){sw('flashCardImage',t)};window.changeBibleGuideImage=function(t){sw('bibleGuideImage',t)};})();
+</script>
 </body>
 </html>

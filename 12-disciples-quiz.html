@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>12 Disciples Quiz: 50 Free Questions About Jesus's Apostles (KJV)</title>
-    <meta name="description" content="Test your knowledge of the 12 disciples with 50 free questions! Learn about Peter, John, James, and all of Jesus's apostles. Covers their lives, callings, martyrdoms, and characteristics.">
+    <title>12 Disciples Quiz: 55 Free Questions About Jesus's Apostles (KJV)</title>
+    <meta name="description" content="Test your knowledge of the 12 disciples with 55 free questions! Learn about Peter, John, James, and all of Jesus's apostles. Covers their lives, callings, martyrdoms, and characteristics.">
     <meta name="keywords" content="12 disciples quiz, 12 apostles quiz, disciples of jesus quiz, name the 12 disciples, apostles quiz, peter james john quiz, jesus disciples test">
     <link rel="canonical" href="https://www.biblequizdaily.com/12-disciples-quiz">
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="12 Disciples Quiz: 50 Free Questions About Jesus's Apostles (KJV) | BibleQuizDaily">
-    <meta property="og:description" content="Can you name all 12 disciples? Test your knowledge with 50 questions covering their callings, characteristics, and what happened to each apostle after Pentecost!">
+    <meta property="og:title" content="12 Disciples Quiz: 55 Free Questions About Jesus's Apostles (KJV) | BibleQuizDaily">
+    <meta property="og:description" content="Can you name all 12 disciples? Test your knowledge with 55 questions covering their callings, characteristics, and what happened to each apostle after Pentecost!">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.biblequizdaily.com/12-disciples-quiz">
     <meta property="og:image" content="https://biblequizdaily.com/_Header_Logo_.png">
@@ -22,8 +22,8 @@
 
     <!-- Twitter/X Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="12 Disciples Quiz: 50 Free Questions About Jesus's Apostles (KJV) | BibleQuizDaily">
-    <meta name="twitter:description" content="Can you name all 12 disciples? 50 questions covering their callings, characteristics, and what happened after Pentecost!">
+    <meta name="twitter:title" content="12 Disciples Quiz: 55 Free Questions About Jesus's Apostles (KJV) | BibleQuizDaily">
+    <meta name="twitter:description" content="Can you name all 12 disciples? 55 questions covering their callings, characteristics, and what happened after Pentecost!">
     <meta name="twitter:image" content="https://biblequizdaily.com/_Header_Logo_.png">
 
     <!-- Verifications -->
@@ -58,8 +58,8 @@
           "@type": "WebPage",
           "@id": "https://www.biblequizdaily.com/12-disciples-quiz",
           "url": "https://www.biblequizdaily.com/12-disciples-quiz",
-          "name": "12 Disciples Quiz: 50 Free Questions About Jesus's Apostles (KJV)",
-          "description": "Test your knowledge of all 12 disciples with 50 free questions covering their callings, occupations, characteristics, ministries, and martyrdoms.",
+          "name": "12 Disciples Quiz: 55 Free Questions About Jesus's Apostles (KJV)",
+          "description": "Test your knowledge of all 12 disciples with 55 free questions covering their callings, occupations, characteristics, ministries, and martyrdoms.",
           "isPartOf": {"@id": "https://biblequizdaily.com/#website"},
           "inLanguage": "en-US"
         },
@@ -75,7 +75,7 @@
         },
         {
           "@type": "Quiz",
-          "name": "12 Disciples Quiz — 50 Free Questions",
+          "name": "12 Disciples Quiz — 55 Free Questions",
           "description": "Comprehensive quiz testing knowledge of all 12 disciples including their callings, occupations, characteristics, ministries, and martyrdoms.",
           "url": "https://www.biblequizdaily.com/12-disciples-quiz",
           "educationalLevel": "Beginner to Advanced",
@@ -107,7 +107,7 @@
           "name": "How many questions are in this quiz?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "This quiz contains 50 questions covering the names, occupations, callings, characteristics, ministries, and what happened to the disciples after Jesus's resurrection."
+            "text": "This quiz contains 55 questions covering the names, occupations, callings, characteristics, ministries, and what happened to the disciples after Jesus's resurrection."
           }
         },
         {
@@ -165,6 +165,148 @@
         .topic-item { background: white; padding: 15px; border-radius: 10px; border-left: 4px solid var(--primary); font-weight: 600; color: var(--text-dark); }
         @media (max-width: 768px) { .intro-card h1 { font-size: 28px; } .quiz-stats { flex-direction: column; } }
     </style>
+<script>document.documentElement.classList.add("js");</script>
+<style id="qa-css">
+        /* ON-PAGE QUESTIONS & ANSWERS */
+        .qa-list { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+        .qa-item { background: #f8f9ff; border: 1.5px solid #e4dff5; border-radius: 14px; padding: 20px 22px; }
+        .qa-q { font-size: 17px; font-weight: 700; color: var(--text-dark); line-height: 1.5; margin-bottom: 12px; }
+        .qa-q span { color: var(--primary); margin-right: 6px; }
+        .qa-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .qa-opt { font-family: inherit; text-align: left; background: white; border-radius: 10px; padding: 12px 14px; font-size: 15px; color: #3a3a4a; border: 2px solid #ece8f7; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; line-height: 1.4; }
+        .qa-opt b { color: var(--primary-dark); margin-right: 6px; }
+        .qa-opt:hover:not(:disabled) { border-color: var(--primary); transform: translateX(3px); }
+        .qa-opt:disabled { cursor: default; }
+        .qa-opt.correct { background: #51cf66; border-color: #51cf66; color: white; }
+        .qa-opt.incorrect { background: #ff6b6b; border-color: #ff6b6b; color: white; }
+        .qa-opt.correct b, .qa-opt.incorrect b { color: white; }
+        .qa-item.answered .qa-opt:not(.correct):not(.incorrect) { opacity: .55; }
+        .qa-ans { margin-top: 12px; padding: 14px 16px; background: #edfbef; border-left: 4px solid #51cf66; border-radius: 0 10px 10px 0; font-size: 15px; color: #2d3436; line-height: 1.6; }
+        .qa-item.wrong .qa-ans { background: #fff1f1; border-left-color: #ff6b6b; }
+        .qa-verdict { display: none; font-weight: 800; margin-right: 6px; }
+        .qa-item.right .qa-verdict.ok, .qa-item.wrong .qa-verdict.no { display: inline; }
+        .qa-verdict.ok { color: #166534; } .qa-verdict.no { color: #c0392b; }
+        .qa-ans strong { color: #166534; }
+        .qa-ref { display: block; margin-top: 6px; font-style: italic; color: var(--primary); font-weight: 600; font-size: 14px; }
+        .js .qa-item:not(.answered) .qa-ans { display: none; }
+
+        /* STICKY SCORE TRACKER */
+        .tracker { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 500; background: #2d1b69; color: white; border-radius: 30px; padding: 10px 20px; font-size: 14px; font-weight: 700; display: none; gap: 16px; align-items: center; box-shadow: 0 8px 28px rgba(0,0,0,.3); white-space: nowrap; }
+        .tracker.show { display: flex; }
+        .tracker .t-ok { color: #8ef0a0; } .tracker .t-no { color: #ffb0b0; }
+
+        /* RESULTS */
+        .results { display: none; margin-top: 30px; background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%); border: 2px solid #e4dff5; border-radius: 18px; padding: 30px 24px; text-align: center; }
+        .results.show { display: block; }
+        .score-circle { width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; box-shadow: 0 12px 32px rgba(102,126,234,.4); }
+        .score-pct { font-size: 46px; font-weight: 900; line-height: 1; }
+        .score-raw { font-size: 14px; font-weight: 700; opacity: .85; margin-top: 4px; }
+        .results h2 { font-family: 'Merriweather', serif; font-size: 26px; color: var(--text-dark); margin-bottom: 8px; }
+        .results-msg { font-size: 17px; color: var(--text-light); margin-bottom: 22px; }
+        .share-label { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+        .share-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 26px; }
+        .share-btn { font-family: inherit; border: none; cursor: pointer; color: white; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 24px; }
+        .share-fb { background: #1877F2; } .share-wa { background: #25D366; } .share-x { background: #111; } .share-copy { background: #6c5ce7; }
+        .next-quiz { display: flex; align-items: center; gap: 14px; text-align: left; text-decoration: none; background: white; border: 2px solid var(--primary); border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; }
+        .next-quiz:hover { background: #f4f2ff; }
+        .next-emoji { font-size: 34px; flex-shrink: 0; }
+        .next-label { font-size: 11px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: var(--primary); }
+        .next-title { font-family: 'Merriweather', serif; font-size: 17px; font-weight: 900; color: var(--text-dark); line-height: 1.3; }
+        .next-arrow { margin-left: auto; font-size: 22px; color: var(--primary); font-weight: 900; }
+        .retry-btn { font-family: inherit; background: none; border: 2px solid #b2bec3; color: var(--text-light); font-weight: 700; font-size: 15px; padding: 10px 22px; border-radius: 24px; cursor: pointer; margin-top: 6px; }
+        @media (max-width: 560px) { .esv-card .esv-img { width: 100% !important; height: 220px; } .esv-card .esv-img img { width: 100% !important; object-fit: contain !important; } }
+        @media (max-width: 768px) { .intro-card { padding: 26px 20px; } .intro-card h1 { font-size: 28px; } .quiz-stats { flex-direction: column; } .qa-opts { grid-template-columns: 1fr; } .results { padding: 24px 16px; } }
+    .ck-wrap { max-width: 860px; margin: 4px auto 52px; padding: 0 20px; }
+    .ck { display: block; text-decoration: none; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 0 0 #e8c650, 0 8px 32px rgba(59,31,110,.13); border: 1.5px solid #e8e2f4; transition: box-shadow .22s, transform .22s; }
+    .ck:hover { box-shadow: 0 2px 0 0 #e8c650, 0 16px 48px rgba(59,31,110,.2); transform: translateY(-2px); }
+    .ck-top { background: linear-gradient(135deg, #1e1250 0%, #2d1b69 55%, #4b2f86 100%); padding: 18px 24px 16px; display: flex; align-items: center; gap: 12px; }
+    .ck-emoji { font-size: 32px; flex-shrink: 0; }
+    .ck-pain { font-family: 'Merriweather', serif; font-size: 16px; font-weight: 900; color: white; line-height: 1.4; flex: 1; }
+    .ck-pain em { font-style: normal; color: #e8c650; }
+    .ck-bottom { display: flex; align-items: stretch; }
+    .ck-img-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 16px 20px; background: #faf8ff; border-right: 1.5px solid #e8e2f4; min-width: 130px; }
+    .ck-img-wrap img { width: 84px; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.25); display: block; }
+    .ck-solution { flex: 1; padding: 16px 16px 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .ck-label { font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #5a3e8a; }
+    .ck-list { display: flex; flex-direction: column; gap: 3px; }
+    .ck-item { font-size: 12px; color: #4a3a6a; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+    .ck-item::before { content: '✓'; color: #166534; font-weight: 900; font-size: 11px; flex-shrink: 0; }
+    .ck-cta-col { flex-shrink: 0; border-left: 1.5px solid #e8e2f4; padding: 16px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #faf8ff; min-width: 148px; text-align: center; }
+    .ck-save { font-size: 10px; font-weight: 900; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
+    .ck-price { display: flex; align-items: baseline; gap: 6px; }
+    .ck-was { font-size: 12px; color: #b0a8c0; text-decoration: line-through; font-weight: 600; }
+    .ck-now { font-family: 'Merriweather', serif; font-size: 34px; font-weight: 900; color: #2d1b69; line-height: 1; }
+    .ck-btn { display: block; width: 100%; background: linear-gradient(135deg, #5a3e8a, #2d1b69); color: white; font-size: 13px; font-weight: 900; padding: 11px 12px; border-radius: 9px; text-align: center; box-shadow: 0 4px 14px rgba(59,31,110,.3); transition: transform .2s; }
+    .ck:hover .ck-btn { transform: scale(1.03); }
+    .ck-fine { font-size: 10px; color: #9a8ab0; font-weight: 600; }
+    /* bigger version inside the results card */
+    .ck-results .ck-top { padding: 20px 24px 18px; }
+    .ck-results .ck-pain { font-size: 19px; }
+    .ck-results .ck-emoji { font-size: 38px; }
+    .ck-results .ck-img-wrap { min-width: 160px; padding: 20px; }
+    .ck-results .ck-img-wrap img { width: 120px; }
+    .ck-results .ck-label { font-size: 11px; }
+    .ck-results .ck-item { font-size: 14px; }
+    .ck-results .ck-now { font-size: 40px; }
+    .ck-results .ck-btn { font-size: 15px; padding: 14px 12px; }
+    @media(max-width:620px) { .ck-results .ck-img-wrap img { width: 150px; } .ck-results .ck-pain { font-size: 17px; } }
+    /* compact strip used between questions */
+    .ck-strip { display: flex; align-items: center; gap: 14px; text-decoration: none; background: linear-gradient(135deg, #1e1250 0%, #4b2f86 100%); border-radius: 14px; padding: 12px 16px; margin: 6px 0; box-shadow: 0 2px 0 0 #e8c650, 0 6px 20px rgba(59,31,110,.18); }
+    .ck-strip img { width: 52px; border-radius: 5px; box-shadow: 0 4px 12px rgba(0,0,0,.35); flex-shrink: 0; }
+    .ck-strip-text { flex: 1; min-width: 0; }
+    .ck-strip-title { font-family: 'Merriweather', serif; font-size: 15px; font-weight: 900; color: white; line-height: 1.3; }
+    .ck-strip-sub { font-size: 12px; color: #dcc8ff; font-weight: 600; margin-top: 2px; }
+    .ck-strip-btn { flex-shrink: 0; background: #FFD700; color: #2d1b69; font-size: 12px; font-weight: 900; padding: 8px 14px; border-radius: 20px; white-space: nowrap; }
+    @media(max-width:620px) {
+        .ck-top { padding: 14px 16px 12px; }
+        .ck-pain { font-size: 14px; }
+        .ck-bottom { flex-wrap: wrap; }
+        .ck-img-wrap { border-right: none; border-bottom: 1.5px solid #e8e2f4; width: 100%; padding: 14px 20px; }
+        .ck-cta-col { border-left: none; border-top: 1.5px solid #e8e2f4; width: 100%; padding: 14px 16px; }
+        .ck-strip { flex-wrap: wrap; }
+        .ck-strip-btn { width: 100%; text-align: center; }
+    }
+
+/* compact stats + mobile tightening (quiz-first layout) */
+.qa-list .ck-strip{margin:4px 0}
+.results .ck{text-align:left}
+@media(max-width:640px){
+ .container{margin-top:16px!important}
+ .intro-card{padding:20px!important}
+ .intro-card h1{font-size:24px!important;margin-bottom:10px!important}
+ .intro-card .subtitle{font-size:15px!important;margin-top:0!important;margin-bottom:6px!important}
+ .qa-item{padding:16px 14px}
+ .share-btn{flex:1 1 45%}
+}
+
+/* stats + topics as compact lists instead of tiles */
+.intro-card .quiz-stats{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:2px 0!important;margin:10px 0 14px!important;font-size:16px}
+.intro-card .quiz-stats .stat-item{background:none!important;padding:0!important;border-radius:0;display:inline-flex;align-items:baseline;gap:6px;text-align:left}
+.intro-card .quiz-stats .stat-item+.stat-item::before{content:"\00b7";margin:0 10px;color:#b2bec3;font-weight:900}
+.intro-card .quiz-stats .stat-number{font-size:16px!important;font-weight:800}
+.intro-card .quiz-stats .stat-label{font-size:15px!important}
+.topics-covered{background:none!important;padding:0!important;margin-top:12px!important}
+.topics-covered h2{font-size:18px!important;margin-bottom:6px!important}
+.topics-covered .topics-grid{display:block!important;columns:3;column-gap:24px;margin-top:4px!important}
+.topics-covered .topic-item{background:none!important;border-left:none!important;border-radius:0;padding:4px 0!important;font-size:15px;break-inside:avoid;font-weight:600}
+.topics-covered>p{margin-top:10px!important;font-size:15px!important;line-height:1.6!important}
+@media(max-width:640px){.topics-covered .topics-grid{columns:2;column-gap:14px}.topics-covered .topic-item{font-size:14px;padding:3px 0!important}.intro-card .quiz-stats{font-size:15px;gap:2px 16px!important}.intro-card .quiz-stats .stat-item+.stat-item::before{display:none}.intro-card>p,.intro-card p{font-size:15.5px!important;line-height:1.6!important;margin-bottom:8px!important}}
+
+</style>
+<style id="rq-css">
+.rq-card{max-width:900px;margin:22px auto;padding:0 20px}
+.rq-in{background:#fff;border-radius:16px;padding:18px 22px 10px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.rq-in h3{font-family:'Merriweather',serif;font-size:19px;color:#2d3436;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid #eef0f6}
+.ql-list{list-style:none;display:grid;grid-template-columns:1fr;gap:0 28px;margin:0;padding:0}
+@media(min-width:700px){.ql-list{grid-template-columns:repeat(2,1fr)}}
+.ql-item a{display:flex;align-items:center;gap:11px;padding:10px 6px;border-bottom:1px solid #e9edf1;text-decoration:none;color:#2d3436;border-radius:8px;transition:background .12s}
+.ql-item a:hover{background:#eef1ff}.ql-item a:hover .ql-title{color:#667eea}
+.ql-icon{font-size:20px;width:26px;text-align:center;flex-shrink:0}
+.ql-title{font-weight:700;font-size:15.5px;flex:1;min-width:0}
+.ql-go{color:#b2bec3;font-weight:900}
+footer li{margin-bottom:6px!important}
+@media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
+</style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N3G4FWBF" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -179,39 +321,616 @@
                 <a href="new-testament-quiz">New Testament</a>
                 <a href="jesus-life-quiz">Jesus's Life</a>
                 <a href="free-resources">Free Resources</a>
-                <a href="complete-easter-bundle" style="background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%); color: white; padding: 8px 16px; border-radius: 8px; font-weight: 700;">🎁 Easter Products</a>
-                <a href="ultimate-easter-sunday-school-kit" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 14px; border-radius: 8px; font-weight: 700;">✍️ Blog</a>
+                <a href="blog" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 14px; border-radius: 8px; font-weight: 700;">✍️ Blog</a>
             </div>
         </nav>
     </header>
 
-    <div style="max-width: 1200px; margin: 20px auto; padding: 0 20px;">
-        <div style="background: linear-gradient(135deg, #f0f3ff 0%, #fff 100%); border: 2px solid #c5cff8; border-radius: 16px; padding: 24px;">
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-                <span style="font-size: 28px;">🎯</span>
-                <h3 style="font-size: 20px; font-weight: 800; color: #2d3436; margin: 0;">More Free Bible Quizzes</h3>
+    <!-- CHRISTMAS MINISTRY KIT BANNER -->
+        <style>
+        .xk-wrap { max-width: 980px; margin: 4px auto 56px; padding: 0 10px; }
+        .xk { display: block; text-decoration: none; border-radius: 20px; overflow: hidden; background: #fff; border: 2px solid #e8c650; box-shadow: 0 3px 0 0 #e8c650, 0 14px 44px rgba(45,27,105,.22); transition: transform .22s, box-shadow .22s; }
+        .xk:hover { transform: translateY(-3px); box-shadow: 0 3px 0 0 #e8c650, 0 22px 56px rgba(45,27,105,.3); }
+        .xk-top { background: linear-gradient(135deg, #140c3a 0%, #2d1b69 55%, #4b2f86 100%); padding: 24px 30px 22px; display: flex; align-items: center; gap: 16px; position: relative; }
+        .xk-top::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #2d1b69, #e8c650 35%, #e8c650 65%, #2d1b69); }
+        .xk-emoji { font-size: 42px; flex-shrink: 0; }
+        .xk-eyebrow { font-size: 11px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; color: #e8c650; margin-bottom: 4px; }
+        .xk-head { font-family: 'Merriweather', serif; font-size: 24px; font-weight: 900; color: #fff; line-height: 1.3; }
+        .xk-head em { font-style: normal; color: #e8c650; }
+        .xk-body { display: flex; align-items: stretch; }
+        .xk-img { flex-shrink: 0; background: linear-gradient(180deg, #faf8ff, #f1ecff); display: flex; align-items: center; justify-content: center; padding: 24px 28px; border-right: 1.5px solid #ece6f8; }
+        .xk-img img { width: 170px; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.3); display: block; transform: rotate(-2deg); }
+        .xk-list { flex: 1; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+        .xk-label { font-size: 11px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #5a3e8a; margin-bottom: 2px; }
+        .xk-item { font-size: 15px; font-weight: 600; color: #2d2040; display: flex; align-items: center; gap: 9px; }
+        .xk-item::before { content: '✓'; color: #166534; font-weight: 900; flex-shrink: 0; }
+        .xk-item.bonus { color: #8a5a00; }
+        .xk-item.bonus::before { content: '🎁'; }
+        .xk-cta { flex-shrink: 0; width: 220px; padding: 22px 22px; background: #faf8ff; border-left: 1.5px solid #ece6f8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+        .xk-save { font-size: 11px; font-weight: 900; color: #fff; background: #166534; padding: 4px 12px; border-radius: 20px; letter-spacing: .4px; }
+        .xk-was { font-size: 14px; color: #b0a8c0; text-decoration: line-through; font-weight: 600; }
+        .xk-now { font-family: 'Merriweather', serif; font-size: 48px; font-weight: 900; color: #2d1b69; line-height: 1; }
+        .xk-btn { display: block; width: 100%; background: linear-gradient(135deg, #e8c650, #c9960a); color: #1e1250; font-size: 16px; font-weight: 900; padding: 14px 12px; border-radius: 11px; box-shadow: 0 6px 20px rgba(201,150,10,.4); }
+        .xk:hover .xk-btn { filter: brightness(1.06); }
+        .xk-fine { font-size: 11px; color: #9a8ab0; font-weight: 600; }
+        @media (max-width: 760px) {
+            .xk-top { padding: 18px 18px 16px; }
+            .xk-emoji { font-size: 34px; }
+            .xk-head { font-size: 19px; }
+            .xk-body { flex-direction: column; }
+            .xk-img { border-right: none; border-bottom: 1.5px solid #ece6f8; padding: 20px; }
+            .xk-img img { width: 160px; }
+            .xk-list { padding: 18px 20px; }
+            .xk-cta { width: 100%; border-left: none; border-top: 1.5px solid #ece6f8; padding: 18px 20px 22px; }
+        }
+        </style>
+
+        <div class="xk-wrap">
+          <a href="christmas-ministry-kit" class="xk" aria-label="Christmas Ministry Kit Bundle">
+            <div class="xk-top">
+              <div class="xk-emoji">🎄</div>
+              <div>
+                <div class="xk-eyebrow">Christmas Ministry Kit</div>
+                <div class="xk-head">Planning a Christmas program? <em>It&rsquo;s done for you.</em></div>
+              </div>
+            </div>
+            <div class="xk-body">
+              <div class="xk-img">
+                <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle: 5 printable Nativity Bible activities">
+              </div>
+              <div class="xk-list">
+                <div class="xk-label">5 printable Nativity activities</div>
+                <div class="xk-item">Nativity Bible Quiz &mdash; 30 questions</div>
+                <div class="xk-item">Nativity Bingo &mdash; 50 cards + caller&rsquo;s card</div>
+                <div class="xk-item">Christmas Bible Crossword &mdash; 3 levels</div>
+                <div class="xk-item">Christmas Scavenger Hunt &mdash; 20 clues</div>
+                <div class="xk-item">Who Said It? Christmas Edition &mdash; 25 cards</div>
+                <div class="xk-item bonus">Bonus: 25 Days of Christmas Advent Devotional</div>
+              </div>
+              <div class="xk-cta">
+                <div class="xk-save">SAVE 23%</div>
+                <div class="xk-was">$21.95</div>
+                <div class="xk-now">$16.99</div>
+                <div class="xk-btn">Get the Christmas Kit &rarr;</div>
+                <div class="xk-fine">&#9889; Instant download &middot; print at home</div>
+              </div>
+            </div>
+          </a>
+        </div>
+<style>
+/* compact Christmas kit banner on phones (keeps the quiz close to the top) */
+.xk-wrap{margin:14px auto 18px!important}
+@media(max-width:760px){
+ .xk-wrap{padding:0 14px!important;margin:12px auto 14px!important}
+ .xk-top{padding:11px 14px!important;gap:10px!important}
+ .xk-emoji{font-size:24px!important}
+ .xk-eyebrow{font-size:10px!important;margin-bottom:2px!important}
+ .xk-head{font-size:15px!important}
+ .xk-body{flex-direction:row!important}
+ .xk-img{border-bottom:none!important;border-right:1.5px solid #ece6f8!important;padding:10px!important}
+ .xk-img img{width:60px!important}
+ .xk-list{display:none!important}
+ .xk-cta{width:auto!important;flex:1;border-top:none!important;border-left:none!important;padding:10px 12px!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:6px 10px!important}
+ .xk-save{order:1;font-size:10px!important;padding:3px 9px!important}
+ .xk-was{order:2;font-size:12px!important}
+ .xk-now{order:3;font-size:26px!important}
+ .xk-btn{order:4;font-size:13px!important;padding:9px 8px!important}
+ .xk-fine{display:none!important}
+}
+</style>
+
+<script>
+    (function(){
+        var imgs=['esv.jpg','esv1.jpg','esv2.jpg','esv3.jpg','esv4.jpg'];
+        var cur=0;
+        function upd(i){var el=document.getElementById('esv-main-img');el.style.opacity='0';setTimeout(function(){el.src=imgs[i];el.style.opacity='1';},200);cur=i;}
+        window.esvNext=function(){upd((cur+1)%imgs.length);};
+        window.esvPrev=function(){upd((cur-1+imgs.length)%imgs.length);};
+    })();
+    </script>
+<div class="container">
+        <div class="intro-card">
+            <h1>✝️ 12 Disciples Quiz: How Well Do You Know Jesus's Apostles?</h1>
+            <p style="font-size: 20px; color: #667eea; font-weight: 600; margin-bottom: 20px;">Test Your Knowledge of Peter, John, James, and All 12 Disciples - 55 Questions from Scripture</p>
+            
+            <div class="quiz-stats">
+                <div class="stat-item">
+                    <div class="stat-number">📊 55</div>
+                    <div class="stat-label">Questions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">⏱️ 15-20</div>
+                    <div class="stat-label">Minutes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">🟡 Mixed</div>
+                    <div class="stat-label">Difficulty</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">👥 12 Apostles</div>
+                    <div class="stat-label">Coverage</div>
+                </div>
             </div>
             
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;">
-                <a href="books-of-the-bible-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">📚</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Books of the Bible</span>
+            <div style="text-align: center; margin: 30px 0;">
+            </div>
+            
+            <div class="topics-covered">
+                <h2>👥 What This Quiz Covers</h2>
+                <div class="topics-grid">
+                    <div class="topic-item">📋 Names of All 12 Disciples</div>
+                    <div class="topic-item">🎣 Their Occupations & Callings</div>
+                    <div class="topic-item">💪 Personalities & Characteristics</div>
+                    <div class="topic-item">🔥 Ministry After Pentecost</div>
+                    <div class="topic-item">✍️ Books They Wrote</div>
+                    <div class="topic-item">⛪ How They Died (Martyrdoms)</div>
+                </div>
+            </div>
+
+            <h2 id="quiz" style="font-family: 'Merriweather', serif; font-size: 26px; color: #2d3436; margin: 18px 0 6px;">Take the 12 Disciples Quiz</h2>
+            <p style="font-size: 16px; color: #636e72; line-height: 1.6; margin-bottom: 16px;">Tap an answer for each question. You&rsquo;ll see right away if you got it, with the verse to back it up. Answer all 55 to get your score.</p>
+            <div class="qa-list">
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>1.</span>What were Peter and Andrew doing when Jesus called them?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Mending nets</button><button type="button" class="qa-opt"><b>B</b>Fishing</button><button type="button" class="qa-opt"><b>C</b>Building boats</button><button type="button" class="qa-opt"><b>D</b>Selling fish</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Fishing</strong><br>And Jesus, walking by the sea of Galilee, saw two brethren, Simon called Peter, and Andrew his brother, casting a net into the sea: for they were fishers.<span class="qa-ref">Matthew 4:18</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>2.</span>Which two disciples were brothers and sons of Zebedee?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peter and Andrew</button><button type="button" class="qa-opt"><b>B</b>James and John</button><button type="button" class="qa-opt"><b>C</b>Philip and Bartholomew</button><button type="button" class="qa-opt"><b>D</b>James and Judas</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) James and John</strong><br>And going on from thence, he saw other two brethren, James the son of Zebedee, and John his brother, in a ship with Zebedee their father, mending their nets; and he called them.<span class="qa-ref">Matthew 4:21</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>3.</span>How many disciples did Jesus choose to be His closest followers?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>7</button><button type="button" class="qa-opt"><b>B</b>10</button><button type="button" class="qa-opt"><b>C</b>12</button><button type="button" class="qa-opt"><b>D</b>70</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 12</strong><br>And he ordained twelve, that they should be with him, and that he might send them forth to preach.<span class="qa-ref">Mark 3:14</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>4.</span>What name did Jesus give to Simon?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Rock</button><button type="button" class="qa-opt"><b>B</b>Peter</button><button type="button" class="qa-opt"><b>C</b>Cephas</button><button type="button" class="qa-opt"><b>D</b>Simon Peter</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Peter</strong><br>And Simon he surnamed Peter.<span class="qa-ref">Mark 3:16</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>5.</span>What nickname did Jesus give to James and John?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Sons of Thunder</button><button type="button" class="qa-opt"><b>B</b>Sons of Light</button><button type="button" class="qa-opt"><b>C</b>Sons of the Kingdom</button><button type="button" class="qa-opt"><b>D</b>Fishers of Men</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Sons of Thunder</strong><br>And James the son of Zebedee, and John the brother of James; and he surnamed them Boanerges, which is, The sons of thunder.<span class="qa-ref">Mark 3:17</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>6.</span>What was Matthew&#x27;s occupation before Jesus called him?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Fisherman</button><button type="button" class="qa-opt"><b>B</b>Tax collector</button><button type="button" class="qa-opt"><b>C</b>Carpenter</button><button type="button" class="qa-opt"><b>D</b>Pharisee</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Tax collector</strong><br>And as Jesus passed forth from thence, he saw a man, named Matthew, sitting at the receipt of custom: and he saith unto him, Follow me. And he arose, and followed him.<span class="qa-ref">Matthew 9:9</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>7.</span>Which disciple doubted Jesus&#x27;s resurrection until he saw Jesus&#x27;s wounds?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peter</button><button type="button" class="qa-opt"><b>B</b>Philip</button><button type="button" class="qa-opt"><b>C</b>Thomas</button><button type="button" class="qa-opt"><b>D</b>Andrew</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Thomas</strong><br>Then saith he to Thomas, Reach hither thy finger, and behold my hands; and reach hither thy hand, and thrust it into my side: and be not faithless, but believing.<span class="qa-ref">John 20:27</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>8.</span>What did Jesus promise to make Peter and Andrew?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Fishers of men</button><button type="button" class="qa-opt"><b>B</b>Mighty warriors</button><button type="button" class="qa-opt"><b>C</b>Great teachers</button><button type="button" class="qa-opt"><b>D</b>Royal priests</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Fishers of men</strong><br>And he said unto them, Follow me, and I will make you fishers of men.<span class="qa-ref">Matthew 4:19</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>9.</span>Which disciple betrayed Jesus for thirty pieces of silver?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Judas Iscariot</button><button type="button" class="qa-opt"><b>B</b>Judas Thaddaeus</button><button type="button" class="qa-opt"><b>C</b>Simon the Zealot</button><button type="button" class="qa-opt"><b>D</b>Bartholomew</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Judas Iscariot</strong><br>Then one of the twelve, called Judas Iscariot, went unto the chief priests, And said unto them, What will ye give me, and I will deliver him unto you? And they covenanted with him for thirty pieces of silver.<span class="qa-ref">Matthew 26:14-15</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>10.</span>In which garden did the disciples fall asleep while Jesus prayed?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Garden of Eden</button><button type="button" class="qa-opt"><b>B</b>Garden of Gethsemane</button><button type="button" class="qa-opt"><b>C</b>Olive Garden</button><button type="button" class="qa-opt"><b>D</b>King&#x27;s Garden</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Garden of Gethsemane</strong><br>And he cometh unto the disciples, and findeth them asleep, and saith unto Peter, What, could ye not watch with me one hour?<span class="qa-ref">Matthew 26:40</span></div>
+              </div>
+            <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
+              <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
+              <div class="ck-strip-text">
+                <div class="ck-strip-title">Running a Christmas Bible study or party?</div>
+                <div class="ck-strip-sub">5 printable Nativity activities + free Advent devotional &middot; $16.99</div>
+              </div>
+              <div class="ck-strip-btn">See the Kit &rarr;</div>
+            </a>
+
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>11.</span>How many times did Peter deny knowing Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>One time</button><button type="button" class="qa-opt"><b>B</b>Two times</button><button type="button" class="qa-opt"><b>C</b>Three times</button><button type="button" class="qa-opt"><b>D</b>Seven times</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Three times</strong><br>But Peter said, Man, I know not what thou sayest. And immediately, while he yet spake, the cock crew.<span class="qa-ref">Luke 22:60</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>12.</span>Which disciple is referred to as &#x27;the one whom Jesus loved&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peter</button><button type="button" class="qa-opt"><b>B</b>James</button><button type="button" class="qa-opt"><b>C</b>John</button><button type="button" class="qa-opt"><b>D</b>Andrew</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) John</strong><br>Now there was leaning on Jesus&#x27; bosom one of his disciples, whom Jesus loved.<span class="qa-ref">John 13:23</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>13.</span>What power did Jesus give to His twelve disciples?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>To heal the sick and cast out demons</button><button type="button" class="qa-opt"><b>B</b>To raise the dead only</button><button type="button" class="qa-opt"><b>C</b>To control the weather</button><button type="button" class="qa-opt"><b>D</b>To read minds</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) To heal the sick and cast out demons</strong><br>And when he had called unto him his twelve disciples, he gave them power against unclean spirits, to cast them out, and to heal all manner of sickness and all manner of disease.<span class="qa-ref">Matthew 10:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>14.</span>Which disciple declared &#x27;Thou art the Christ, the Son of the living God&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>John</button><button type="button" class="qa-opt"><b>B</b>Peter</button><button type="button" class="qa-opt"><b>C</b>James</button><button type="button" class="qa-opt"><b>D</b>Philip</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Peter</strong><br>And Simon Peter answered and said, Thou art the Christ, the Son of the living God.<span class="qa-ref">Matthew 16:16</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>15.</span>From which region were most of the disciples originally from?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Judea</button><button type="button" class="qa-opt"><b>B</b>Samaria</button><button type="button" class="qa-opt"><b>C</b>Galilee</button><button type="button" class="qa-opt"><b>D</b>Perea</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Galilee</strong><br>And the day following Jesus would go forth into Galilee, and findeth Philip, and saith unto him, Follow me.<span class="qa-ref">John 1:43</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>16.</span>Which disciple asked Jesus to &#x27;show us the Father&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Thomas</button><button type="button" class="qa-opt"><b>B</b>Philip</button><button type="button" class="qa-opt"><b>C</b>Andrew</button><button type="button" class="qa-opt"><b>D</b>Bartholomew</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Philip</strong><br>Philip saith unto him, Lord, shew us the Father, and it sufficeth us.<span class="qa-ref">John 14:8</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>17.</span>Which disciple did Philip bring to Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Andrew</button><button type="button" class="qa-opt"><b>B</b>Bartholomew (Nathanael)</button><button type="button" class="qa-opt"><b>C</b>Matthew</button><button type="button" class="qa-opt"><b>D</b>James</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Bartholomew (Nathanael)</strong><br>Philip findeth Nathanael, and saith unto him, We have found him, of whom Moses in the law, and the prophets, did write, Jesus of Nazareth, the son of Joseph.<span class="qa-ref">John 1:45</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>18.</span>What did Jesus say about Nathanael when He first saw him?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He is a man of faith</button><button type="button" class="qa-opt"><b>B</b>He is an Israelite with no deceit</button><button type="button" class="qa-opt"><b>C</b>He will be a great fisher</button><button type="button" class="qa-opt"><b>D</b>He will write many books</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) He is an Israelite with no deceit</strong><br>Jesus saw Nathanael coming to him, and saith of him, Behold an Israelite indeed, in whom is no guile!<span class="qa-ref">John 1:47</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>19.</span>Which disciple found the boy with five loaves and two fish?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peter</button><button type="button" class="qa-opt"><b>B</b>Andrew</button><button type="button" class="qa-opt"><b>C</b>Philip</button><button type="button" class="qa-opt"><b>D</b>John</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Andrew</strong><br>One of his disciples, Andrew, Simon Peter&#x27;s brother, saith unto him, There is a lad here, which hath five barley loaves, and two small fishes.<span class="qa-ref">John 6:8-9</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>20.</span>Which disciple walked on water with Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>John</button><button type="button" class="qa-opt"><b>B</b>James</button><button type="button" class="qa-opt"><b>C</b>Peter</button><button type="button" class="qa-opt"><b>D</b>Andrew</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Peter</strong><br>And he said, Come. And when Peter was come down out of the ship, he walked on the water, to go to Jesus.<span class="qa-ref">Matthew 14:29</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>21.</span>Which three disciples witnessed Jesus&#x27;s transfiguration?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peter, James, and John</button><button type="button" class="qa-opt"><b>B</b>Peter, Andrew, and John</button><button type="button" class="qa-opt"><b>C</b>James, John, and Philip</button><button type="button" class="qa-opt"><b>D</b>Peter, James, and Andrew</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Peter, James, and John</strong><br>And after six days Jesus taketh Peter, James, and John his brother, and bringeth them up into an high mountain apart, And was transfigured before them.<span class="qa-ref">Matthew 17:1-2</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>22.</span>What does Thomas&#x27;s surname &#x27;Didymus&#x27; mean?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Believer</button><button type="button" class="qa-opt"><b>B</b>The Twin</button><button type="button" class="qa-opt"><b>C</b>The Zealous</button><button type="button" class="qa-opt"><b>D</b>The Brave</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The Twin</strong><br>Then said Thomas, which is called Didymus, unto his fellowdisciples, Let us also go, that we may die with him.<span class="qa-ref">John 11:16</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>23.</span>What was the other Judas (not Iscariot) also called?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Judas Zealot</button><button type="button" class="qa-opt"><b>B</b>Judas Barsabbas</button><button type="button" class="qa-opt"><b>C</b>Judas Thaddaeus</button><button type="button" class="qa-opt"><b>D</b>Judas Alpheus</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Judas Thaddaeus</strong><br>Judas saith unto him, not Iscariot, Lord, how is it that thou wilt manifest thyself unto us, and not unto the world?<span class="qa-ref">John 14:22</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>24.</span>Who replaced Judas Iscariot as the twelfth apostle?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Paul</button><button type="button" class="qa-opt"><b>B</b>Barnabas</button><button type="button" class="qa-opt"><b>C</b>Matthias</button><button type="button" class="qa-opt"><b>D</b>Silas</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Matthias</strong><br>And they prayed, and said, Thou, Lord, which knowest the hearts of all men, shew whether of these two thou hast chosen, That he may take part of this ministry and apostleship, from which Judas by transgression fell.<span class="qa-ref">Acts 1:24-25</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>25.</span>Which two disciples did Jesus send to prepare the Last Supper?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peter and Andrew</button><button type="button" class="qa-opt"><b>B</b>James and John</button><button type="button" class="qa-opt"><b>C</b>Peter and John</button><button type="button" class="qa-opt"><b>D</b>Philip and Bartholomew</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Peter and John</strong><br>Then came the day of unleavened bread, when the passover must be killed. And he sent Peter and John, saying, Go and prepare us the passover, that we may eat.<span class="qa-ref">Luke 22:7-8</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>26.</span>What did Jesus call His chosen twelve disciples?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Twelve</button><button type="button" class="qa-opt"><b>B</b>Apostles</button><button type="button" class="qa-opt"><b>C</b>The Sent Ones</button><button type="button" class="qa-opt"><b>D</b>The Foundation</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Apostles</strong><br>And when it was day, he called unto him his disciples: and of them he chose twelve, whom also he named apostles.<span class="qa-ref">Luke 6:13</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>27.</span>Which disciple was killed by Herod with a sword?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>James son of Zebedee</button><button type="button" class="qa-opt"><b>B</b>James son of Alphaeus</button><button type="button" class="qa-opt"><b>C</b>John</button><button type="button" class="qa-opt"><b>D</b>Peter</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) James son of Zebedee</strong><br>Now about that time Herod the king stretched forth his hands to vex certain of the church. And he killed James the brother of John with the sword.<span class="qa-ref">Acts 12:1-2</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>28.</span>With which disciple did Peter heal the lame beggar at the temple gate?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>James</button><button type="button" class="qa-opt"><b>B</b>John</button><button type="button" class="qa-opt"><b>C</b>Andrew</button><button type="button" class="qa-opt"><b>D</b>Philip</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) John</strong><br>Then Peter said, Silver and gold have I none; but such as I have give I thee: In the name of Jesus Christ of Nazareth rise up and walk.<span class="qa-ref">Acts 3:6</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>29.</span>What did the Jewish leaders notice about Peter and John?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>They were educated scribes</button><button type="button" class="qa-opt"><b>B</b>They were unlearned but had been with Jesus</button><button type="button" class="qa-opt"><b>C</b>They were Roman citizens</button><button type="button" class="qa-opt"><b>D</b>They were Pharisees</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) They were unlearned but had been with Jesus</strong><br>Now when they saw the boldness of Peter and John, and perceived that they were unlearned and ignorant men, they marvelled; and they took knowledge of them, that they had been with Jesus.<span class="qa-ref">Acts 4:13</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>30.</span>What miracle caused Peter to recognize his sinfulness?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Walking on water</button><button type="button" class="qa-opt"><b>B</b>The miraculous catch of fish</button><button type="button" class="qa-opt"><b>C</b>Jesus calming the storm</button><button type="button" class="qa-opt"><b>D</b>The feeding of 5,000</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The miraculous catch of fish</strong><br>When Simon Peter saw it, he fell down at Jesus&#x27; knees, saying, Depart from me; for I am a sinful man, O Lord.<span class="qa-ref">Luke 5:8</span></div>
+              </div>
+            <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
+              <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
+              <div class="ck-strip-text">
+                <div class="ck-strip-title">Running a Christmas Bible study or party?</div>
+                <div class="ck-strip-sub">5 printable Nativity activities + free Advent devotional &middot; $16.99</div>
+              </div>
+              <div class="ck-strip-btn">See the Kit &rarr;</div>
+            </a>
+
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>31.</span>Which disciple cut off the servant&#x27;s ear in Gethsemane?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>James</button><button type="button" class="qa-opt"><b>B</b>Peter</button><button type="button" class="qa-opt"><b>C</b>Simon the Zealot</button><button type="button" class="qa-opt"><b>D</b>John</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Peter</strong><br>Then Simon Peter having a sword drew it, and smote the high priest&#x27;s servant, and cut off his right ear. The servant&#x27;s name was Malchus.<span class="qa-ref">John 18:10</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>32.</span>What was Simon the Zealot also called?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Simon the Canaanite</button><button type="button" class="qa-opt"><b>B</b>Simon the Rock</button><button type="button" class="qa-opt"><b>C</b>Simon the Faithful</button><button type="button" class="qa-opt"><b>D</b>Simon the Strong</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Simon the Canaanite</strong><br>And Andrew, and Philip, and Bartholomew, and Matthew, and Thomas, and James the son of Alphaeus, and Thaddaeus, and Simon the Canaanite.<span class="qa-ref">Mark 3:18</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>33.</span>Which disciple is always listed first in the lists of the twelve?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>John</button><button type="button" class="qa-opt"><b>B</b>James</button><button type="button" class="qa-opt"><b>C</b>Peter</button><button type="button" class="qa-opt"><b>D</b>Andrew</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Peter</strong><br>The first, Simon, who is called Peter, and Andrew his brother; James the son of Zebedee, and John his brother.<span class="qa-ref">Matthew 10:2</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>34.</span>How was Matthias chosen to replace Judas?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Jesus appeared and chose him</button><button type="button" class="qa-opt"><b>B</b>Peter appointed him</button><button type="button" class="qa-opt"><b>C</b>They cast lots</button><button type="button" class="qa-opt"><b>D</b>The disciples voted</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) They cast lots</strong><br>And they cast lots; and the lot fell upon Matthias; and he was numbered with the eleven apostles.<span class="qa-ref">Acts 1:26</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>35.</span>When Jesus asked how to feed 5,000, which disciple mentioned the cost would be 200 denarii?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Andrew</button><button type="button" class="qa-opt"><b>B</b>Philip</button><button type="button" class="qa-opt"><b>C</b>Matthew</button><button type="button" class="qa-opt"><b>D</b>Judas</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Philip</strong><br>Philip answered him, Two hundred pennyworth of bread is not sufficient for them, that every one of them may take a little.<span class="qa-ref">John 6:7</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>36.</span>In their first mission, where did Jesus tell the twelve NOT to go?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>To Judea</button><button type="button" class="qa-opt"><b>B</b>To the Gentiles and Samaritans</button><button type="button" class="qa-opt"><b>C</b>To Jerusalem</button><button type="button" class="qa-opt"><b>D</b>To foreign lands</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) To the Gentiles and Samaritans</strong><br>These twelve Jesus sent forth, and commanded them, saying, Go not into the way of the Gentiles, and into any city of the Samaritans enter ye not.<span class="qa-ref">Matthew 10:5</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>37.</span>Which disciple told Jesus they stopped someone from casting out demons in Jesus&#x27;s name?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peter</button><button type="button" class="qa-opt"><b>B</b>James</button><button type="button" class="qa-opt"><b>C</b>John</button><button type="button" class="qa-opt"><b>D</b>Andrew</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) John</strong><br>And John answered him, saying, Master, we saw one casting out devils in thy name, and he followeth not us: and we forbad him, because he followeth not us.<span class="qa-ref">Mark 9:38</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>38.</span>Who asked Jesus that her sons might sit at His right and left hand in His kingdom?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Mary, Jesus&#x27;s mother</button><button type="button" class="qa-opt"><b>B</b>The mother of James and John</button><button type="button" class="qa-opt"><b>C</b>Peter&#x27;s wife</button><button type="button" class="qa-opt"><b>D</b>Mary Magdalene</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The mother of James and John</strong><br>Then came to him the mother of Zebedee&#x27;s children with her sons, worshipping him, and desiring a certain thing of him.<span class="qa-ref">Matthew 20:20</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>39.</span>Whose son was Judas Iscariot?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>James&#x27;s son</button><button type="button" class="qa-opt"><b>B</b>Simon&#x27;s son</button><button type="button" class="qa-opt"><b>C</b>Alphaeus&#x27;s son</button><button type="button" class="qa-opt"><b>D</b>Zebedee&#x27;s son</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Simon&#x27;s son</strong><br>Then saith one of his disciples, Judas Iscariot, Simon&#x27;s son, which should betray him, Why was not this ointment sold for three hundred pence, and given to the poor?<span class="qa-ref">John 12:4-5</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>40.</span>How did Jesus indicate which disciple would betray Him at the Last Supper?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He pointed at him</button><button type="button" class="qa-opt"><b>B</b>He gave him a piece of bread</button><button type="button" class="qa-opt"><b>C</b>He called his name</button><button type="button" class="qa-opt"><b>D</b>He looked at him</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) He gave him a piece of bread</strong><br>Jesus answered, He it is, to whom I shall give a sop, when I have dipped it. And when he had dipped the sop, he gave it to Judas Iscariot, the son of Simon.<span class="qa-ref">John 13:26</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>41.</span>Why did Thomas miss Jesus&#x27;s first appearance after the resurrection?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He was fishing</button><button type="button" class="qa-opt"><b>B</b>He was hiding</button><button type="button" class="qa-opt"><b>C</b>He was not with the others</button><button type="button" class="qa-opt"><b>D</b>He was in Galilee</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) He was not with the others</strong><br>But Thomas, one of the twelve, called Didymus, was not with them when Jesus came.<span class="qa-ref">John 20:24</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>42.</span>What did Thomas say when he saw the risen Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>I believe</button><button type="button" class="qa-opt"><b>B</b>My Master</button><button type="button" class="qa-opt"><b>C</b>My Lord and my God</button><button type="button" class="qa-opt"><b>D</b>Blessed be His name</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) My Lord and my God</strong><br>And Thomas answered and said unto him, My Lord and my God.<span class="qa-ref">John 20:28</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>43.</span>How many epistles (letters) did Peter write in the New Testament?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>One</button><button type="button" class="qa-opt"><b>B</b>Two</button><button type="button" class="qa-opt"><b>C</b>Three</button><button type="button" class="qa-opt"><b>D</b>None</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Two</strong><br>Simon Peter, a servant and an apostle of Jesus Christ, to them that have obtained like precious faith with us.<span class="qa-ref">2 Peter 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>44.</span>How many books of the New Testament did John write?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>One (Gospel)</button><button type="button" class="qa-opt"><b>B</b>Three (Gospel and two letters)</button><button type="button" class="qa-opt"><b>C</b>Four (Gospel, three letters)</button><button type="button" class="qa-opt"><b>D</b>Five (Gospel, three letters, Revelation)</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Five (Gospel, three letters, Revelation)</strong><br>The elder unto the elect lady and her children, whom I love in the truth.<span class="qa-ref">2 John 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>45.</span>Which disciple wrote the Gospel that begins with Jesus&#x27;s genealogy?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Mark</button><button type="button" class="qa-opt"><b>B</b>Matthew</button><button type="button" class="qa-opt"><b>C</b>Luke</button><button type="button" class="qa-opt"><b>D</b>John</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Matthew</strong><br>The book of the generation of Jesus Christ, the son of David, the son of Abraham.<span class="qa-ref">Matthew 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>46.</span>Though not written by a disciple, whose testimony is believed to be recorded in the Gospel of Mark?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Paul&#x27;s</button><button type="button" class="qa-opt"><b>B</b>Peter&#x27;s</button><button type="button" class="qa-opt"><b>C</b>James&#x27;s</button><button type="button" class="qa-opt"><b>D</b>Philip&#x27;s</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Peter&#x27;s</strong><br>The former treatise have I made, O Theophilus, of all that Jesus began both to do and teach.<span class="qa-ref">Acts 1:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>47.</span>What did Peter say when commanded to stop preaching about Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>We cannot but speak</button><button type="button" class="qa-opt"><b>B</b>We will never stop</button><button type="button" class="qa-opt"><b>C</b>We ought to obey God rather than men</button><button type="button" class="qa-opt"><b>D</b>God has sent us</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) We ought to obey God rather than men</strong><br>Then Peter and the other apostles answered and said, We ought to obey God rather than men.<span class="qa-ref">Acts 5:29</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>48.</span>Which three disciples did Jesus take with Him to pray in Gethsemane?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peter, James, and John</button><button type="button" class="qa-opt"><b>B</b>Peter, Andrew, and James</button><button type="button" class="qa-opt"><b>C</b>John, James, and Philip</button><button type="button" class="qa-opt"><b>D</b>Peter, John, and Matthew</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Peter, James, and John</strong><br>And he took with him Peter and the two sons of Zebedee, and began to be sorrowful and very heavy.<span class="qa-ref">Matthew 26:37</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>49.</span>Between which two men did the disciples choose Judas&#x27;s replacement?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Paul and Barnabas</button><button type="button" class="qa-opt"><b>B</b>Joseph Barsabas and Matthias</button><button type="button" class="qa-opt"><b>C</b>Silas and Timothy</button><button type="button" class="qa-opt"><b>D</b>Mark and Luke</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Joseph Barsabas and Matthias</strong><br>And they prayed, and said, Thou, Lord, which knowest the hearts of all men, shew whether of these two thou hast chosen.<span class="qa-ref">Acts 1:24</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>50.</span>What amazed the Jewish council about Peter and John&#x27;s preaching?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Their education</button><button type="button" class="qa-opt"><b>B</b>Their boldness despite being unlearned</button><button type="button" class="qa-opt"><b>C</b>Their miracles</button><button type="button" class="qa-opt"><b>D</b>Their knowledge of Scripture</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Their boldness despite being unlearned</strong><br>Now when they saw the boldness of Peter and John, and perceived that they were unlearned and ignorant men, they marvelled.<span class="qa-ref">Acts 4:13</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>51.</span>What did Jesus warn Peter that Satan wanted to do?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Tempt him</button><button type="button" class="qa-opt"><b>B</b>Sift him as wheat</button><button type="button" class="qa-opt"><b>C</b>Destroy his faith</button><button type="button" class="qa-opt"><b>D</b>Make him deny Christ</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Sift him as wheat</strong><br>And the Lord said, Simon, Simon, behold, Satan hath desired to have you, that he may sift you as wheat.<span class="qa-ref">Luke 22:31</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>52.</span>How many times did Jesus ask Peter &#x27;Do you love me?&#x27; after the resurrection?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>One time</button><button type="button" class="qa-opt"><b>B</b>Two times</button><button type="button" class="qa-opt"><b>C</b>Three times</button><button type="button" class="qa-opt"><b>D</b>Seven times</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Three times</strong><br>So when they had dined, Jesus saith to Simon Peter, Simon, son of Jonas, lovest thou me more than these?<span class="qa-ref">John 21:15</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>53.</span>About which disciple did Jesus say &#x27;If I will that he remain until I come&#x27;?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peter</button><button type="button" class="qa-opt"><b>B</b>James</button><button type="button" class="qa-opt"><b>C</b>John</button><button type="button" class="qa-opt"><b>D</b>Andrew</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) John</strong><br>Jesus saith unto him, If I will that he tarry till I come, what is that to thee? follow thou me.<span class="qa-ref">John 21:22</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>54.</span>Another name for Nathanael is:</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Matthew</button><button type="button" class="qa-opt"><b>B</b>Bartholomew</button><button type="button" class="qa-opt"><b>C</b>Thaddaeus</button><button type="button" class="qa-opt"><b>D</b>Levi</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Bartholomew</strong><br>When Jesus saw Nathanael coming to him, he saith of him, Behold an Israelite indeed, in whom is no guile!<span class="qa-ref">John 1:47</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>55.</span>After the Transfiguration, what did Jesus tell Peter, James, and John not to do?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Tell anyone what they saw</button><button type="button" class="qa-opt"><b>B</b>Return to the mountain</button><button type="button" class="qa-opt"><b>C</b>Tell the other disciples</button><button type="button" class="qa-opt"><b>D</b>Leave Galilee</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Tell anyone what they saw</strong><br>And as they came down from the mountain, Jesus charged them, saying, Tell the vision to no man, until the Son of man be risen again from the dead.<span class="qa-ref">Matthew 17:9</span></div>
+              </div>
+            </div>
+            <!-- RESULTS (shown after the last answer) -->
+            <div class="results" id="results" aria-live="polite">
+                <div class="score-circle">
+                    <div class="score-pct" id="scorePct">0%</div>
+                    <div class="score-raw" id="scoreRaw">0 / 55</div>
+                </div>
+                <h2>Quiz Complete!</h2>
+                <p class="results-msg" id="resultsMsg"></p>
+
+                <div class="share-label">Challenge your friends:</div>
+                <div class="share-row">
+                    <button class="share-btn share-fb" data-net="facebook">📘 Facebook</button>
+                    <button class="share-btn share-wa" data-net="whatsapp">💬 WhatsApp</button>
+                    <button class="share-btn share-x" data-net="x">✖ Post on X</button>
+                    <button class="share-btn share-copy" data-net="copy" id="copyBtn">🔗 Copy link</button>
+                </div>
+
+                <a href="miracles-of-jesus-quiz" class="next-quiz" id="nextQuiz">
+                    <span class="next-emoji">✨</span>
+                    <span>
+                        <span class="next-label" style="display:block;">Up next</span>
+                        <span class="next-title" style="display:block;">Miracles of Jesus Quiz: 30 Questions</span>
+                    </span>
+                    <span class="next-arrow">&rarr;</span>
                 </a>
-                <a href="bible-geography-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">🗺️</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Bible Geography</span>
-                </a>
-                <a href="genesis-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">📖</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Genesis Quiz</span>
-                </a>
-                <a href="jesus-life-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">✝️</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Life of Jesus</span>
-                </a>
+
+                <div style="text-align: left; margin: 4px 0 6px;">
+                  <a href="christmas-ministry-kit" class="ck ck-results" aria-label="Christmas Ministry Kit Bundle">
+                    <div class="ck-top">
+                      <div class="ck-emoji">🎄</div>
+                      <div class="ck-pain">Hosting a Christmas party, class or <em>Bible study</em>?</div>
+                    </div>
+                    <div class="ck-bottom">
+                      <div class="ck-img-wrap">
+                        <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle: 5 printable Nativity Bible activities">
+                      </div>
+                      <div class="ck-solution">
+                        <div class="ck-label">Christmas Ministry Kit &mdash; print at home</div>
+                        <div class="ck-list">
+                          <div class="ck-item">Nativity Bingo &mdash; 50 cards + caller&rsquo;s card</div>
+                          <div class="ck-item">Christmas crossword &mdash; 3 difficulty levels</div>
+                          <div class="ck-item">Scavenger hunt &amp; &ldquo;Who Said It?&rdquo; cards</div>
+                          <div class="ck-item">Bonus: 25-day Advent devotional (free)</div>
+                        </div>
+                      </div>
+                      <div class="ck-cta-col">
+                        <div class="ck-save">SAVE 23%</div>
+                        <div class="ck-price">
+                          <div class="ck-was">$21.95</div>
+                          <div class="ck-now">$16.99</div>
+                        </div>
+                        <div class="ck-btn">Get the Christmas Kit &rarr;</div>
+                        <div class="ck-fine">&#9889; Instant download</div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+
+                <!-- AMAZON AFFILIATE: ESV STUDY BIBLE (from Books of the Bible page) -->
+                <div style="text-align: left; margin-top: 18px;">
+                    <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 12px; padding: 12px 16px; text-align: center; margin-bottom: 14px;">
+                        <p style="font-size: 13px; color: #856404; margin: 0; font-weight: 600;">
+                            <span style="font-size: 16px;">&#9888;&#65039;</span> <strong>AFFILIATE DISCLOSURE:</strong> As an Amazon Associate, BibleQuizDaily earns from qualifying purchases. This helps us keep all Bible quizzes 100% free!
+                        </p>
+                    </div>
+                    <div class="esv-card" style="background:white;border-radius:16px;box-shadow:0 2px 16px rgba(0,0,0,0.08);overflow:hidden;border:2px solid #e4dff5;display:flex;align-items:stretch;flex-wrap:wrap;margin-bottom:18px;">
+                        <div class="esv-img" style="position:relative;flex-shrink:0;width:200px;background:#ede8fa;overflow:hidden;min-height:160px;">
+                            <img id="esv-main-img" src="esv.jpg" alt="ESV Study Bible" style="width:200px;height:100%;min-height:160px;object-fit:cover;display:block;transition:opacity 0.25s ease;">
+                            <button onclick="esvPrev()" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;color:#5a3e8a;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;">&#8249;</button>
+                            <button onclick="esvNext()" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;color:#5a3e8a;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;">&#8250;</button>
+                        </div>
+                        <div style="flex:1;padding:20px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-width:0;">
+                            <div style="flex:1;min-width:180px;">
+                                <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#5a3e8a;margin-bottom:5px;">&#128214; Recommended Bible Resource</div>
+                                <div style="font-family:'Merriweather',serif;font-size:18px;font-weight:900;color:#1a1a1a;margin-bottom:4px;line-height:1.3;">ESV Study Bible</div>
+                                <div style="font-size:13px;color:#636e72;font-weight:600;margin-bottom:8px;">20,000 study notes &middot; 200+ full-colour maps &middot; 95 scholars</div>
+                                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                                    <span style="background:#ede8fa;color:#5a3e8a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">Deep Study Notes</span>
+                                    <span style="background:#ede8fa;color:#5a3e8a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">Charts &amp; Timelines</span>
+                                </div>
+                            </div>
+                            <div style="flex-shrink:0;text-align:center;">
+                                <a href="https://amzn.to/4bvYyk3" target="_blank" rel="noopener sponsored" style="display:inline-flex;align-items:center;gap:8px;background:#FF9900;color:white;padding:12px 22px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 4px 14px rgba(255,153,0,.35);">&#128722; View on Amazon</a>
+                                <div style="font-size:11px;color:#636e72;margin-top:6px;font-style:italic;">Supports our free quizzes &#10084;&#65039;</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                (function(){
+                    var imgs=['esv.jpg','esv1.jpg','esv2.jpg','esv3.jpg','esv4.jpg'];
+                    var cur=0;
+                    function upd(i){var el=document.getElementById('esv-main-img');el.style.opacity='0';setTimeout(function(){el.src=imgs[i];el.style.opacity='1';},200);cur=i;}
+                    window.esvNext=function(){upd((cur+1)%imgs.length);};
+                    window.esvPrev=function(){upd((cur-1+imgs.length)%imgs.length);};
+                })();
+                </script>
+
+
+                <button class="retry-btn" id="retryBtn">↻ Try again</button>
+            </div>
+
+
+
+            
+            <h2 style="font-family: 'Merriweather', serif; font-size: 28px; color: #2d3436; margin-bottom: 20px; margin-top: 40px;">About This 12 Disciples Quiz</h2>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;">Jesus chose 12 ordinary men to be His closest followers and to carry His message to the world. They weren't religious scholars or political leaders—they were fishermen, tax collectors, and zealots. Yet these unlikely disciples became the foundation of Christianity, spreading the gospel from Jerusalem to the ends of the earth, most of them sealed in their testimony with their own blood.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;">This comprehensive 55-question quiz tests your knowledge of all 12 disciples across three difficulty levels. Easy questions (1-15) cover basic facts every Christian should know: Who were the first disciples called? Which disciple walked on water? Who betrayed Jesus? Medium questions (16-35) dig deeper into their personalities, relationships, and specific moments in the Gospels. Hard questions (36-55) challenge even well-studied Christians with details about their ministries after Pentecost, the books they wrote, and how they died for their faith.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 30px;">Whether you're preparing a Sunday School lesson about the disciples, studying for a Bible quiz competition, or simply want to deepen your knowledge of these foundational figures, this quiz will help you understand not just their names, but their hearts, their callings, and their incredible transformation from fearful followers to fearless apostles who turned the world upside down.</p>
+            
+            <h2 style="font-family: 'Merriweather', serif; font-size: 28px; color: #2d3436; margin-bottom: 20px; margin-top: 40px;">Why Study the 12 Disciples?</h2>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>They show us that God uses ordinary people.</strong> Peter was impulsive and denied Jesus three times. Thomas doubted the resurrection. James and John had hot tempers (Jesus called them "Sons of Thunder"). Matthew had been a despised tax collector. Simon the Zealot had likely been a political revolutionary. These weren't perfect men—they were flawed humans just like us. Yet Jesus chose them, trained them, empowered them, and used them mightily. If God could use them, He can use anyone willing to follow Him.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>Their transformation proves the power of the Holy Spirit.</strong> Before Pentecost, these men hid in fear after Jesus's crucifixion. Peter denied even knowing Jesus. They doubted the resurrection reports from the women. But after the Holy Spirit fell on them at Pentecost, everything changed. Peter boldly preached to thousands. They faced beatings, imprisonment, and execution without flinching. The same Spirit that transformed cowards into martyrs lives in every believer today. Their story is our story—we too can be transformed by God's power.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>They demonstrate different ways of following Jesus.</strong> Peter was bold and outspoken. John was contemplative and loving. Matthew was detail-oriented and wrote genealogies. Thomas asked hard questions. Philip brought others to Jesus. Each disciple had unique gifts and personalities, and Jesus used them all. You don't have to be like Peter to be a faithful disciple. God made you with specific gifts, and He'll use your unique personality to accomplish His purposes, just as He used each of the Twelve differently.</strong>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>Their martyrdoms show the cost of discipleship.</strong> According to church tradition, nearly all the apostles died violently for their faith. Peter was crucified upside down. Andrew was crucified on an X-shaped cross. James (son of Zebedee) was beheaded. Thomas was speared to death in India. Only John lived to old age, but even he was exiled to Patmos. These men had nothing to gain by lying about Jesus's resurrection—they gave up everything, including their lives. Their willingness to die proves they truly believed Jesus rose from the dead. They weren't spreading a myth; they were eyewitnesses who chose death over denial.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 30px;"><strong>They become our examples of faithfulness.</strong> When you face persecution for your faith, remember Peter who was beaten and rejoiced. When you doubt, remember Thomas who saw and believed. When you struggle with your past, remember Matthew the former tax collector whom Jesus called. When you're tempted to quit, remember the disciples who left everything to follow Jesus and never looked back. These aren't mythological heroes—they're real people who walked with Jesus, failed repeatedly, were forgiven completely, and ultimately gave their lives for the gospel. Their stories inspire us to keep following Jesus no matter the cost.</p>
+            
+            <h2 style="font-family: 'Merriweather', serif; font-size: 28px; color: #2d3436; margin-bottom: 20px; margin-top: 40px;">Study Tips for Learning the 12 Disciples</h2>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;">If you want to master this quiz and truly know the disciples, here's how to study effectively:</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Learn them in groups, not all at once.</strong> Start with the "inner three": Peter, James, and John—they were closest to Jesus and appear most often. Then learn the first four called: Peter, Andrew, James, John (two sets of brothers, all fishermen). Next learn the pairs: Philip and Nathanael (Bartholomew) who brought each other to Jesus. Then Matthew (tax collector), Thomas (the doubter), and the two other Jameses (James son of Alphaeus, and Judas/Thaddaeus). Finally Simon the Zealot and Judas Iscariot. Grouping them makes memorization easier.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Associate each disciple with a key characteristic or event.</strong> Peter = walked on water, denied Jesus, preached at Pentecost. John = the beloved disciple, leaned on Jesus at Last Supper, wrote five books. Thomas = doubted the resurrection, said "My Lord and my God." Matthew = tax collector who held a feast for Jesus. Philip = asked Jesus to show them the Father. When you link each name to a memorable story, they stick in your mind.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Read the calling accounts in the Gospels.</strong> Matthew 4:18-22 and John 1:35-51 describe how Jesus called the first disciples. Mark 3:13-19, Matthew 10:1-4, and Luke 6:12-16 list all twelve. Acts 1:13 lists the eleven after Judas's death. Reading these passages multiple times helps you remember not just the names but the order and relationships between them.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Know the alternate names.</strong> Simon is also called Peter (the Rock) and Cephas. Nathanael is also called Bartholomew. Matthew is also called Levi. Thaddaeus is also called Judas son of James or Lebbaeus. Thomas is also called Didymus (meaning "twin"). Simon the Zealot is also called Simon the Canaanite. Understanding these alternate names prevents confusion when reading different Gospel accounts.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 30px;"><strong>Use a mnemonic device for all 12 names.</strong> One popular mnemonic is: "This is my simple prayer, Peter And John Made Bread, Please Just Teach My Bible Joyfully" (Peter, Andrew, James, John, Matthew, Bartholomew, Philip, James, Thomas, Matthew, [Judas] Bartholomew, Judas). Create your own memory trick using the first letters of their names. Silly mnemonics work because they're memorable. Find one that works for you, or make up your own.</p>
+            
+            <h2 style="font-family: 'Merriweather', serif; font-size: 28px; color: #2d3436; margin-bottom: 20px; margin-top: 40px;">Frequently Asked Questions</h2>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>What's the difference between disciples and apostles?</strong> "Disciple" means learner or follower—Jesus had many disciples, including the 70 He sent out in Luke 10. "Apostle" means sent one—it specifically refers to the 12 chosen by Jesus and given authority. After Pentecost, the 12 are usually called apostles, emphasizing their role as sent messengers of the gospel.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Were there exactly 12 apostles or 13?</strong> Jesus chose 12. After Judas Iscariot betrayed Jesus and died, the remaining 11 cast lots and chose Matthias to replace him (Acts 1:26), restoring the number to 12. Later, Paul called himself an apostle (though not one of the original 12), having been called by the risen Christ on the Damascus road. So technically: 12 original, minus Judas, plus Matthias = 12, with Paul as an additional apostle.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Which disciples were related to each other?</strong> Peter and Andrew were brothers. James and John (sons of Zebedee) were brothers. Some scholars believe James son of Alphaeus might have been related to Matthew (also called Levi son of Alphaeus), making them possibly brothers or cousins, though this isn't certain.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Did all the disciples write books of the Bible?</strong> No. Only five of the Twelve wrote books: Matthew (Gospel of Matthew), John (Gospel of John, 1-3 John, Revelation), Peter (1-2 Peter), James (the book of James—likely James the brother of Jesus, not one of the Twelve), and Jude (likely Jesus's brother, not Judas/Thaddaeus). The other disciples spread the gospel orally, and their teachings were recorded by others like Mark (who wrote Peter's testimony) and Luke (who interviewed eyewitnesses).</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>How many of the 12 were martyred?</strong> Church tradition states that 11 of the 12 original apostles died as martyrs. James son of Zebedee was beheaded by Herod (Acts 12:2). Peter was crucified upside down in Rome. Thomas was speared in India. Andrew was crucified on an X-shaped cross. Only John lived to old age and died naturally, though he was exiled to Patmos. These traditions come from early church historians, though not all details are in Scripture.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Why did Jesus choose 12 disciples?</strong> The number 12 is significant because Israel had 12 tribes descended from Jacob's 12 sons. By choosing 12 apostles, Jesus symbolized that He was forming a new covenant people—the church—which would become the "Israel of God" (Galatians 6:16). Just as the 12 tribes formed the old covenant nation, the 12 apostles became the foundation of the new covenant church.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Is this quiz suitable for children?</strong> Yes! The Easy questions (1-15) are perfect for children ages 10+ who are learning the disciples' names and basic stories. The Medium and Hard questions work better for teenagers and adults. Many Sunday School classes use this quiz as a fun competition or assessment tool.</p>
+            
+            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>How can this quiz help my Bible study?</strong> The disciples' stories are woven throughout the Gospels and Acts. When you know each disciple's personality, background, and calling, you understand their questions and reactions better. You'll catch details you missed before, like why Peter always speaks first, why John focuses on love, why Matthew includes so many fulfilled prophecies, or why Thomas asked to see Jesus's wounds. The disciples aren't just names—they're real people whose stories enrich your understanding of Jesus's ministry and the early church.</p>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#quiz" class="btn btn-primary" style="display: inline-block; padding: 18px 45px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 30px; font-size: 20px; font-weight: 700;">✝️ Start 12 Disciples Quiz Now</a>
             </div>
         </div>
     </div>
+
+    
+
+    <div class="rq-card"><div class="rq-in"><h3>More Free Bible Quizzes</h3><ul class="ql-list"><li class="ql-item"><a href="books-of-the-bible-quiz"><span class="ql-icon">📚</span><span class="ql-title">Books of the Bible</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="bible-geography-quiz"><span class="ql-icon">🗺️</span><span class="ql-title">Bible Geography</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="genesis-quiz"><span class="ql-icon">📖</span><span class="ql-title">Genesis Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="jesus-life-quiz"><span class="ql-icon">✝️</span><span class="ql-title">Life of Jesus</span><span class="ql-go">&rsaquo;</span></a></li></ul></div></div>
 
     <!-- BUNDLE BANNER -->
     <style>
@@ -397,77 +1116,7 @@
     }
     </style>
 
-    <!-- CHRISTMAS MINISTRY KIT BANNER -->
-        <style>
-        .xk-wrap { max-width: 980px; margin: 4px auto 56px; padding: 0 10px; }
-        .xk { display: block; text-decoration: none; border-radius: 20px; overflow: hidden; background: #fff; border: 2px solid #e8c650; box-shadow: 0 3px 0 0 #e8c650, 0 14px 44px rgba(45,27,105,.22); transition: transform .22s, box-shadow .22s; }
-        .xk:hover { transform: translateY(-3px); box-shadow: 0 3px 0 0 #e8c650, 0 22px 56px rgba(45,27,105,.3); }
-        .xk-top { background: linear-gradient(135deg, #140c3a 0%, #2d1b69 55%, #4b2f86 100%); padding: 24px 30px 22px; display: flex; align-items: center; gap: 16px; position: relative; }
-        .xk-top::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #2d1b69, #e8c650 35%, #e8c650 65%, #2d1b69); }
-        .xk-emoji { font-size: 42px; flex-shrink: 0; }
-        .xk-eyebrow { font-size: 11px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; color: #e8c650; margin-bottom: 4px; }
-        .xk-head { font-family: 'Merriweather', serif; font-size: 24px; font-weight: 900; color: #fff; line-height: 1.3; }
-        .xk-head em { font-style: normal; color: #e8c650; }
-        .xk-body { display: flex; align-items: stretch; }
-        .xk-img { flex-shrink: 0; background: linear-gradient(180deg, #faf8ff, #f1ecff); display: flex; align-items: center; justify-content: center; padding: 24px 28px; border-right: 1.5px solid #ece6f8; }
-        .xk-img img { width: 170px; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.3); display: block; transform: rotate(-2deg); }
-        .xk-list { flex: 1; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
-        .xk-label { font-size: 11px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #5a3e8a; margin-bottom: 2px; }
-        .xk-item { font-size: 15px; font-weight: 600; color: #2d2040; display: flex; align-items: center; gap: 9px; }
-        .xk-item::before { content: '✓'; color: #166534; font-weight: 900; flex-shrink: 0; }
-        .xk-item.bonus { color: #8a5a00; }
-        .xk-item.bonus::before { content: '🎁'; }
-        .xk-cta { flex-shrink: 0; width: 220px; padding: 22px 22px; background: #faf8ff; border-left: 1.5px solid #ece6f8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
-        .xk-save { font-size: 11px; font-weight: 900; color: #fff; background: #166534; padding: 4px 12px; border-radius: 20px; letter-spacing: .4px; }
-        .xk-was { font-size: 14px; color: #b0a8c0; text-decoration: line-through; font-weight: 600; }
-        .xk-now { font-family: 'Merriweather', serif; font-size: 48px; font-weight: 900; color: #2d1b69; line-height: 1; }
-        .xk-btn { display: block; width: 100%; background: linear-gradient(135deg, #e8c650, #c9960a); color: #1e1250; font-size: 16px; font-weight: 900; padding: 14px 12px; border-radius: 11px; box-shadow: 0 6px 20px rgba(201,150,10,.4); }
-        .xk:hover .xk-btn { filter: brightness(1.06); }
-        .xk-fine { font-size: 11px; color: #9a8ab0; font-weight: 600; }
-        @media (max-width: 760px) {
-            .xk-top { padding: 18px 18px 16px; }
-            .xk-emoji { font-size: 34px; }
-            .xk-head { font-size: 19px; }
-            .xk-body { flex-direction: column; }
-            .xk-img { border-right: none; border-bottom: 1.5px solid #ece6f8; padding: 20px; }
-            .xk-img img { width: 160px; }
-            .xk-list { padding: 18px 20px; }
-            .xk-cta { width: 100%; border-left: none; border-top: 1.5px solid #ece6f8; padding: 18px 20px 22px; }
-        }
-        </style>
-
-        <div class="xk-wrap">
-          <a href="christmas-ministry-kit" class="xk" aria-label="Christmas Ministry Kit Bundle">
-            <div class="xk-top">
-              <div class="xk-emoji">🎄</div>
-              <div>
-                <div class="xk-eyebrow">Christmas Ministry Kit</div>
-                <div class="xk-head">Planning a Christmas program? <em>It&rsquo;s done for you.</em></div>
-              </div>
-            </div>
-            <div class="xk-body">
-              <div class="xk-img">
-                <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle: 5 printable Nativity Bible activities">
-              </div>
-              <div class="xk-list">
-                <div class="xk-label">5 printable Nativity activities</div>
-                <div class="xk-item">Nativity Bible Quiz &mdash; 30 questions</div>
-                <div class="xk-item">Nativity Bingo &mdash; 50 cards + caller&rsquo;s card</div>
-                <div class="xk-item">Christmas Bible Crossword &mdash; 3 levels</div>
-                <div class="xk-item">Christmas Scavenger Hunt &mdash; 20 clues</div>
-                <div class="xk-item">Who Said It? Christmas Edition &mdash; 25 cards</div>
-                <div class="xk-item bonus">Bonus: 25 Days of Christmas Advent Devotional</div>
-              </div>
-              <div class="xk-cta">
-                <div class="xk-save">SAVE 23%</div>
-                <div class="xk-was">$21.95</div>
-                <div class="xk-now">$16.99</div>
-                <div class="xk-btn">Get the Christmas Kit &rarr;</div>
-                <div class="xk-fine">&#9889; Instant download &middot; print at home</div>
-              </div>
-            </div>
-          </a>
-        </div>
+    
 
         <!-- ESV STUDY BIBLE -->
     <div style="max-width:900px;margin:0 auto 48px;padding:0 20px;">
@@ -498,114 +1147,15 @@
         </div>
       </div>
     </div>
-    <script>
-    (function(){
-        var imgs=['esv.jpg','esv1.jpg','esv2.jpg','esv3.jpg','esv4.jpg'];
-        var cur=0;
-        function upd(i){var el=document.getElementById('esv-main-img');el.style.opacity='0';setTimeout(function(){el.src=imgs[i];el.style.opacity='1';},200);cur=i;}
-        window.esvNext=function(){upd((cur+1)%imgs.length);};
-        window.esvPrev=function(){upd((cur-1+imgs.length)%imgs.length);};
-    })();
-    </script>
-    <div class="container">
-        <div class="intro-card">
-            <h1>✝️ 12 Disciples Quiz: How Well Do You Know Jesus's Apostles?</h1>
-            <p style="font-size: 20px; color: #667eea; font-weight: 600; margin-bottom: 20px;">Test Your Knowledge of Peter, John, James, and All 12 Disciples - 50 Questions from Scripture</p>
-            
-            <div class="quiz-stats">
-                <div class="stat-item">
-                    <div class="stat-number">📊 50</div>
-                    <div class="stat-label">Questions</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">⏱️ 15-20</div>
-                    <div class="stat-label">Minutes</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">🟡 Mixed</div>
-                    <div class="stat-label">Difficulty</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">👥 12 Apostles</div>
-                    <div class="stat-label">Coverage</div>
-                </div>
-            </div>
-            
-            <div style="text-align: center; margin: 30px 0;">
-                <a href="quiz.html?category=12-disciples" class="btn btn-primary">✝️ Start 12 Disciples Quiz Now</a>
-            </div>
-            
-            <div class="topics-covered">
-                <h2>👥 What This Quiz Covers</h2>
-                <div class="topics-grid">
-                    <div class="topic-item">📋 Names of All 12 Disciples</div>
-                    <div class="topic-item">🎣 Their Occupations & Callings</div>
-                    <div class="topic-item">💪 Personalities & Characteristics</div>
-                    <div class="topic-item">🔥 Ministry After Pentecost</div>
-                    <div class="topic-item">✍️ Books They Wrote</div>
-                    <div class="topic-item">⛪ How They Died (Martyrdoms)</div>
-                </div>
-            </div>
-            
-            <h2 style="font-family: 'Merriweather', serif; font-size: 28px; color: #2d3436; margin-bottom: 20px; margin-top: 40px;">About This 12 Disciples Quiz</h2>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;">Jesus chose 12 ordinary men to be His closest followers and to carry His message to the world. They weren't religious scholars or political leaders—they were fishermen, tax collectors, and zealots. Yet these unlikely disciples became the foundation of Christianity, spreading the gospel from Jerusalem to the ends of the earth, most of them sealed in their testimony with their own blood.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;">This comprehensive 50-question quiz tests your knowledge of all 12 disciples across three difficulty levels. Easy questions (1-15) cover basic facts every Christian should know: Who were the first disciples called? Which disciple walked on water? Who betrayed Jesus? Medium questions (16-35) dig deeper into their personalities, relationships, and specific moments in the Gospels. Hard questions (36-50) challenge even well-studied Christians with details about their ministries after Pentecost, the books they wrote, and how they died for their faith.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 30px;">Whether you're preparing a Sunday School lesson about the disciples, studying for a Bible quiz competition, or simply want to deepen your knowledge of these foundational figures, this quiz will help you understand not just their names, but their hearts, their callings, and their incredible transformation from fearful followers to fearless apostles who turned the world upside down.</p>
-            
-            <h2 style="font-family: 'Merriweather', serif; font-size: 28px; color: #2d3436; margin-bottom: 20px; margin-top: 40px;">Why Study the 12 Disciples?</h2>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>They show us that God uses ordinary people.</strong> Peter was impulsive and denied Jesus three times. Thomas doubted the resurrection. James and John had hot tempers (Jesus called them "Sons of Thunder"). Matthew had been a despised tax collector. Simon the Zealot had likely been a political revolutionary. These weren't perfect men—they were flawed humans just like us. Yet Jesus chose them, trained them, empowered them, and used them mightily. If God could use them, He can use anyone willing to follow Him.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>Their transformation proves the power of the Holy Spirit.</strong> Before Pentecost, these men hid in fear after Jesus's crucifixion. Peter denied even knowing Jesus. They doubted the resurrection reports from the women. But after the Holy Spirit fell on them at Pentecost, everything changed. Peter boldly preached to thousands. They faced beatings, imprisonment, and execution without flinching. The same Spirit that transformed cowards into martyrs lives in every believer today. Their story is our story—we too can be transformed by God's power.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>They demonstrate different ways of following Jesus.</strong> Peter was bold and outspoken. John was contemplative and loving. Matthew was detail-oriented and wrote genealogies. Thomas asked hard questions. Philip brought others to Jesus. Each disciple had unique gifts and personalities, and Jesus used them all. You don't have to be like Peter to be a faithful disciple. God made you with specific gifts, and He'll use your unique personality to accomplish His purposes, just as He used each of the Twelve differently.</strong>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>Their martyrdoms show the cost of discipleship.</strong> According to church tradition, nearly all the apostles died violently for their faith. Peter was crucified upside down. Andrew was crucified on an X-shaped cross. James (son of Zebedee) was beheaded. Thomas was speared to death in India. Only John lived to old age, but even he was exiled to Patmos. These men had nothing to gain by lying about Jesus's resurrection—they gave up everything, including their lives. Their willingness to die proves they truly believed Jesus rose from the dead. They weren't spreading a myth; they were eyewitnesses who chose death over denial.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 30px;"><strong>They become our examples of faithfulness.</strong> When you face persecution for your faith, remember Peter who was beaten and rejoiced. When you doubt, remember Thomas who saw and believed. When you struggle with your past, remember Matthew the former tax collector whom Jesus called. When you're tempted to quit, remember the disciples who left everything to follow Jesus and never looked back. These aren't mythological heroes—they're real people who walked with Jesus, failed repeatedly, were forgiven completely, and ultimately gave their lives for the gospel. Their stories inspire us to keep following Jesus no matter the cost.</p>
-            
-            <h2 style="font-family: 'Merriweather', serif; font-size: 28px; color: #2d3436; margin-bottom: 20px; margin-top: 40px;">Study Tips for Learning the 12 Disciples</h2>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;">If you want to master this quiz and truly know the disciples, here's how to study effectively:</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Learn them in groups, not all at once.</strong> Start with the "inner three": Peter, James, and John—they were closest to Jesus and appear most often. Then learn the first four called: Peter, Andrew, James, John (two sets of brothers, all fishermen). Next learn the pairs: Philip and Nathanael (Bartholomew) who brought each other to Jesus. Then Matthew (tax collector), Thomas (the doubter), and the two other Jameses (James son of Alphaeus, and Judas/Thaddaeus). Finally Simon the Zealot and Judas Iscariot. Grouping them makes memorization easier.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Associate each disciple with a key characteristic or event.</strong> Peter = walked on water, denied Jesus, preached at Pentecost. John = the beloved disciple, leaned on Jesus at Last Supper, wrote five books. Thomas = doubted the resurrection, said "My Lord and my God." Matthew = tax collector who held a feast for Jesus. Philip = asked Jesus to show them the Father. When you link each name to a memorable story, they stick in your mind.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Read the calling accounts in the Gospels.</strong> Matthew 4:18-22 and John 1:35-51 describe how Jesus called the first disciples. Mark 3:13-19, Matthew 10:1-4, and Luke 6:12-16 list all twelve. Acts 1:13 lists the eleven after Judas's death. Reading these passages multiple times helps you remember not just the names but the order and relationships between them.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Know the alternate names.</strong> Simon is also called Peter (the Rock) and Cephas. Nathanael is also called Bartholomew. Matthew is also called Levi. Thaddaeus is also called Judas son of James or Lebbaeus. Thomas is also called Didymus (meaning "twin"). Simon the Zealot is also called Simon the Canaanite. Understanding these alternate names prevents confusion when reading different Gospel accounts.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 30px;"><strong>Use a mnemonic device for all 12 names.</strong> One popular mnemonic is: "This is my simple prayer, Peter And John Made Bread, Please Just Teach My Bible Joyfully" (Peter, Andrew, James, John, Matthew, Bartholomew, Philip, James, Thomas, Matthew, [Judas] Bartholomew, Judas). Create your own memory trick using the first letters of their names. Silly mnemonics work because they're memorable. Find one that works for you, or make up your own.</p>
-            
-            <h2 style="font-family: 'Merriweather', serif; font-size: 28px; color: #2d3436; margin-bottom: 20px; margin-top: 40px;">Frequently Asked Questions</h2>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>What's the difference between disciples and apostles?</strong> "Disciple" means learner or follower—Jesus had many disciples, including the 70 He sent out in Luke 10. "Apostle" means sent one—it specifically refers to the 12 chosen by Jesus and given authority. After Pentecost, the 12 are usually called apostles, emphasizing their role as sent messengers of the gospel.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Were there exactly 12 apostles or 13?</strong> Jesus chose 12. After Judas Iscariot betrayed Jesus and died, the remaining 11 cast lots and chose Matthias to replace him (Acts 1:26), restoring the number to 12. Later, Paul called himself an apostle (though not one of the original 12), having been called by the risen Christ on the Damascus road. So technically: 12 original, minus Judas, plus Matthias = 12, with Paul as an additional apostle.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Which disciples were related to each other?</strong> Peter and Andrew were brothers. James and John (sons of Zebedee) were brothers. Some scholars believe James son of Alphaeus might have been related to Matthew (also called Levi son of Alphaeus), making them possibly brothers or cousins, though this isn't certain.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Did all the disciples write books of the Bible?</strong> No. Only five of the Twelve wrote books: Matthew (Gospel of Matthew), John (Gospel of John, 1-3 John, Revelation), Peter (1-2 Peter), James (the book of James—likely James the brother of Jesus, not one of the Twelve), and Jude (likely Jesus's brother, not Judas/Thaddaeus). The other disciples spread the gospel orally, and their teachings were recorded by others like Mark (who wrote Peter's testimony) and Luke (who interviewed eyewitnesses).</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>How many of the 12 were martyred?</strong> Church tradition states that 11 of the 12 original apostles died as martyrs. James son of Zebedee was beheaded by Herod (Acts 12:2). Peter was crucified upside down in Rome. Thomas was speared in India. Andrew was crucified on an X-shaped cross. Only John lived to old age and died naturally, though he was exiled to Patmos. These traditions come from early church historians, though not all details are in Scripture.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Why did Jesus choose 12 disciples?</strong> The number 12 is significant because Israel had 12 tribes descended from Jacob's 12 sons. By choosing 12 apostles, Jesus symbolized that He was forming a new covenant people—the church—which would become the "Israel of God" (Galatians 6:16). Just as the 12 tribes formed the old covenant nation, the 12 apostles became the foundation of the new covenant church.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 12px;"><strong>Is this quiz suitable for children?</strong> Yes! The Easy questions (1-15) are perfect for children ages 10+ who are learning the disciples' names and basic stories. The Medium and Hard questions work better for teenagers and adults. Many Sunday School classes use this quiz as a fun competition or assessment tool.</p>
-            
-            <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;"><strong>How can this quiz help my Bible study?</strong> The disciples' stories are woven throughout the Gospels and Acts. When you know each disciple's personality, background, and calling, you understand their questions and reactions better. You'll catch details you missed before, like why Peter always speaks first, why John focuses on love, why Matthew includes so many fulfilled prophecies, or why Thomas asked to see Jesus's wounds. The disciples aren't just names—they're real people whose stories enrich your understanding of Jesus's ministry and the early church.</p>
-            
-            <div style="text-align: center; margin-top: 40px;">
-                <a href="quiz.html?category=12-disciples" class="btn btn-primary" style="display: inline-block; padding: 18px 45px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 30px; font-size: 20px; font-weight: 700;">✝️ Start 12 Disciples Quiz Now</a>
-            </div>
-        </div>
-    </div>
+
 
     <!-- FOOTER -->
+        <div class="tracker" id="tracker" aria-hidden="true">
+        <span><span id="tAnswered">0</span>/<span id="tTotal">55</span> answered</span>
+        <span class="t-ok">✓ <span id="tOk">0</span></span>
+        <span class="t-no">✗ <span id="tNo">0</span></span>
+    </div>
+
     <footer style="background: #2d3436; color: white; padding: 60px 24px 32px; margin-top: 80px;">
         <div style="max-width: 1400px; margin: 0 auto;">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
@@ -665,5 +1215,96 @@
             });
         });
     </script>
+<script>
+    (function () {
+        var QUIZ = { id: '12-disciples', name: '12 Disciples Quiz', url: 'https://www.biblequizdaily.com/12-disciples-quiz' };
+        function track(ev, params) { try { if (typeof gtag !== 'undefined') gtag('event', ev, Object.assign({ quiz_category: QUIZ.id }, params || {})); } catch (e) {} }
+
+        var items = Array.prototype.slice.call(document.querySelectorAll('.qa-item'));
+        var total = items.length, answered = 0, score = 0;
+        var tracker = document.getElementById('tracker');
+        document.getElementById('tTotal').textContent = total;
+
+        function updateTracker() {
+            document.getElementById('tAnswered').textContent = answered;
+            document.getElementById('tOk').textContent = score;
+            document.getElementById('tNo').textContent = answered - score;
+            tracker.classList.toggle('show', answered > 0 && answered < total);
+        }
+
+        items.forEach(function (item, qi) {
+            var correct = parseInt(item.getAttribute('data-correct'), 10);
+            var opts = Array.prototype.slice.call(item.querySelectorAll('.qa-opt'));
+            opts.forEach(function (btn, oi) {
+                btn.addEventListener('click', function () {
+                    if (item.classList.contains('answered')) return;
+                    if (answered === 0) track('quiz_start', { quiz_name: QUIZ.name });
+                    item.classList.add('answered');
+                    opts.forEach(function (b) { b.disabled = true; });
+                    opts[correct].classList.add('correct');
+                    if (oi === correct) { score++; item.classList.add('right'); }
+                    else { btn.classList.add('incorrect'); item.classList.add('wrong'); }
+                    answered++;
+                    updateTracker();
+                    if (answered === total) showResults();
+                });
+            });
+        });
+
+        function message(p) {
+            var M = ["Outstanding! You have excellent Bible knowledge! 🌟", "Great job! You know your Scripture well! 📖", "Good work! A few details slipped past you. 📖", "Not bad! Keep studying and try again. 📚", "Keep studying! God's Word is a treasure worth searching. 💎"];
+            if (p >= 90) return M[0];
+            if (p >= 75) return M[1];
+            if (p >= 60) return M[2];
+            if (p >= 40) return M[3];
+            return M[4];
+        }
+
+        var lastPct = 0;
+        function showResults() {
+            lastPct = Math.round(score / total * 100);
+            document.getElementById('scorePct').textContent = lastPct + '%';
+            document.getElementById('scoreRaw').textContent = score + ' / ' + total;
+            document.getElementById('resultsMsg').textContent = message(lastPct);
+            var r = document.getElementById('results');
+            r.classList.add('show');
+            setTimeout(function () { r.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
+            track('quiz_complete', { score: lastPct, correct_answers: score, total_questions: total });
+        }
+
+        function shareText() { return 'I scored ' + lastPct + '% on the ' + QUIZ.name + ' at BibleQuizDaily! Can you beat me? 📖'; }
+        document.querySelectorAll('.share-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var net = b.getAttribute('data-net'), u = encodeURIComponent(QUIZ.url), t = encodeURIComponent(shareText());
+                track('share', { method: net, score: lastPct });
+                if (net === 'facebook') window.open('https://www.facebook.com/sharer/sharer.php?u=' + u, '_blank');
+                else if (net === 'whatsapp') window.open('https://wa.me/?text=' + t + '%20' + u, '_blank');
+                else if (net === 'x') window.open('https://twitter.com/intent/tweet?text=' + t + '&url=' + u, '_blank');
+                else if (net === 'copy') {
+                    var done = function () { b.textContent = '✓ Link copied'; setTimeout(function () { b.textContent = '🔗 Copy link'; }, 2000); };
+                    if (navigator.clipboard) navigator.clipboard.writeText(shareText() + ' ' + QUIZ.url).then(done, function () { window.prompt('Copy this link:', QUIZ.url); });
+                    else window.prompt('Copy this link:', QUIZ.url);
+                }
+            });
+        });
+
+        document.getElementById('nextQuiz').addEventListener('click', function () { track('next_quiz_click', { next: this.getAttribute('href') }); });
+        document.querySelectorAll('a[href="christmas-ministry-kit"]').forEach(function (a) {
+            a.addEventListener('click', function () { track('banner_click', { product: 'christmas-ministry-kit' }); });
+        });
+
+        document.getElementById('retryBtn').addEventListener('click', function () {
+            items.forEach(function (item) {
+                item.classList.remove('answered', 'right', 'wrong');
+                item.querySelectorAll('.qa-opt').forEach(function (b) { b.disabled = false; b.classList.remove('correct', 'incorrect'); });
+            });
+            answered = 0; score = 0; updateTracker();
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+            track('quiz_retry');
+        });
+    })();
+(function(){function sw(id,t){document.getElementById(id).src=t.src;t.parentElement.querySelectorAll('img').forEach(function(x){x.style.border='2px solid transparent'});t.style.border='2px solid #667eea';}window.changeFlashCardImage=function(t){sw('flashCardImage',t)};window.changeBibleGuideImage=function(t){sw('bibleGuideImage',t)};})();
+</script>
 </body>
 </html>
