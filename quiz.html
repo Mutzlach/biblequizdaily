@@ -8,7 +8,7 @@
     <!-- Old quiz links -> new on-page quiz pages (these 7 quizzes now play on their landing pages) -->
     <script>
     (function(){
-        var map={'genesis':'genesis-quiz','books-of-bible':'books-of-the-bible-quiz','books_of_bible':'books-of-the-bible-quiz','books-bible':'books-of-the-bible-quiz','moses':'moses-quiz','12-disciples':'12-disciples-quiz','miracles-of-jesus':'miracles-of-jesus-quiz','who-am-i':'who-am-i-bible-quiz','who-said-it':'who-said-it-bible-quiz'};
+        var map={'genesis':'genesis-quiz','books-of-bible':'books-of-the-bible-quiz','books_of_bible':'books-of-the-bible-quiz','books-bible':'books-of-the-bible-quiz','moses':'moses-quiz','12-disciples':'12-disciples-quiz','miracles-of-jesus':'miracles-of-jesus-quiz','who-am-i':'who-am-i-bible-quiz','who-said-it':'who-said-it-bible-quiz','old-testament':'old-testament-quiz','prophets':'prophets-quiz','psalms-proverbs':'psalms-proverbs-quiz','jonah':'jonah-quiz','elijah-elisha':'elijah-elisha-quiz','bible-animals':'bible-animals-quiz','angels':'bible-angels-quiz','bible-geography':'bible-geography-quiz','david-goliath':'david-goliath','ruth':'ruth','esther':'esther','daniel':'daniel-landing','kings-of-israel':'kings-of-israel','ten-commandments':'ten-commandments','noahs-ark':'noahs-ark-quiz','joseph-quiz':'joseph-quiz'};
         try{
             var c=new URLSearchParams(window.location.search).get('category');
             if(c&&Object.prototype.hasOwnProperty.call(map,c)){ window.location.replace('/'+map[c]); }
