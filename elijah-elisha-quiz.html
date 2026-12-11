@@ -110,6 +110,148 @@
         @media (max-width: 768px) { nav { flex-wrap: wrap; } .logo img { height: 60px; } .nav-menu { gap: 12px; flex-wrap: wrap; } } 100%{left:160%} } 50% { box-shadow: 0 6px 36px rgba(255,215,0,0.80); } }
         @media (max-width: 700px) { }
     </style>
+<script>document.documentElement.classList.add("js");</script>
+<style id="qa-css">
+        /* ON-PAGE QUESTIONS & ANSWERS */
+        .qa-list { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+        .qa-item { background: #f8f9ff; border: 1.5px solid #e4dff5; border-radius: 14px; padding: 20px 22px; }
+        .qa-q { font-size: 17px; font-weight: 700; color: var(--text-dark); line-height: 1.5; margin-bottom: 12px; }
+        .qa-q span { color: var(--primary); margin-right: 6px; }
+        .qa-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .qa-opt { font-family: inherit; text-align: left; background: white; border-radius: 10px; padding: 12px 14px; font-size: 15px; color: #3a3a4a; border: 2px solid #ece8f7; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; line-height: 1.4; }
+        .qa-opt b { color: var(--primary-dark); margin-right: 6px; }
+        .qa-opt:hover:not(:disabled) { border-color: var(--primary); transform: translateX(3px); }
+        .qa-opt:disabled { cursor: default; }
+        .qa-opt.correct { background: #51cf66; border-color: #51cf66; color: white; }
+        .qa-opt.incorrect { background: #ff6b6b; border-color: #ff6b6b; color: white; }
+        .qa-opt.correct b, .qa-opt.incorrect b { color: white; }
+        .qa-item.answered .qa-opt:not(.correct):not(.incorrect) { opacity: .55; }
+        .qa-ans { margin-top: 12px; padding: 14px 16px; background: #edfbef; border-left: 4px solid #51cf66; border-radius: 0 10px 10px 0; font-size: 15px; color: #2d3436; line-height: 1.6; }
+        .qa-item.wrong .qa-ans { background: #fff1f1; border-left-color: #ff6b6b; }
+        .qa-verdict { display: none; font-weight: 800; margin-right: 6px; }
+        .qa-item.right .qa-verdict.ok, .qa-item.wrong .qa-verdict.no { display: inline; }
+        .qa-verdict.ok { color: #166534; } .qa-verdict.no { color: #c0392b; }
+        .qa-ans strong { color: #166534; }
+        .qa-ref { display: block; margin-top: 6px; font-style: italic; color: var(--primary); font-weight: 600; font-size: 14px; }
+        .js .qa-item:not(.answered) .qa-ans { display: none; }
+
+        /* STICKY SCORE TRACKER */
+        .tracker { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 500; background: #2d1b69; color: white; border-radius: 30px; padding: 10px 20px; font-size: 14px; font-weight: 700; display: none; gap: 16px; align-items: center; box-shadow: 0 8px 28px rgba(0,0,0,.3); white-space: nowrap; }
+        .tracker.show { display: flex; }
+        .tracker .t-ok { color: #8ef0a0; } .tracker .t-no { color: #ffb0b0; }
+
+        /* RESULTS */
+        .results { display: none; margin-top: 30px; background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%); border: 2px solid #e4dff5; border-radius: 18px; padding: 30px 24px; text-align: center; }
+        .results.show { display: block; }
+        .score-circle { width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; box-shadow: 0 12px 32px rgba(102,126,234,.4); }
+        .score-pct { font-size: 46px; font-weight: 900; line-height: 1; }
+        .score-raw { font-size: 14px; font-weight: 700; opacity: .85; margin-top: 4px; }
+        .results h2 { font-family: 'Merriweather', serif; font-size: 26px; color: var(--text-dark); margin-bottom: 8px; }
+        .results-msg { font-size: 17px; color: var(--text-light); margin-bottom: 22px; }
+        .share-label { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+        .share-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 26px; }
+        .share-btn { font-family: inherit; border: none; cursor: pointer; color: white; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 24px; }
+        .share-fb { background: #1877F2; } .share-wa { background: #25D366; } .share-x { background: #111; } .share-copy { background: #6c5ce7; }
+        .next-quiz { display: flex; align-items: center; gap: 14px; text-align: left; text-decoration: none; background: white; border: 2px solid var(--primary); border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; }
+        .next-quiz:hover { background: #f4f2ff; }
+        .next-emoji { font-size: 34px; flex-shrink: 0; }
+        .next-label { font-size: 11px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: var(--primary); }
+        .next-title { font-family: 'Merriweather', serif; font-size: 17px; font-weight: 900; color: var(--text-dark); line-height: 1.3; }
+        .next-arrow { margin-left: auto; font-size: 22px; color: var(--primary); font-weight: 900; }
+        .retry-btn { font-family: inherit; background: none; border: 2px solid #b2bec3; color: var(--text-light); font-weight: 700; font-size: 15px; padding: 10px 22px; border-radius: 24px; cursor: pointer; margin-top: 6px; }
+        @media (max-width: 560px) { .esv-card .esv-img { width: 100% !important; height: 220px; } .esv-card .esv-img img { width: 100% !important; object-fit: contain !important; } }
+        @media (max-width: 768px) { .intro-card { padding: 26px 20px; } .intro-card h1 { font-size: 28px; } .quiz-stats { flex-direction: column; } .qa-opts { grid-template-columns: 1fr; } .results { padding: 24px 16px; } }
+    .ck-wrap { max-width: 860px; margin: 4px auto 52px; padding: 0 20px; }
+    .ck { display: block; text-decoration: none; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 0 0 #e8c650, 0 8px 32px rgba(59,31,110,.13); border: 1.5px solid #e8e2f4; transition: box-shadow .22s, transform .22s; }
+    .ck:hover { box-shadow: 0 2px 0 0 #e8c650, 0 16px 48px rgba(59,31,110,.2); transform: translateY(-2px); }
+    .ck-top { background: linear-gradient(135deg, #1e1250 0%, #2d1b69 55%, #4b2f86 100%); padding: 18px 24px 16px; display: flex; align-items: center; gap: 12px; }
+    .ck-emoji { font-size: 32px; flex-shrink: 0; }
+    .ck-pain { font-family: 'Merriweather', serif; font-size: 16px; font-weight: 900; color: white; line-height: 1.4; flex: 1; }
+    .ck-pain em { font-style: normal; color: #e8c650; }
+    .ck-bottom { display: flex; align-items: stretch; }
+    .ck-img-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 16px 20px; background: #faf8ff; border-right: 1.5px solid #e8e2f4; min-width: 130px; }
+    .ck-img-wrap img { width: 84px; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.25); display: block; }
+    .ck-solution { flex: 1; padding: 16px 16px 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .ck-label { font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #5a3e8a; }
+    .ck-list { display: flex; flex-direction: column; gap: 3px; }
+    .ck-item { font-size: 12px; color: #4a3a6a; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+    .ck-item::before { content: '✓'; color: #166534; font-weight: 900; font-size: 11px; flex-shrink: 0; }
+    .ck-cta-col { flex-shrink: 0; border-left: 1.5px solid #e8e2f4; padding: 16px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #faf8ff; min-width: 148px; text-align: center; }
+    .ck-save { font-size: 10px; font-weight: 900; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
+    .ck-price { display: flex; align-items: baseline; gap: 6px; }
+    .ck-was { font-size: 12px; color: #b0a8c0; text-decoration: line-through; font-weight: 600; }
+    .ck-now { font-family: 'Merriweather', serif; font-size: 34px; font-weight: 900; color: #2d1b69; line-height: 1; }
+    .ck-btn { display: block; width: 100%; background: linear-gradient(135deg, #5a3e8a, #2d1b69); color: white; font-size: 13px; font-weight: 900; padding: 11px 12px; border-radius: 9px; text-align: center; box-shadow: 0 4px 14px rgba(59,31,110,.3); transition: transform .2s; }
+    .ck:hover .ck-btn { transform: scale(1.03); }
+    .ck-fine { font-size: 10px; color: #9a8ab0; font-weight: 600; }
+    /* bigger version inside the results card */
+    .ck-results .ck-top { padding: 20px 24px 18px; }
+    .ck-results .ck-pain { font-size: 19px; }
+    .ck-results .ck-emoji { font-size: 38px; }
+    .ck-results .ck-img-wrap { min-width: 160px; padding: 20px; }
+    .ck-results .ck-img-wrap img { width: 120px; }
+    .ck-results .ck-label { font-size: 11px; }
+    .ck-results .ck-item { font-size: 14px; }
+    .ck-results .ck-now { font-size: 40px; }
+    .ck-results .ck-btn { font-size: 15px; padding: 14px 12px; }
+    @media(max-width:620px) { .ck-results .ck-img-wrap img { width: 150px; } .ck-results .ck-pain { font-size: 17px; } }
+    /* compact strip used between questions */
+    .ck-strip { display: flex; align-items: center; gap: 14px; text-decoration: none; background: linear-gradient(135deg, #1e1250 0%, #4b2f86 100%); border-radius: 14px; padding: 12px 16px; margin: 6px 0; box-shadow: 0 2px 0 0 #e8c650, 0 6px 20px rgba(59,31,110,.18); }
+    .ck-strip img { width: 52px; border-radius: 5px; box-shadow: 0 4px 12px rgba(0,0,0,.35); flex-shrink: 0; }
+    .ck-strip-text { flex: 1; min-width: 0; }
+    .ck-strip-title { font-family: 'Merriweather', serif; font-size: 15px; font-weight: 900; color: white; line-height: 1.3; }
+    .ck-strip-sub { font-size: 12px; color: #dcc8ff; font-weight: 600; margin-top: 2px; }
+    .ck-strip-btn { flex-shrink: 0; background: #FFD700; color: #2d1b69; font-size: 12px; font-weight: 900; padding: 8px 14px; border-radius: 20px; white-space: nowrap; }
+    @media(max-width:620px) {
+        .ck-top { padding: 14px 16px 12px; }
+        .ck-pain { font-size: 14px; }
+        .ck-bottom { flex-wrap: wrap; }
+        .ck-img-wrap { border-right: none; border-bottom: 1.5px solid #e8e2f4; width: 100%; padding: 14px 20px; }
+        .ck-cta-col { border-left: none; border-top: 1.5px solid #e8e2f4; width: 100%; padding: 14px 16px; }
+        .ck-strip { flex-wrap: wrap; }
+        .ck-strip-btn { width: 100%; text-align: center; }
+    }
+
+/* compact stats + mobile tightening (quiz-first layout) */
+.qa-list .ck-strip{margin:4px 0}
+.results .ck{text-align:left}
+@media(max-width:640px){
+ .container{margin-top:16px!important}
+ .intro-card{padding:20px!important}
+ .intro-card h1{font-size:24px!important;margin-bottom:10px!important}
+ .intro-card .subtitle{font-size:15px!important;margin-top:0!important;margin-bottom:6px!important}
+ .qa-item{padding:16px 14px}
+ .share-btn{flex:1 1 45%}
+}
+
+/* stats + topics as compact lists instead of tiles */
+.intro-card .quiz-stats{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:2px 0!important;margin:10px 0 14px!important;font-size:16px}
+.intro-card .quiz-stats .stat-item{background:none!important;padding:0!important;border-radius:0;display:inline-flex;align-items:baseline;gap:6px;text-align:left}
+.intro-card .quiz-stats .stat-item+.stat-item::before{content:"\00b7";margin:0 10px;color:#b2bec3;font-weight:900}
+.intro-card .quiz-stats .stat-number{font-size:16px!important;font-weight:800}
+.intro-card .quiz-stats .stat-label{font-size:15px!important}
+.topics-covered{background:none!important;padding:0!important;margin-top:12px!important}
+.topics-covered h2{font-size:18px!important;margin-bottom:6px!important}
+.topics-covered .topics-grid{display:block!important;columns:3;column-gap:24px;margin-top:4px!important}
+.topics-covered .topic-item{background:none!important;border-left:none!important;border-radius:0;padding:4px 0!important;font-size:15px;break-inside:avoid;font-weight:600}
+.topics-covered>p{margin-top:10px!important;font-size:15px!important;line-height:1.6!important}
+@media(max-width:640px){.topics-covered .topics-grid{columns:2;column-gap:14px}.topics-covered .topic-item{font-size:14px;padding:3px 0!important}.intro-card .quiz-stats{font-size:15px;gap:2px 16px!important}.intro-card .quiz-stats .stat-item+.stat-item::before{display:none}.intro-card>p,.intro-card p{font-size:15.5px!important;line-height:1.6!important;margin-bottom:8px!important}}
+
+</style>
+<style id="rq-css">
+.rq-card{max-width:900px;margin:22px auto;padding:0 20px}
+.rq-in{background:#fff;border-radius:16px;padding:18px 22px 10px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.rq-in h3{font-family:'Merriweather',serif;font-size:19px;color:#2d3436;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid #eef0f6}
+.ql-list{list-style:none;display:grid;grid-template-columns:1fr;gap:0 28px;margin:0;padding:0}
+@media(min-width:700px){.ql-list{grid-template-columns:repeat(2,1fr)}}
+.ql-item a{display:flex;align-items:center;gap:11px;padding:10px 6px;border-bottom:1px solid #e9edf1;text-decoration:none;color:#2d3436;border-radius:8px;transition:background .12s}
+.ql-item a:hover{background:#eef1ff}.ql-item a:hover .ql-title{color:#667eea}
+.ql-icon{font-size:20px;width:26px;text-align:center;flex-shrink:0}
+.ql-title{font-weight:700;font-size:15.5px;flex:1;min-width:0}
+.ql-go{color:#b2bec3;font-weight:900}
+footer li{margin-bottom:6px!important}
+@media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
+</style>
 </head>
 <body>
         <header>
@@ -128,12 +270,498 @@
                     </div>
                 </li>
                 <li><a href="free-resources">Free Downloads</a></li>
-                <li><a href="complete-easter-bundle">&#128423; Easter</a></li>
-                <li><a href="ultimate-easter-sunday-school-kit">Blog</a></li>
+                <li><a href="blog">Blog</a></li>
                 <li><a href="shop" class="nav-shop-btn">&#128722; Shop</a></li>
             </ul>
         </nav>
     </header>
+
+
+    <!-- CHRISTMAS MINISTRY KIT BANNER (replaces Study Bundle banner) -->
+        <style>
+        .xk-wrap { max-width: 980px; margin: 4px auto 56px; padding: 0 10px; }
+        .xk { display: block; text-decoration: none; border-radius: 20px; overflow: hidden; background: #fff; border: 2px solid #e8c650; box-shadow: 0 3px 0 0 #e8c650, 0 14px 44px rgba(45,27,105,.22); transition: transform .22s, box-shadow .22s; }
+        .xk:hover { transform: translateY(-3px); box-shadow: 0 3px 0 0 #e8c650, 0 22px 56px rgba(45,27,105,.3); }
+        .xk-top { background: linear-gradient(135deg, #140c3a 0%, #2d1b69 55%, #4b2f86 100%); padding: 24px 30px 22px; display: flex; align-items: center; gap: 16px; position: relative; }
+        .xk-top::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #2d1b69, #e8c650 35%, #e8c650 65%, #2d1b69); }
+        .xk-emoji { font-size: 42px; flex-shrink: 0; }
+        .xk-eyebrow { font-size: 11px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; color: #e8c650; margin-bottom: 4px; }
+        .xk-head { font-family: 'Merriweather', serif; font-size: 24px; font-weight: 900; color: #fff; line-height: 1.3; }
+        .xk-head em { font-style: normal; color: #e8c650; }
+        .xk-body { display: flex; align-items: stretch; }
+        .xk-img { flex-shrink: 0; background: linear-gradient(180deg, #faf8ff, #f1ecff); display: flex; align-items: center; justify-content: center; padding: 24px 28px; border-right: 1.5px solid #ece6f8; }
+        .xk-img img { width: 170px; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.3); display: block; transform: rotate(-2deg); }
+        .xk-list { flex: 1; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+        .xk-label { font-size: 11px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #5a3e8a; margin-bottom: 2px; }
+        .xk-item { font-size: 15px; font-weight: 600; color: #2d2040; display: flex; align-items: center; gap: 9px; }
+        .xk-item::before { content: '✓'; color: #166534; font-weight: 900; flex-shrink: 0; }
+        .xk-item.bonus { color: #8a5a00; }
+        .xk-item.bonus::before { content: '🎁'; }
+        .xk-cta { flex-shrink: 0; width: 220px; padding: 22px 22px; background: #faf8ff; border-left: 1.5px solid #ece6f8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+        .xk-save { font-size: 11px; font-weight: 900; color: #fff; background: #166534; padding: 4px 12px; border-radius: 20px; letter-spacing: .4px; }
+        .xk-was { font-size: 14px; color: #b0a8c0; text-decoration: line-through; font-weight: 600; }
+        .xk-now { font-family: 'Merriweather', serif; font-size: 48px; font-weight: 900; color: #2d1b69; line-height: 1; }
+        .xk-btn { display: block; width: 100%; background: linear-gradient(135deg, #e8c650, #c9960a); color: #1e1250; font-size: 16px; font-weight: 900; padding: 14px 12px; border-radius: 11px; box-shadow: 0 6px 20px rgba(201,150,10,.4); }
+        .xk:hover .xk-btn { filter: brightness(1.06); }
+        .xk-fine { font-size: 11px; color: #9a8ab0; font-weight: 600; }
+        @media (max-width: 760px) {
+            .xk-top { padding: 18px 18px 16px; }
+            .xk-emoji { font-size: 34px; }
+            .xk-head { font-size: 19px; }
+            .xk-body { flex-direction: column; }
+            .xk-img { border-right: none; border-bottom: 1.5px solid #ece6f8; padding: 20px; }
+            .xk-img img { width: 160px; }
+            .xk-list { padding: 18px 20px; }
+            .xk-cta { width: 100%; border-left: none; border-top: 1.5px solid #ece6f8; padding: 18px 20px 22px; }
+        }
+        </style>
+        <style>
+        /* ── SLIM HERO (less scroll before the quizzes) ── */
+        .hero.hero-slim{padding:22px 5% 18px !important;}
+        .hero-slim .hero-inner{max-width:900px;}
+        .hero-slim h1{font-size:30px;margin-bottom:6px;animation:none;}
+        .hero-slim p{font-size:15px;margin-bottom:14px;animation:none;}
+        .hero-slim .ql-search-wrap{margin:0 auto 10px;max-width:520px;}
+        .hero-slim #ql-search{padding:11px 16px;border:none;box-shadow:0 4px 16px rgba(0,0,0,.18);}
+        .hero-slim .ql-jump{margin:0 0 8px;gap:6px;}
+        .hero-slim .ql-jump a{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;padding:5px 11px;}
+        .hero-slim .ql-jump a:hover{background:#fff;color:#667eea;}
+        .hero-slim .ql-legend{color:rgba(255,255,255,.85);font-size:12px;margin:0;gap:12px;}
+        .container{padding-top:22px !important;padding-bottom:30px !important;}
+        .ql-section{margin-bottom:24px;}
+        .ql-heading{font-size:21px;margin-bottom:6px;padding-bottom:8px;}
+        .ql-item a{padding:9px 8px;}
+        .xk-wrap{margin:0 auto 24px !important;}
+        .xk-top{padding:14px 22px 13px;}
+        .xk-emoji{font-size:30px;}
+        .xk-head{font-size:20px;}
+        .xk-img{padding:14px 20px;}
+        .xk-img img{width:110px;}
+        .xk-list{padding:14px 20px;gap:5px;}
+        .xk-item{font-size:14px;}
+        .xk-cta{padding:14px 18px;gap:6px;}
+        .xk-now{font-size:40px;}
+        .xk-btn{padding:11px 10px;font-size:15px;}
+        @media(max-width:760px){
+            .hero.hero-slim{padding:14px 16px 12px !important;}
+            .hero-slim h1{font-size:21px;line-height:1.25;margin-bottom:4px;}
+            .hero-slim p{font-size:13px;margin-bottom:10px;}
+            .hero-extra,.hero-extra2,.hero-slim .ql-legend{display:none;}
+            .hero-slim .ql-search-wrap{margin-bottom:8px;}
+            .hero-slim #ql-search{font-size:15px;padding:10px 14px;}
+            .hero-slim .ql-jump{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 -16px 0;padding:0 16px 2px;-ms-overflow-style:none;scrollbar-width:none;}
+            .hero-slim .ql-jump::-webkit-scrollbar{display:none;}
+            .hero-slim .ql-jump a{white-space:nowrap;flex-shrink:0;}
+            .container{padding-top:14px !important;}
+            .xk-wrap{padding:0;margin-bottom:18px !important;}
+            .xk-top{padding:12px 14px;gap:10px;}
+            .xk-emoji{font-size:26px;}
+            .xk-eyebrow{font-size:10px;margin-bottom:2px;}
+            .xk-head{font-size:15px;}
+            .xk-body{flex-direction:row !important;}
+            .xk-img{border-bottom:none !important;border-right:1.5px solid #ece6f8 !important;padding:10px !important;}
+            .xk-img img{width:64px !important;}
+            .xk-list{display:none;}
+            .xk-cta{width:auto !important;flex:1;border-top:none !important;border-left:none !important;padding:10px 12px !important;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 10px;}
+            .xk-save{order:1;font-size:10px;padding:3px 9px;}
+            .xk-was{order:2;font-size:12px;}
+            .xk-now{order:3;font-size:28px;}
+            .xk-btn{order:4;font-size:13px;padding:9px 8px;}
+            .xk-fine{display:none;}
+            .ql-heading{font-size:18px;}
+            .ql-title{font-size:15px;}
+            .ql-item a{padding:10px 4px;}
+        }
+        @media(min-width:761px){
+            .hero-slim .hero-inner{max-width:1100px;}
+            .hero-slim .ql-jump{flex-wrap:nowrap;}
+            .hero-slim .ql-search-wrap{margin-bottom:8px;}
+            .xk-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;align-content:center;}
+            .xk-label{grid-column:1/-1;}
+            .xk-item.bonus{grid-column:1/-1;}
+            .xk-item{font-size:13.5px;}
+            .xk-img img{width:90px;}
+            .xk-img{padding:10px 18px;}
+            .xk-top{padding:11px 22px 10px;}
+            .xk-head{font-size:19px;}
+            .xk-cta{width:200px;padding:12px 16px;gap:5px;}
+            .xk-now{font-size:34px;}
+            .xk-fine{display:none;}
+            .xk-wrap{margin-bottom:18px !important;}
+        }
+        </style>
+        <style>
+        /* ── ANIMATED SNOW + TREES in the Christmas quiz block ── */
+        .new-quizzes-banner{position:relative;overflow:hidden;padding-bottom:40px !important;}
+        .new-quizzes-banner > h2,.new-quizzes-banner > .new-quiz-grid{position:relative;z-index:1;}
+        .xq-decor{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+        .xq-snow{position:absolute;top:-18px;color:#fff;opacity:0;animation:xq-fall linear infinite;text-shadow:0 0 4px rgba(255,255,255,.6);}
+        @keyframes xq-fall{
+            0%{transform:translate(0,0) rotate(0deg);opacity:0;}
+            10%{opacity:.9;}
+            85%{opacity:.7;}
+            100%{transform:translate(var(--sw,8px),340px) rotate(200deg);opacity:0;}
+        }
+        .xq-tree{position:absolute;bottom:6px;font-size:20px;opacity:.85;transform-origin:50% 100%;animation:xq-sway 3.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(232,198,80,.55));}
+        @keyframes xq-sway{0%,100%{transform:rotate(-3deg) scale(1);filter:drop-shadow(0 0 3px rgba(232,198,80,.3));}50%{transform:rotate(3deg) scale(1.08);filter:drop-shadow(0 0 9px rgba(232,198,80,.85));}}
+        @media(max-width:760px){.xq-tree{font-size:16px;}.xq-tree:nth-of-type(even){display:none;}.xq-snow:nth-child(3n){display:none;}}
+        @media(prefers-reduced-motion:reduce){.xq-snow{animation:none;opacity:.6;top:20%;}.xq-tree{animation:none;}}
+        </style>
+        <style>
+        /* snow pile: builds up on the ground to a max height, then holds (resets on page reload) */
+        .xq-pile{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#fff 0%,#e9f1f7 100%);animation:xq-pile-grow 120s ease-out forwards;box-shadow:0 -2px 8px rgba(255,255,255,.35);}
+        .xq-pile::before{content:'';position:absolute;left:0;right:0;top:-9px;height:10px;background:radial-gradient(ellipse 24px 10px at 50% 100%,#fff 96%,transparent 100%) 0 0/46px 10px repeat-x;}
+        @keyframes xq-pile-grow{from{height:0}to{height:22px}}
+        .xq-tree{bottom:20px !important;}.new-quizzes-banner{padding-bottom:54px !important;}
+        @media(prefers-reduced-motion:reduce){.xq-pile{animation:none;height:14px;}}
+        </style>
+
+        <div class="xk-wrap">
+          <a href="christmas-ministry-kit" class="xk" aria-label="Christmas Ministry Kit Bundle">
+            <div class="xk-top">
+              <div class="xk-emoji">🎄</div>
+              <div>
+                <div class="xk-eyebrow">Christmas Ministry Kit</div>
+                <div class="xk-head">Planning a Christmas program? <em>It&rsquo;s done for you.</em></div>
+              </div>
+            </div>
+            <div class="xk-body">
+              <div class="xk-img">
+                <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle: 5 printable Nativity Bible activities">
+              </div>
+              <div class="xk-list">
+                <div class="xk-label">5 printable Nativity activities</div>
+                <div class="xk-item">Nativity Bible Quiz &mdash; 30 questions</div>
+                <div class="xk-item">Nativity Bingo &mdash; 50 cards + caller&rsquo;s card</div>
+                <div class="xk-item">Christmas Bible Crossword &mdash; 3 levels</div>
+                <div class="xk-item">Christmas Scavenger Hunt &mdash; 20 clues</div>
+                <div class="xk-item">Who Said It? Christmas Edition &mdash; 25 cards</div>
+                <div class="xk-item bonus">Bonus: 25 Days of Christmas Advent Devotional</div>
+              </div>
+              <div class="xk-cta">
+                <div class="xk-save">SAVE 23%</div>
+                <div class="xk-was">$21.95</div>
+                <div class="xk-now">$16.99</div>
+                <div class="xk-btn">Get the Christmas Kit &rarr;</div>
+                <div class="xk-fine">&#9889; Instant download &middot; print at home</div>
+              </div>
+            </div>
+          </a>
+        </div>
+<style>
+/* compact Christmas kit banner on phones (keeps the quiz close to the top) */
+.xk-wrap{margin:14px auto 18px!important}
+@media(max-width:760px){
+ .xk-wrap{padding:0 14px!important;margin:12px auto 14px!important}
+ .xk-top{padding:11px 14px!important;gap:10px!important}
+ .xk-emoji{font-size:24px!important}
+ .xk-eyebrow{font-size:10px!important;margin-bottom:2px!important}
+ .xk-head{font-size:15px!important}
+ .xk-body{flex-direction:row!important}
+ .xk-img{border-bottom:none!important;border-right:1.5px solid #ece6f8!important;padding:10px!important}
+ .xk-img img{width:60px!important}
+ .xk-list{display:none!important}
+ .xk-cta{width:auto!important;flex:1;border-top:none!important;border-left:none!important;padding:10px 12px!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:6px 10px!important}
+ .xk-save{order:1;font-size:10px!important;padding:3px 9px!important}
+ .xk-was{order:2;font-size:12px!important}
+ .xk-now{order:3;font-size:26px!important}
+ .xk-btn{order:4;font-size:13px!important;padding:9px 8px!important}
+ .xk-fine{display:none!important}
+}
+</style>
+<div class="container">
+        <div class="intro-card">
+            <h1>🔥 Elijah &amp; Elisha Quiz</h1>
+            <div class="subtitle">30 Free KJV Questions on the Prophets of Fire</div>
+            <p>Elijah called fire from heaven. Elisha raised the dead, healed a leper, and made iron float. Two of the most dramatic prophets in all of Scripture — and one of the most electrifying stories in the entire Old Testament. How well do you know their lives?</p>
+            <div class="quiz-stats">
+                <div class="stat-item"><div class="stat-number">30</div><div class="stat-label">Questions</div></div>
+                <div class="stat-item"><div class="stat-number">10 min</div><div class="stat-label">Average Time</div></div>
+                <div class="stat-item"><div class="stat-number" style="font-size:16px;padding-top:6px;background:#fff3cd;color:#856404;border-radius:6px;padding:6px 12px;">MEDIUM</div><div class="stat-label">Difficulty</div></div>
+                <div class="stat-item"><div class="stat-number" style="font-size:16px;padding-top:6px;">KJV</div><div class="stat-label">Translation</div></div>
+            </div>
+
+            <div class="topics-covered">
+                <h2>📋 Topics Covered in This Quiz</h2>
+                <div class="topics-grid">
+                    <div class="topic-item">✦ Elijah and the three-and-a-half year drought</div>
+                    <div class="topic-item">✦ Mount Carmel — fire from heaven vs 450 prophets of Baal</div>
+                    <div class="topic-item">✦ The still small voice at Mount Horeb (1 Kings 19)</div>
+                    <div class="topic-item">✦ Elijah's chariot of fire and the double portion</div>
+                    <div class="topic-item">✦ Elisha's miracles — widow's oil, Naaman, raising the dead</div>
+                    <div class="topic-item">✦ The bones of Elisha and the final miracle</div>
+                </div>
+            </div>
+
+            <h2 id="quiz" style="font-family: 'Merriweather', serif; font-size: 26px; color: #2d3436; margin: 18px 0 6px;">Take the Elijah &amp; Elisha Quiz</h2>
+            <p style="font-size: 16px; color: #636e72; line-height: 1.6; margin-bottom: 16px;">Tap an answer for each question. You&rsquo;ll see right away if you got it, with the verse to back it up. Answer all 30 to get your score.</p>
+            <div class="qa-list">
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>1.</span>What dramatic announcement did Elijah make to King Ahab at the very start of his ministry?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Israel would be conquered by Assyria for her sins</button><button type="button" class="qa-opt"><b>B</b>That Ahab&#x27;s entire house would be destroyed within the year</button><button type="button" class="qa-opt"><b>C</b>There would be no dew nor rain in Israel except at his word</button><button type="button" class="qa-opt"><b>D</b>Ahab must repent immediately or he would die</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) There would be no dew nor rain in Israel except at his word</strong><br>And Elijah the Tishbite, who was of the inhabitants of Gilead, said unto Ahab, As the LORD God of Israel liveth.<span class="qa-ref">1 Kings 17:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>2.</span>Where did God first send Elijah to hide after he announced the drought to Ahab?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Gentile city of Zarephath in Sidon</button><button type="button" class="qa-opt"><b>B</b>The brook Cherith east of the Jordan</button><button type="button" class="qa-opt"><b>C</b>A cave deep on Mount Horeb</button><button type="button" class="qa-opt"><b>D</b>The wilderness of Sinai near Horeb</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The brook Cherith east of the Jordan</strong><br>Get thee hence, and turn thee eastward, and hide thyself by the brook Cherith.<span class="qa-ref">1 Kings 17:3</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>3.</span>How did God provide food for Elijah at the brook Cherith during the drought?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Doves brought him grain and clean water</button><button type="button" class="qa-opt"><b>B</b>Manna fell each morning like in the wilderness</button><button type="button" class="qa-opt"><b>C</b>Ravens brought him bread and flesh morning and evening</button><button type="button" class="qa-opt"><b>D</b>An angel appeared and provided cake and water</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Ravens brought him bread and flesh morning and evening</strong><br>And the ravens brought him bread and flesh in the morning, and bread and flesh in the evening.<span class="qa-ref">1 Kings 17:6</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>4.</span>What miracle did Elijah perform for the widow of Zarephath throughout the famine?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Her barrel of meal and cruse of oil did not fail until rain returned</button><button type="button" class="qa-opt"><b>B</b>He multiplied her bread seven times over</button><button type="button" class="qa-opt"><b>C</b>He brought rain to end the drought in her city alone</button><button type="button" class="qa-opt"><b>D</b>He healed her son of a severe fever immediately</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Her barrel of meal and cruse of oil did not fail until rain returned</strong><br>For thus saith the LORD God of Israel, The barrel of meal shall not waste, neither shall the cruse of oil fail.<span class="qa-ref">1 Kings 17:14</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>5.</span>What did Elijah do to raise the widow of Zarephath&#x27;s son from death?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He prayed once and the boy revived instantly</button><button type="button" class="qa-opt"><b>B</b>He commanded him to arise in the name of the LORD God</button><button type="button" class="qa-opt"><b>C</b>He stretched himself upon the child three times and cried unto the LORD, and the soul of the child came into him again</button><button type="button" class="qa-opt"><b>D</b>He anointed him with oil and lay beside him and prayed</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) He stretched himself upon the child three times and cried unto the LORD, and the soul of the child came into him again</strong><br>And he stretched himself upon the child three times, and cried unto the LORD.<span class="qa-ref">1 Kings 17:21</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>6.</span>How many prophets of Baal gathered with Elijah on Mount Carmel for the great contest?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Seven hundred false prophets</button><button type="button" class="qa-opt"><b>B</b>One thousand false prophets of Baal and Asherah</button><button type="button" class="qa-opt"><b>C</b>Four hundred and fifty prophets of Baal</button><button type="button" class="qa-opt"><b>D</b>Four hundred prophets of Baal</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Four hundred and fifty prophets of Baal</strong><br>Now therefore send, and gather to me all Israel unto mount Carmel, and the prophets of Baal four hundred and fifty.<span class="qa-ref">1 Kings 18:19</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>7.</span>What did the fire of the LORD consume on Mount Carmel beyond just the sacrifice and wood?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The sacrifice and the wood only as requested</button><button type="button" class="qa-opt"><b>B</b>The sacrifice, the wood, and all the water in the trench</button><button type="button" class="qa-opt"><b>C</b>The false prophets who stood nearby as well</button><button type="button" class="qa-opt"><b>D</b>The sacrifice, the wood, the stones, the dust, and the water in the trench</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) The sacrifice, the wood, the stones, the dust, and the water in the trench</strong><br>Then the fire of the LORD fell, and consumed the burnt sacrifice, and the wood, and the stones, and the dust.<span class="qa-ref">1 Kings 18:38</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>8.</span>What happened to all 450 prophets of Baal after the great contest on Mount Carmel?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>They were banished from all of Israel forever</button><button type="button" class="qa-opt"><b>B</b>They fled to Jezebel under cover of night</button><button type="button" class="qa-opt"><b>C</b>Elijah brought them down to the brook Kishon and slew them there</button><button type="button" class="qa-opt"><b>D</b>They converted to worship of the LORD God of Israel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Elijah brought them down to the brook Kishon and slew them there</strong><br>And Elijah took them, and brought them down to the brook Kishon, and slew them there.<span class="qa-ref">1 Kings 18:40</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>9.</span>Why did Elijah flee into the wilderness immediately after the great victory on Mount Carmel?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The king of Israel himself ordered Elijah&#x27;s arrest</button><button type="button" class="qa-opt"><b>B</b>God commanded him to rest there for forty days</button><button type="button" class="qa-opt"><b>C</b>He was completely overcome with exhaustion and despair</button><button type="button" class="qa-opt"><b>D</b>Jezebel had threatened to kill him just as she killed the other prophets</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Jezebel had threatened to kill him just as she killed the other prophets</strong><br>But he himself went a day&#x27;s journey into the wilderness, and came and sat down under a juniper tree.<span class="qa-ref">1 Kings 19:4</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>10.</span>What did the angel provide for Elijah when he collapsed exhausted under the juniper tree?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Manna as in the days of Moses in the wilderness</button><button type="button" class="qa-opt"><b>B</b>Water alone and a word of prophecy</button><button type="button" class="qa-opt"><b>C</b>A cake baked on coals and a cruse of water</button><button type="button" class="qa-opt"><b>D</b>Bread and wine as at the Lord&#x27;s table</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) A cake baked on coals and a cruse of water</strong><br>And as he lay and slept under a juniper tree, behold, then an angel touched him, and said unto him, Arise and eat.<span class="qa-ref">1 Kings 19:5</span></div>
+              </div>
+            <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
+              <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
+              <div class="ck-strip-text">
+                <div class="ck-strip-title">Running a Christmas Bible study or party?</div>
+                <div class="ck-strip-sub">5 printable Nativity activities + free Advent devotional &middot; $16.99</div>
+              </div>
+              <div class="ck-strip-btn">See the Kit &rarr;</div>
+            </a>
+
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>11.</span>At Mount Horeb, God was not in the wind, not in the earthquake, not in the fire — what came after the fire?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>An angel standing face to face with him</button><button type="button" class="qa-opt"><b>B</b>The sound of many waters</button><button type="button" class="qa-opt"><b>C</b>A great light shining from heaven</button><button type="button" class="qa-opt"><b>D</b>A still small voice</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A still small voice</strong><br>And after the fire a still small voice.<span class="qa-ref">1 Kings 19:12</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>12.</span>How did Elijah call Elisha into the prophetic ministry?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He sent a letter by a messenger to his household</button><button type="button" class="qa-opt"><b>B</b>He appeared to him in a vision in the night</button><button type="button" class="qa-opt"><b>C</b>He cast his mantle upon him as he was ploughing</button><button type="button" class="qa-opt"><b>D</b>He called to him from across the Jordan River</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) He cast his mantle upon him as he was ploughing</strong><br>And Elijah passed by him, and cast his mantle upon him.<span class="qa-ref">1 Kings 19:19</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>13.</span>How was Elijah taken from this earth up to heaven?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He was carried up by a great company of angels</button><button type="button" class="qa-opt"><b>B</b>He was transfigured on a mountain top and ascended</button><button type="button" class="qa-opt"><b>C</b>He was taken up in a whirlwind with a chariot of fire and horses of fire</button><button type="button" class="qa-opt"><b>D</b>He walked through the parted Jordan and disappeared in a cloud</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) He was taken up in a whirlwind with a chariot of fire and horses of fire</strong><br>And it came to pass, as they still went on, and talked, that, behold, there appeared a chariot of fire.<span class="qa-ref">2 Kings 2:11</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>14.</span>What did Elisha ask of Elijah before Elijah was taken to heaven?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Elijah&#x27;s prayer shawl and his staff only</button><button type="button" class="qa-opt"><b>B</b>A double portion of Elijah&#x27;s spirit</button><button type="button" class="qa-opt"><b>C</b>The anointing to anoint both kings and prophets</button><button type="button" class="qa-opt"><b>D</b>Elijah&#x27;s mantle and also the spirit of Moses</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) A double portion of Elijah&#x27;s spirit</strong><br>I pray thee, let a double portion of thy spirit be upon me.<span class="qa-ref">2 Kings 2:9</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>15.</span>What was the very first miracle Elisha performed after Elijah was taken to heaven?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He healed a leper in the city of Jericho</button><button type="button" class="qa-opt"><b>B</b>He called fire down from heaven</button><button type="button" class="qa-opt"><b>C</b>He struck the Jordan River with Elijah&#x27;s mantle and it parted for him</button><button type="button" class="qa-opt"><b>D</b>He raised a dead child back to life</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) He struck the Jordan River with Elijah&#x27;s mantle and it parted for him</strong><br>And he took the mantle of Elijah that fell from him, and smote the waters.<span class="qa-ref">2 Kings 2:14</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>16.</span>What did Elisha cast into the bitter waters of Jericho to miraculously heal them?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Salt</button><button type="button" class="qa-opt"><b>B</b>Oil from a cruse</button><button type="button" class="qa-opt"><b>C</b>A piece of wood</button><button type="button" class="qa-opt"><b>D</b>A handful of meal (flour)</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Salt</strong><br>And he went unto the spring of the waters, and cast the salt in there, and said, Thus saith the LORD, I have healed these waters.<span class="qa-ref">2 Kings 2:21</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>17.</span>How did Elisha cause the widow&#x27;s oil to multiply in 2 Kings 4?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He prayed over one jar and it instantly filled all the others</button><button type="button" class="qa-opt"><b>B</b>He anointed her house with oil and it appeared from the walls</button><button type="button" class="qa-opt"><b>C</b>He told her to borrow many vessels and pour from her one jar — it kept flowing until all were full and then it stopped</button><button type="button" class="qa-opt"><b>D</b>He commanded rain to fall into her jars from heaven</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) He told her to borrow many vessels and pour from her one jar — it kept flowing until all were full and then it stopped</strong><br>Go, borrow thee vessels abroad of all thy neighbours, even empty vessels; borrow not a few.<span class="qa-ref">2 Kings 4:3</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>18.</span>How did Elisha raise the Shunammite woman&#x27;s dead son back to life in 2 Kings 4?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He anointed the child with oil and fasted three days</button><button type="button" class="qa-opt"><b>B</b>He carried him to the temple and prayed there through the night</button><button type="button" class="qa-opt"><b>C</b>He lay upon him and put his mouth on his mouth and his eyes on his eyes — the child sneezed seven times and opened his eyes</button><button type="button" class="qa-opt"><b>D</b>He commanded him to arise in the LORD&#x27;s name and the child immediately stood up</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) He lay upon him and put his mouth on his mouth and his eyes on his eyes — the child sneezed seven times and opened his eyes</strong><br>And he went up, and lay upon the child, and put his mouth upon his mouth, and his eyes upon his eyes.<span class="qa-ref">2 Kings 4:34</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>19.</span>Who was Naaman described as in 2 Kings 5:1?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A loyal servant of the house of Elisha</button><button type="button" class="qa-opt"><b>B</b>A prophet of the gods of Syria from Damascus</button><button type="button" class="qa-opt"><b>C</b>Captain of the host of the king of Syria — a great and honourable man, but a leper</button><button type="button" class="qa-opt"><b>D</b>A king of Syria himself</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Captain of the host of the king of Syria — a great and honourable man, but a leper</strong><br>Now Naaman, captain of the host of the king of Syria, was a great man with his master, and honourable, but he was a leper.<span class="qa-ref">2 Kings 5:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>20.</span>What did Elisha instruct Naaman to do to be healed of his leprosy?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Go and wash in the Jordan River seven times</button><button type="button" class="qa-opt"><b>B</b>Wash in the rivers of Damascus which were better than Jordan</button><button type="button" class="qa-opt"><b>C</b>Come to Elisha&#x27;s door to be anointed with oil in person</button><button type="button" class="qa-opt"><b>D</b>Fast for seven days and pray facing the temple in Jerusalem</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Go and wash in the Jordan River seven times</strong><br>Go and wash in Jordan seven times, and thy flesh shall come again to thee, and thou shalt be clean.<span class="qa-ref">2 Kings 5:10</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>21.</span>How did Elisha cause an iron axe head to float on the water in 2 Kings 6?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He cut a stick and cast it into the water — and the iron floated up to the surface</button><button type="button" class="qa-opt"><b>B</b>He waded into the water and retrieved it supernaturally</button><button type="button" class="qa-opt"><b>C</b>He commanded it to rise in the name of the LORD God</button><button type="button" class="qa-opt"><b>D</b>He stretched out his staff over the water and it floated up</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) He cut a stick and cast it into the water — and the iron floated up to the surface</strong><br>And he cut down a stick, and cast it in thither; and the iron did swim.<span class="qa-ref">2 Kings 6:6</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>22.</span>When Elisha prayed for his servant&#x27;s eyes to be opened in 2 Kings 6:17, what did the servant then see?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Angels with drawn swords standing at the city gates</button><button type="button" class="qa-opt"><b>B</b>A pillar of fire and cloud as in the days of Moses</button><button type="button" class="qa-opt"><b>C</b>The mountain full of horses and chariots of fire round about Elisha</button><button type="button" class="qa-opt"><b>D</b>A mighty advancing army of Israel surrounding the enemy</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) The mountain full of horses and chariots of fire round about Elisha</strong><br>And Elisha prayed, and said, LORD, I pray thee, open his eyes, that he may see.<span class="qa-ref">2 Kings 6:17</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>23.</span>What did Elisha throw into the pot of poisonous stew to make it safe for the sons of the prophets to eat?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Salt as he had used on the waters of Jericho</button><button type="button" class="qa-opt"><b>B</b>Oil from a cruse</button><button type="button" class="qa-opt"><b>C</b>Meal — flour — from a new cruse</button><button type="button" class="qa-opt"><b>D</b>Fresh clean water from the spring</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Meal — flour — from a new cruse</strong><br>And there was a great famine in Samaria: and, behold, they besieged it.<span class="qa-ref">2 Kings 6:25</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>24.</span>What remarkable miracle occurred when a dead man&#x27;s body touched the bones of Elisha in his sepulchre?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He revived and stood up on his feet</button><button type="button" class="qa-opt"><b>B</b>The man arose from the dead and walked out of the tomb</button><button type="button" class="qa-opt"><b>C</b>He lived for seven more days before dying again</button><button type="button" class="qa-opt"><b>D</b>His body was preserved from decay for many years</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) He revived and stood up on his feet</strong><br>And it came to pass, as they were burying a man, that, behold, they spied a band of men; and they cast the man into the sepulchre of Elisha.<span class="qa-ref">2 Kings 13:21</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>25.</span>What was Elisha doing when Elijah found him and cast his mantle upon him?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Praying at the altar in Gilgal</button><button type="button" class="qa-opt"><b>B</b>Ploughing with twelve yoke of oxen — he himself was with the twelfth yoke</button><button type="button" class="qa-opt"><b>C</b>Sitting under an oak tree reading the law of Moses</button><button type="button" class="qa-opt"><b>D</b>Tending his father&#x27;s sheep near Bethel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Ploughing with twelve yoke of oxen — he himself was with the twelfth yoke</strong><br>So he departed thence, and found Elisha the son of Shaphat, who was plowing with twelve yoke of oxen before him.<span class="qa-ref">1 Kings 19:19</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>26.</span>Who told Elisha on the day it happened that the LORD would take Elijah away that very day?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The sons of the prophets at Bethel</button><button type="button" class="qa-opt"><b>B</b>God spoke to Elisha directly in the night watches</button><button type="button" class="qa-opt"><b>C</b>Elijah himself told him that morning</button><button type="button" class="qa-opt"><b>D</b>An angel appeared to Elisha with the message</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) The sons of the prophets at Bethel</strong><br>Knowest thou that the LORD will take away thy master from thy head to day?<span class="qa-ref">2 Kings 2:3</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>27.</span>How did Elijah respond to the first two captains of fifty sent by King Ahaziah to bring him by force?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He fled from them both into the hills above</button><button type="button" class="qa-opt"><b>B</b>He called fire down from heaven which consumed each captain and his fifty men</button><button type="button" class="qa-opt"><b>C</b>He sent them away with a strong warning from God</button><button type="button" class="qa-opt"><b>D</b>He struck them all blind with the word of the LORD</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) He called fire down from heaven which consumed each captain and his fifty men</strong><br>And Elijah answered and said to the captain of fifty, If I be a man of God, then let fire come down from heaven.<span class="qa-ref">2 Kings 1:10</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>28.</span>What was the name of the wicked queen who threatened to kill Elijah within one day after the victory on Mount Carmel?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Athaliah queen of Judah</button><button type="button" class="qa-opt"><b>B</b>Jezebel wife of Ahab</button><button type="button" class="qa-opt"><b>C</b>Herodias wife of Herod</button><button type="button" class="qa-opt"><b>D</b>Zipporah wife of Moses</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Jezebel wife of Ahab</strong><br>And there came a messenger, and told him, saying, Behold, the messengers came to me from beyond the river.<span class="qa-ref">1 Kings 19:2</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>29.</span>In which New Testament passage does Elijah appear alongside Moses speaking with Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The feeding of the five thousand on the hillside</button><button type="button" class="qa-opt"><b>B</b>The baptism of Jesus in the Jordan</button><button type="button" class="qa-opt"><b>C</b>The Last Supper in the upper room</button><button type="button" class="qa-opt"><b>D</b>The Transfiguration on the mountain</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) The Transfiguration on the mountain</strong><br>And, behold, there appeared unto them Moses and Elias talking with him.<span class="qa-ref">Matthew 17:3</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>30.</span>According to James 5:17, how long did Elijah&#x27;s prayer keep the rain from falling?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Seven full years without rain</button><button type="button" class="qa-opt"><b>B</b>Three years and six months without rain</button><button type="button" class="qa-opt"><b>C</b>Three years without rain</button><button type="button" class="qa-opt"><b>D</b>Exactly one year without rain</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Three years and six months without rain</strong><br>Elias was a man subject to like passions as we are, and he prayed earnestly that it might not rain.<span class="qa-ref">James 5:17</span></div>
+              </div>
+            </div>
+            <!-- RESULTS (shown after the last answer) -->
+            <div class="results" id="results" aria-live="polite">
+                <div class="score-circle">
+                    <div class="score-pct" id="scorePct">0%</div>
+                    <div class="score-raw" id="scoreRaw">0 / 30</div>
+                </div>
+                <h2>Quiz Complete!</h2>
+                <p class="results-msg" id="resultsMsg"></p>
+
+                <div class="share-label">Challenge your friends:</div>
+                <div class="share-row">
+                    <button class="share-btn share-fb" data-net="facebook">📘 Facebook</button>
+                    <button class="share-btn share-wa" data-net="whatsapp">💬 WhatsApp</button>
+                    <button class="share-btn share-x" data-net="x">✖ Post on X</button>
+                    <button class="share-btn share-copy" data-net="copy" id="copyBtn">🔗 Copy link</button>
+                </div>
+
+                <a href="bible-animals-quiz" class="next-quiz" id="nextQuiz">
+                    <span class="next-emoji">🦁</span>
+                    <span>
+                        <span class="next-label" style="display:block;">Up next</span>
+                        <span class="next-title" style="display:block;">Bible Animals Quiz: 30 Questions</span>
+                    </span>
+                    <span class="next-arrow">&rarr;</span>
+                </a>
+
+                <div style="text-align: left; margin: 4px 0 6px;">
+                  <a href="christmas-ministry-kit" class="ck ck-results" aria-label="Christmas Ministry Kit Bundle">
+                    <div class="ck-top">
+                      <div class="ck-emoji">🎄</div>
+                      <div class="ck-pain">Hosting a Christmas party, class or <em>Bible study</em>?</div>
+                    </div>
+                    <div class="ck-bottom">
+                      <div class="ck-img-wrap">
+                        <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle: 5 printable Nativity Bible activities">
+                      </div>
+                      <div class="ck-solution">
+                        <div class="ck-label">Christmas Ministry Kit &mdash; print at home</div>
+                        <div class="ck-list">
+                          <div class="ck-item">Nativity Bingo &mdash; 50 cards + caller&rsquo;s card</div>
+                          <div class="ck-item">Christmas crossword &mdash; 3 difficulty levels</div>
+                          <div class="ck-item">Scavenger hunt &amp; &ldquo;Who Said It?&rdquo; cards</div>
+                          <div class="ck-item">Bonus: 25-day Advent devotional (free)</div>
+                        </div>
+                      </div>
+                      <div class="ck-cta-col">
+                        <div class="ck-save">SAVE 23%</div>
+                        <div class="ck-price">
+                          <div class="ck-was">$21.95</div>
+                          <div class="ck-now">$16.99</div>
+                        </div>
+                        <div class="ck-btn">Get the Christmas Kit &rarr;</div>
+                        <div class="ck-fine">&#9889; Instant download</div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+
+                <!-- AMAZON AFFILIATE: ESV STUDY BIBLE (from Books of the Bible page) -->
+                <div style="text-align: left; margin-top: 18px;">
+                    <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 12px; padding: 12px 16px; text-align: center; margin-bottom: 14px;">
+                        <p style="font-size: 13px; color: #856404; margin: 0; font-weight: 600;">
+                            <span style="font-size: 16px;">&#9888;&#65039;</span> <strong>AFFILIATE DISCLOSURE:</strong> As an Amazon Associate, BibleQuizDaily earns from qualifying purchases. This helps us keep all Bible quizzes 100% free!
+                        </p>
+                    </div>
+                    <div class="esv-card" style="background:white;border-radius:16px;box-shadow:0 2px 16px rgba(0,0,0,0.08);overflow:hidden;border:2px solid #e4dff5;display:flex;align-items:stretch;flex-wrap:wrap;margin-bottom:18px;">
+                        <div class="esv-img" style="position:relative;flex-shrink:0;width:200px;background:#ede8fa;overflow:hidden;min-height:160px;">
+                            <img id="esv-r-img" src="esv.jpg" alt="ESV Study Bible" style="width:200px;height:100%;min-height:160px;object-fit:cover;display:block;transition:opacity 0.25s ease;">
+                            <button onclick="esvRPrev()" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;color:#5a3e8a;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;">&#8249;</button>
+                            <button onclick="esvRNext()" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;color:#5a3e8a;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;">&#8250;</button>
+                        </div>
+                        <div style="flex:1;padding:20px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-width:0;">
+                            <div style="flex:1;min-width:180px;">
+                                <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#5a3e8a;margin-bottom:5px;">&#128214; Recommended Bible Resource</div>
+                                <div style="font-family:'Merriweather',serif;font-size:18px;font-weight:900;color:#1a1a1a;margin-bottom:4px;line-height:1.3;">ESV Study Bible</div>
+                                <div style="font-size:13px;color:#636e72;font-weight:600;margin-bottom:8px;">20,000 study notes &middot; 200+ full-colour maps &middot; 95 scholars</div>
+                                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                                    <span style="background:#ede8fa;color:#5a3e8a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">Deep Study Notes</span>
+                                    <span style="background:#ede8fa;color:#5a3e8a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">Charts &amp; Timelines</span>
+                                </div>
+                            </div>
+                            <div style="flex-shrink:0;text-align:center;">
+                                <a href="https://amzn.to/4bvYyk3" target="_blank" rel="noopener sponsored" style="display:inline-flex;align-items:center;gap:8px;background:#FF9900;color:white;padding:12px 22px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 4px 14px rgba(255,153,0,.35);">&#128722; View on Amazon</a>
+                                <div style="font-size:11px;color:#636e72;margin-top:6px;font-style:italic;">Supports our free quizzes &#10084;&#65039;</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                (function(){
+                    var imgs=['esv.jpg','esv1.jpg','esv2.jpg','esv3.jpg','esv4.jpg'];
+                    var cur=0;
+                    function upd(i){var el=document.getElementById('esv-r-img');el.style.opacity='0';setTimeout(function(){el.src=imgs[i];el.style.opacity='1';},200);cur=i;}
+                    window.esvRNext=function(){upd((cur+1)%imgs.length);};
+                    window.esvRPrev=function(){upd((cur-1+imgs.length)%imgs.length);};
+                })();
+                </script>
+
+
+                <button class="retry-btn" id="retryBtn">↻ Try again</button>
+            </div>
+
+
+
+        </div>
 
     <!-- COMPLETE COLLECTION BANNER -->
     <div style="max-width:1200px;margin:20px auto 30px;padding:0 20px;">
@@ -174,31 +802,6 @@
       </div>
     </div>
 
-    <div class="container">
-        <div class="intro-card">
-            <h1>🔥 Elijah &amp; Elisha Quiz</h1>
-            <div class="subtitle">30 Free KJV Questions on the Prophets of Fire</div>
-            <p>Elijah called fire from heaven. Elisha raised the dead, healed a leper, and made iron float. Two of the most dramatic prophets in all of Scripture — and one of the most electrifying stories in the entire Old Testament. How well do you know their lives?</p>
-            <div class="quiz-stats">
-                <div class="stat-item"><div class="stat-number">30</div><div class="stat-label">Questions</div></div>
-                <div class="stat-item"><div class="stat-number">10 min</div><div class="stat-label">Average Time</div></div>
-                <div class="stat-item"><div class="stat-number" style="font-size:16px;padding-top:6px;background:#fff3cd;color:#856404;border-radius:6px;padding:6px 12px;">MEDIUM</div><div class="stat-label">Difficulty</div></div>
-                <div class="stat-item"><div class="stat-number" style="font-size:16px;padding-top:6px;">KJV</div><div class="stat-label">Translation</div></div>
-            </div>
-            <a href="quiz.html?category=elijah-elisha" class="btn btn-primary">🎯 Start Elijah & Elisha Quiz Now</a>
-
-            <div class="topics-covered">
-                <h2>📋 Topics Covered in This Quiz</h2>
-                <div class="topics-grid">
-                    <div class="topic-item">✦ Elijah and the three-and-a-half year drought</div>
-                    <div class="topic-item">✦ Mount Carmel — fire from heaven vs 450 prophets of Baal</div>
-                    <div class="topic-item">✦ The still small voice at Mount Horeb (1 Kings 19)</div>
-                    <div class="topic-item">✦ Elijah's chariot of fire and the double portion</div>
-                    <div class="topic-item">✦ Elisha's miracles — widow's oil, Naaman, raising the dead</div>
-                    <div class="topic-item">✦ The bones of Elisha and the final miracle</div>
-                </div>
-            </div>
-        </div>
 
     <!-- AMAZON AFFILIATE DISCLAIMER -->
     <div style="max-width: 900px; margin: 30px auto 20px; padding: 0 20px;">
@@ -266,7 +869,7 @@
             <p>Our 30 questions cover both prophets' full stories — from Elijah's sudden appearance to his departure in a chariot of fire, and from Elisha's request for a double portion through his extraordinary miracle ministry: the widow's oil that multiplied (2 Kings 4), the healing of Naaman the Syrian leper (2 Kings 5), making an iron axe head float (2 Kings 6), and even a dead man revived by contact with Elisha's bones (2 Kings 13:21).</p>
             <p>Bible study groups working through Kings, homeschool families studying the prophets, and Sunday School teachers preparing lessons on faith and miracles will all find this quiz challenging and rewarding. The Elijah and Elisha narrative is one of the richest sections of the entire Old Testament.</p>
             <div style="text-align:center;margin:32px 0;">
-                <a href="quiz.html?category=elijah-elisha" class="btn btn-primary">🎯 Take the Elijah & Elisha Quiz Now</a>
+                <a href="#quiz" class="btn btn-primary">🎯 Take the Elijah & Elisha Quiz Now</a>
             </div>
 
             <h2>Why Elijah and Elisha Are Essential Bible Knowledge</h2>
@@ -296,27 +899,25 @@
             </div>
 
             <h2>Related Bible Quizzes</h2>
-            <div class="related-grid">
-                <a href="prophets-quiz" class="related-card">
-                    <div class="r-icon">🔮</div>
-                    <div class="r-title">Bible Prophets Quiz</div>
-                    <div class="r-desc">Isaiah to Malachi</div>
-                </a>
-                <a href="old-testament-quiz" class="related-card">
-                    <div class="r-icon">📜</div>
-                    <div class="r-title">Old Testament Quiz</div>
-                    <div class="r-desc">Genesis to Malachi</div>
-                </a>
-                <a href="hard-bible-quiz" class="related-card">
-                    <div class="r-icon">🎯</div>
-                    <div class="r-title">Hard Bible Quiz</div>
-                    <div class="r-desc">Challenge for Bible scholars</div>
-                </a>
-            </div>
+            <ul class="ql-list" style="margin-top:6px"><li class="ql-item"><a href="prophets-quiz"><span class="ql-icon">🔮</span><span class="ql-title">Bible Prophets Quiz<small style="display:block;font-weight:400;color:#636e72;font-size:13px;margin-top:1px">Isaiah to Malachi</small></span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="old-testament-quiz"><span class="ql-icon">📜</span><span class="ql-title">Old Testament Quiz<small style="display:block;font-weight:400;color:#636e72;font-size:13px;margin-top:1px">Genesis to Malachi</small></span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="hard-bible-quiz"><span class="ql-icon">🎯</span><span class="ql-title">Hard Bible Quiz<small style="display:block;font-weight:400;color:#636e72;font-size:13px;margin-top:1px">Challenge for Bible scholars</small></span><span class="ql-go">&rsaquo;</span></a></li></ul>
         </div>
     </div>
 
-    <footer>
+    
+
+    <script>
+        document.querySelectorAll('.faq-q').forEach(q => {
+            q.addEventListener('click', () => {
+                const a = q.nextElementSibling;
+                const icon = q.querySelector('.faq-toggle');
+                a.classList.toggle('open');
+                icon.textContent = a.classList.contains('open') ? '▲' : '▼';
+            });
+        });
+    </script>
+
+<div class="rq-card"><div class="rq-in"><h3>More Free Bible Quizzes</h3><ul class="ql-list"><li class="ql-item"><a href="old-testament-quiz"><span class="ql-icon">📜</span><span class="ql-title">Old Testament Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="new-testament-quiz"><span class="ql-icon">✝️</span><span class="ql-title">New Testament Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="genesis-quiz"><span class="ql-icon">📖</span><span class="ql-title">Genesis Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="moses-quiz"><span class="ql-icon">⚡</span><span class="ql-title">Moses Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="prophets-quiz"><span class="ql-icon">🔮</span><span class="ql-title">Bible Prophets Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="psalms-proverbs-quiz"><span class="ql-icon">🎶</span><span class="ql-title">Psalms & Proverbs Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="jonah-quiz"><span class="ql-icon">🐋</span><span class="ql-title">Jonah Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="bible-animals-quiz"><span class="ql-icon">🦁</span><span class="ql-title">Bible Animals Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="bible-angels-quiz"><span class="ql-icon">😇</span><span class="ql-title">Bible Angels Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="bible-geography-quiz"><span class="ql-icon">🗺️</span><span class="ql-title">Bible Geography Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="miracles-of-jesus-quiz"><span class="ql-icon">✨</span><span class="ql-title">Miracles of Jesus Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="parables-quiz"><span class="ql-icon">📚</span><span class="ql-title">Parables Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="jesus-life-quiz"><span class="ql-icon">🙏</span><span class="ql-title">Life of Jesus Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="kids-bible-quiz"><span class="ql-icon">🌟</span><span class="ql-title">Kids Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="hard-bible-quiz"><span class="ql-icon">🎯</span><span class="ql-title">Hard Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="/"><span class="ql-icon">🏠</span><span class="ql-title">All Bible Quizzes</span><span class="ql-go">&rsaquo;</span></a></li></ul></div></div>
+<footer>
         <div class="footer-grid">
             <div>
                 <div style="margin-bottom:16px;"><img src="_Header_Logo_.png" alt="BibleQuizDaily Logo" style="height:70px;width:auto;"></div>
@@ -356,16 +957,101 @@
             <p>&copy; 2026 BibleQuizDaily.com &bull; Free Bible Quiz Questions &amp; Answers &bull; King James Version (KJV)</p>
         </div>
     </footer>
+    <div class="tracker" id="tracker" aria-hidden="true">
+        <span><span id="tAnswered">0</span>/<span id="tTotal">30</span> answered</span>
+        <span class="t-ok">✓ <span id="tOk">0</span></span>
+        <span class="t-no">✗ <span id="tNo">0</span></span>
+    </div>
+<script>
+    (function () {
+        var QUIZ = { id: 'elijah-elisha', name: 'Elijah & Elisha Quiz', url: 'https://www.biblequizdaily.com/elijah-elisha-quiz' };
+        function track(ev, params) { try { if (typeof gtag !== 'undefined') gtag('event', ev, Object.assign({ quiz_category: QUIZ.id }, params || {})); } catch (e) {} }
 
-    <script>
-        document.querySelectorAll('.faq-q').forEach(q => {
-            q.addEventListener('click', () => {
-                const a = q.nextElementSibling;
-                const icon = q.querySelector('.faq-toggle');
-                a.classList.toggle('open');
-                icon.textContent = a.classList.contains('open') ? '▲' : '▼';
+        var items = Array.prototype.slice.call(document.querySelectorAll('.qa-item'));
+        var total = items.length, answered = 0, score = 0;
+        var tracker = document.getElementById('tracker');
+        document.getElementById('tTotal').textContent = total;
+
+        function updateTracker() {
+            document.getElementById('tAnswered').textContent = answered;
+            document.getElementById('tOk').textContent = score;
+            document.getElementById('tNo').textContent = answered - score;
+            tracker.classList.toggle('show', answered > 0 && answered < total);
+        }
+
+        items.forEach(function (item, qi) {
+            var correct = parseInt(item.getAttribute('data-correct'), 10);
+            var opts = Array.prototype.slice.call(item.querySelectorAll('.qa-opt'));
+            opts.forEach(function (btn, oi) {
+                btn.addEventListener('click', function () {
+                    if (item.classList.contains('answered')) return;
+                    if (answered === 0) track('quiz_start', { quiz_name: QUIZ.name });
+                    item.classList.add('answered');
+                    opts.forEach(function (b) { b.disabled = true; });
+                    opts[correct].classList.add('correct');
+                    if (oi === correct) { score++; item.classList.add('right'); }
+                    else { btn.classList.add('incorrect'); item.classList.add('wrong'); }
+                    answered++;
+                    updateTracker();
+                    if (answered === total) showResults();
+                });
             });
         });
-    </script>
+
+        function message(p) {
+            var M = ["Outstanding! You have excellent Bible knowledge! 🌟", "Great job! You know your Scripture well! 📖", "Good work! A few details slipped past you. 📖", "Not bad! Keep studying and try again. 📚", "Keep studying! God's Word is a treasure worth searching. 💎"];
+            if (p >= 90) return M[0];
+            if (p >= 75) return M[1];
+            if (p >= 60) return M[2];
+            if (p >= 40) return M[3];
+            return M[4];
+        }
+
+        var lastPct = 0;
+        function showResults() {
+            lastPct = Math.round(score / total * 100);
+            document.getElementById('scorePct').textContent = lastPct + '%';
+            document.getElementById('scoreRaw').textContent = score + ' / ' + total;
+            document.getElementById('resultsMsg').textContent = message(lastPct);
+            var r = document.getElementById('results');
+            r.classList.add('show');
+            setTimeout(function () { r.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
+            track('quiz_complete', { score: lastPct, correct_answers: score, total_questions: total });
+        }
+
+        function shareText() { return 'I scored ' + lastPct + '% on the ' + QUIZ.name + ' at BibleQuizDaily! Can you beat me? 📖'; }
+        document.querySelectorAll('.share-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var net = b.getAttribute('data-net'), u = encodeURIComponent(QUIZ.url), t = encodeURIComponent(shareText());
+                track('share', { method: net, score: lastPct });
+                if (net === 'facebook') window.open('https://www.facebook.com/sharer/sharer.php?u=' + u, '_blank');
+                else if (net === 'whatsapp') window.open('https://wa.me/?text=' + t + '%20' + u, '_blank');
+                else if (net === 'x') window.open('https://twitter.com/intent/tweet?text=' + t + '&url=' + u, '_blank');
+                else if (net === 'copy') {
+                    var done = function () { b.textContent = '✓ Link copied'; setTimeout(function () { b.textContent = '🔗 Copy link'; }, 2000); };
+                    if (navigator.clipboard) navigator.clipboard.writeText(shareText() + ' ' + QUIZ.url).then(done, function () { window.prompt('Copy this link:', QUIZ.url); });
+                    else window.prompt('Copy this link:', QUIZ.url);
+                }
+            });
+        });
+
+        document.getElementById('nextQuiz').addEventListener('click', function () { track('next_quiz_click', { next: this.getAttribute('href') }); });
+        document.querySelectorAll('a[href="christmas-ministry-kit"]').forEach(function (a) {
+            a.addEventListener('click', function () { track('banner_click', { product: 'christmas-ministry-kit' }); });
+        });
+
+        document.getElementById('retryBtn').addEventListener('click', function () {
+            items.forEach(function (item) {
+                item.classList.remove('answered', 'right', 'wrong');
+                item.querySelectorAll('.qa-opt').forEach(function (b) { b.disabled = false; b.classList.remove('correct', 'incorrect'); });
+            });
+            answered = 0; score = 0; updateTracker();
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+            track('quiz_retry');
+        });
+    })();
+(function(){function sw(id,t){document.getElementById(id).src=t.src;t.parentElement.querySelectorAll('img').forEach(function(x){x.style.border='2px solid transparent'});t.style.border='2px solid #667eea';}window.changeFlashCardImage=function(t){sw('flashCardImage',t)};window.changeBibleGuideImage=function(t){sw('bibleGuideImage',t)};})();
+</script>
 </body>
 </html>
