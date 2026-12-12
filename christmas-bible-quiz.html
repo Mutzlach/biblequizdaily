@@ -144,6 +144,148 @@
         .quiz-link:hover { border-color: var(--primary); transform: translateX(5px); }
         @media (max-width: 768px) { .intro-card h1 { font-size: 28px; } .quiz-stats { flex-direction: column; } }
     </style>
+<script>document.documentElement.classList.add("js");</script>
+<style id="qa-css">
+        /* ON-PAGE QUESTIONS & ANSWERS */
+        .qa-list { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+        .qa-item { background: #f8f9ff; border: 1.5px solid #e4dff5; border-radius: 14px; padding: 20px 22px; }
+        .qa-q { font-size: 17px; font-weight: 700; color: var(--text-dark); line-height: 1.5; margin-bottom: 12px; }
+        .qa-q span { color: var(--primary); margin-right: 6px; }
+        .qa-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .qa-opt { font-family: inherit; text-align: left; background: white; border-radius: 10px; padding: 12px 14px; font-size: 15px; color: #3a3a4a; border: 2px solid #ece8f7; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; line-height: 1.4; }
+        .qa-opt b { color: var(--primary-dark); margin-right: 6px; }
+        .qa-opt:hover:not(:disabled) { border-color: var(--primary); transform: translateX(3px); }
+        .qa-opt:disabled { cursor: default; }
+        .qa-opt.correct { background: #51cf66; border-color: #51cf66; color: white; }
+        .qa-opt.incorrect { background: #ff6b6b; border-color: #ff6b6b; color: white; }
+        .qa-opt.correct b, .qa-opt.incorrect b { color: white; }
+        .qa-item.answered .qa-opt:not(.correct):not(.incorrect) { opacity: .55; }
+        .qa-ans { margin-top: 12px; padding: 14px 16px; background: #edfbef; border-left: 4px solid #51cf66; border-radius: 0 10px 10px 0; font-size: 15px; color: #2d3436; line-height: 1.6; }
+        .qa-item.wrong .qa-ans { background: #fff1f1; border-left-color: #ff6b6b; }
+        .qa-verdict { display: none; font-weight: 800; margin-right: 6px; }
+        .qa-item.right .qa-verdict.ok, .qa-item.wrong .qa-verdict.no { display: inline; }
+        .qa-verdict.ok { color: #166534; } .qa-verdict.no { color: #c0392b; }
+        .qa-ans strong { color: #166534; }
+        .qa-ref { display: block; margin-top: 6px; font-style: italic; color: var(--primary); font-weight: 600; font-size: 14px; }
+        .js .qa-item:not(.answered) .qa-ans { display: none; }
+
+        /* STICKY SCORE TRACKER */
+        .tracker { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 500; background: #2d1b69; color: white; border-radius: 30px; padding: 10px 20px; font-size: 14px; font-weight: 700; display: none; gap: 16px; align-items: center; box-shadow: 0 8px 28px rgba(0,0,0,.3); white-space: nowrap; }
+        .tracker.show { display: flex; }
+        .tracker .t-ok { color: #8ef0a0; } .tracker .t-no { color: #ffb0b0; }
+
+        /* RESULTS */
+        .results { display: none; margin-top: 30px; background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%); border: 2px solid #e4dff5; border-radius: 18px; padding: 30px 24px; text-align: center; }
+        .results.show { display: block; }
+        .score-circle { width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; box-shadow: 0 12px 32px rgba(102,126,234,.4); }
+        .score-pct { font-size: 46px; font-weight: 900; line-height: 1; }
+        .score-raw { font-size: 14px; font-weight: 700; opacity: .85; margin-top: 4px; }
+        .results h2 { font-family: 'Merriweather', serif; font-size: 26px; color: var(--text-dark); margin-bottom: 8px; }
+        .results-msg { font-size: 17px; color: var(--text-light); margin-bottom: 22px; }
+        .share-label { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+        .share-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 26px; }
+        .share-btn { font-family: inherit; border: none; cursor: pointer; color: white; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 24px; }
+        .share-fb { background: #1877F2; } .share-wa { background: #25D366; } .share-x { background: #111; } .share-copy { background: #6c5ce7; }
+        .next-quiz { display: flex; align-items: center; gap: 14px; text-align: left; text-decoration: none; background: white; border: 2px solid var(--primary); border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; }
+        .next-quiz:hover { background: #f4f2ff; }
+        .next-emoji { font-size: 34px; flex-shrink: 0; }
+        .next-label { font-size: 11px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: var(--primary); }
+        .next-title { font-family: 'Merriweather', serif; font-size: 17px; font-weight: 900; color: var(--text-dark); line-height: 1.3; }
+        .next-arrow { margin-left: auto; font-size: 22px; color: var(--primary); font-weight: 900; }
+        .retry-btn { font-family: inherit; background: none; border: 2px solid #b2bec3; color: var(--text-light); font-weight: 700; font-size: 15px; padding: 10px 22px; border-radius: 24px; cursor: pointer; margin-top: 6px; }
+        @media (max-width: 560px) { .esv-card .esv-img { width: 100% !important; height: 220px; } .esv-card .esv-img img { width: 100% !important; object-fit: contain !important; } }
+        @media (max-width: 768px) { .intro-card { padding: 26px 20px; } .intro-card h1 { font-size: 28px; } .quiz-stats { flex-direction: column; } .qa-opts { grid-template-columns: 1fr; } .results { padding: 24px 16px; } }
+    .ck-wrap { max-width: 860px; margin: 4px auto 52px; padding: 0 20px; }
+    .ck { display: block; text-decoration: none; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 0 0 #e8c650, 0 8px 32px rgba(59,31,110,.13); border: 1.5px solid #e8e2f4; transition: box-shadow .22s, transform .22s; }
+    .ck:hover { box-shadow: 0 2px 0 0 #e8c650, 0 16px 48px rgba(59,31,110,.2); transform: translateY(-2px); }
+    .ck-top { background: linear-gradient(135deg, #1e1250 0%, #2d1b69 55%, #4b2f86 100%); padding: 18px 24px 16px; display: flex; align-items: center; gap: 12px; }
+    .ck-emoji { font-size: 32px; flex-shrink: 0; }
+    .ck-pain { font-family: 'Merriweather', serif; font-size: 16px; font-weight: 900; color: white; line-height: 1.4; flex: 1; }
+    .ck-pain em { font-style: normal; color: #e8c650; }
+    .ck-bottom { display: flex; align-items: stretch; }
+    .ck-img-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 16px 20px; background: #faf8ff; border-right: 1.5px solid #e8e2f4; min-width: 130px; }
+    .ck-img-wrap img { width: 84px; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.25); display: block; }
+    .ck-solution { flex: 1; padding: 16px 16px 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .ck-label { font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #5a3e8a; }
+    .ck-list { display: flex; flex-direction: column; gap: 3px; }
+    .ck-item { font-size: 12px; color: #4a3a6a; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+    .ck-item::before { content: '✓'; color: #166534; font-weight: 900; font-size: 11px; flex-shrink: 0; }
+    .ck-cta-col { flex-shrink: 0; border-left: 1.5px solid #e8e2f4; padding: 16px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #faf8ff; min-width: 148px; text-align: center; }
+    .ck-save { font-size: 10px; font-weight: 900; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
+    .ck-price { display: flex; align-items: baseline; gap: 6px; }
+    .ck-was { font-size: 12px; color: #b0a8c0; text-decoration: line-through; font-weight: 600; }
+    .ck-now { font-family: 'Merriweather', serif; font-size: 34px; font-weight: 900; color: #2d1b69; line-height: 1; }
+    .ck-btn { display: block; width: 100%; background: linear-gradient(135deg, #5a3e8a, #2d1b69); color: white; font-size: 13px; font-weight: 900; padding: 11px 12px; border-radius: 9px; text-align: center; box-shadow: 0 4px 14px rgba(59,31,110,.3); transition: transform .2s; }
+    .ck:hover .ck-btn { transform: scale(1.03); }
+    .ck-fine { font-size: 10px; color: #9a8ab0; font-weight: 600; }
+    /* bigger version inside the results card */
+    .ck-results .ck-top { padding: 20px 24px 18px; }
+    .ck-results .ck-pain { font-size: 19px; }
+    .ck-results .ck-emoji { font-size: 38px; }
+    .ck-results .ck-img-wrap { min-width: 160px; padding: 20px; }
+    .ck-results .ck-img-wrap img { width: 120px; }
+    .ck-results .ck-label { font-size: 11px; }
+    .ck-results .ck-item { font-size: 14px; }
+    .ck-results .ck-now { font-size: 40px; }
+    .ck-results .ck-btn { font-size: 15px; padding: 14px 12px; }
+    @media(max-width:620px) { .ck-results .ck-img-wrap img { width: 150px; } .ck-results .ck-pain { font-size: 17px; } }
+    /* compact strip used between questions */
+    .ck-strip { display: flex; align-items: center; gap: 14px; text-decoration: none; background: linear-gradient(135deg, #1e1250 0%, #4b2f86 100%); border-radius: 14px; padding: 12px 16px; margin: 6px 0; box-shadow: 0 2px 0 0 #e8c650, 0 6px 20px rgba(59,31,110,.18); }
+    .ck-strip img { width: 52px; border-radius: 5px; box-shadow: 0 4px 12px rgba(0,0,0,.35); flex-shrink: 0; }
+    .ck-strip-text { flex: 1; min-width: 0; }
+    .ck-strip-title { font-family: 'Merriweather', serif; font-size: 15px; font-weight: 900; color: white; line-height: 1.3; }
+    .ck-strip-sub { font-size: 12px; color: #dcc8ff; font-weight: 600; margin-top: 2px; }
+    .ck-strip-btn { flex-shrink: 0; background: #FFD700; color: #2d1b69; font-size: 12px; font-weight: 900; padding: 8px 14px; border-radius: 20px; white-space: nowrap; }
+    @media(max-width:620px) {
+        .ck-top { padding: 14px 16px 12px; }
+        .ck-pain { font-size: 14px; }
+        .ck-bottom { flex-wrap: wrap; }
+        .ck-img-wrap { border-right: none; border-bottom: 1.5px solid #e8e2f4; width: 100%; padding: 14px 20px; }
+        .ck-cta-col { border-left: none; border-top: 1.5px solid #e8e2f4; width: 100%; padding: 14px 16px; }
+        .ck-strip { flex-wrap: wrap; }
+        .ck-strip-btn { width: 100%; text-align: center; }
+    }
+
+/* compact stats + mobile tightening (quiz-first layout) */
+.qa-list .ck-strip{margin:4px 0}
+.results .ck{text-align:left}
+@media(max-width:640px){
+ .container{margin-top:16px!important}
+ .intro-card{padding:20px!important}
+ .intro-card h1{font-size:24px!important;margin-bottom:10px!important}
+ .intro-card .subtitle{font-size:15px!important;margin-top:0!important;margin-bottom:6px!important}
+ .qa-item{padding:16px 14px}
+ .share-btn{flex:1 1 45%}
+}
+
+/* stats + topics as compact lists instead of tiles */
+.intro-card .quiz-stats{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:2px 0!important;margin:10px 0 14px!important;font-size:16px}
+.intro-card .quiz-stats .stat-item{background:none!important;padding:0!important;border-radius:0;display:inline-flex;align-items:baseline;gap:6px;text-align:left}
+.intro-card .quiz-stats .stat-item+.stat-item::before{content:"\00b7";margin:0 10px;color:#b2bec3;font-weight:900}
+.intro-card .quiz-stats .stat-number{font-size:16px!important;font-weight:800}
+.intro-card .quiz-stats .stat-label{font-size:15px!important}
+.topics-covered{background:none!important;padding:0!important;margin-top:12px!important}
+.topics-covered h2{font-size:18px!important;margin-bottom:6px!important}
+.topics-covered .topics-grid{display:block!important;columns:3;column-gap:24px;margin-top:4px!important}
+.topics-covered .topic-item{background:none!important;border-left:none!important;border-radius:0;padding:4px 0!important;font-size:15px;break-inside:avoid;font-weight:600}
+.topics-covered>p{margin-top:10px!important;font-size:15px!important;line-height:1.6!important}
+@media(max-width:640px){.topics-covered .topics-grid{columns:2;column-gap:14px}.topics-covered .topic-item{font-size:14px;padding:3px 0!important}.intro-card .quiz-stats{font-size:15px;gap:2px 16px!important}.intro-card .quiz-stats .stat-item+.stat-item::before{display:none}.intro-card>p,.intro-card p{font-size:15.5px!important;line-height:1.6!important;margin-bottom:8px!important}}
+
+</style>
+<style id="rq-css">
+.rq-card{max-width:900px;margin:22px auto;padding:0 20px}
+.rq-in{background:#fff;border-radius:16px;padding:18px 22px 10px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.rq-in h3{font-family:'Merriweather',serif;font-size:19px;color:#2d3436;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid #eef0f6}
+.ql-list{list-style:none;display:grid;grid-template-columns:1fr;gap:0 28px;margin:0;padding:0}
+@media(min-width:700px){.ql-list{grid-template-columns:repeat(2,1fr)}}
+.ql-item a{display:flex;align-items:center;gap:11px;padding:10px 6px;border-bottom:1px solid #e9edf1;text-decoration:none;color:#2d3436;border-radius:8px;transition:background .12s}
+.ql-item a:hover{background:#eef1ff}.ql-item a:hover .ql-title{color:#667eea}
+.ql-icon{font-size:20px;width:26px;text-align:center;flex-shrink:0}
+.ql-title{font-weight:700;font-size:15.5px;flex:1;min-width:0}
+.ql-go{color:#b2bec3;font-weight:900}
+footer li{margin-bottom:6px!important}
+@media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
+</style>
 </head>
 <body>
     <header>
@@ -158,66 +300,201 @@
             </div>
         </nav>
     </header>
-    <!-- ═══════════════════════════════════════════════════════════ -->
-    <!-- PROMINENT INTERNAL LINKING SECTION - Browse More Quizzes -->
-    <!-- ═══════════════════════════════════════════════════════════ -->
-    <div style="max-width: 1200px; margin: 20px auto; padding: 0 20px;">
-        <div style="background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%); border: 2px solid #e0e7ff; border-radius: 16px; padding: 24px;">
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-                <span style="font-size: 28px;">🎯</span>
-                <h3 style="font-size: 20px; font-weight: 800; color: #2d3436; margin: 0;">More Free Bible Quizzes</h3>
-            </div>
-            
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;">
-                <a href="kids-bible-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#667eea'; this.style.transform='translateX(4px)'; this.style.boxShadow='0 4px 12px rgba(102,126,234,0.15)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='translateX(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.05)'">
-                    <span style="font-size: 24px;">🌟</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Kids Bible Quiz</span>
-                </a>
-                
-                <a href="easy-bible-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#667eea'; this.style.transform='translateX(4px)'; this.style.boxShadow='0 4px 12px rgba(102,126,234,0.15)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='translateX(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.05)'">
-                    <span style="font-size: 24px;">📖</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Easy Bible Quiz</span>
-                </a>
-                
-                <a href="old-testament-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#667eea'; this.style.transform='translateX(4px)'; this.style.boxShadow='0 4px 12px rgba(102,126,234,0.15)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='translateX(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.05)'">
-                    <span style="font-size: 24px;">📜</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Old Testament</span>
-                </a>
-                
-                <a href="new-testament-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#667eea'; this.style.transform='translateX(4px)'; this.style.boxShadow='0 4px 12px rgba(102,126,234,0.15)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='translateX(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.05)'">
-                    <span style="font-size: 24px;">✝️</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">New Testament</span>
-                </a>
-                
-                <a href="jesus-life-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#667eea'; this.style.transform='translateX(4px)'; this.style.boxShadow='0 4px 12px rgba(102,126,234,0.15)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='translateX(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.05)'">
-                    <span style="font-size: 24px;">🙏</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Life of Jesus</span>
-                </a>
-                
-                <a href="christmas-bible-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#667eea'; this.style.transform='translateX(4px)'; this.style.boxShadow='0 4px 12px rgba(102,126,234,0.15)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='translateX(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.05)'">
-                    <span style="font-size: 24px;">🎄</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Christmas Quiz</span>
-                </a>
-                
-                <a href="easter-bible-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#667eea'; this.style.transform='translateX(4px)'; this.style.boxShadow='0 4px 12px rgba(102,126,234,0.15)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='translateX(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.05)'">
-                    <span style="font-size: 24px;">✝️</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Easter Quiz</span>
-                </a>
-                
-                <a href="hard-bible-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#667eea'; this.style.transform='translateX(4px)'; this.style.boxShadow='0 4px 12px rgba(102,126,234,0.15)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='translateX(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.05)'">
-                    <span style="font-size: 24px;">🎯</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Hard Bible Quiz</span>
-                </a>
-                
-                <a href="/#quizzes" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#667eea'; this.style.transform='translateX(4px)'; this.style.boxShadow='0 4px 12px rgba(102,126,234,0.15)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='translateX(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.05)'">
-                    <span style="font-size: 24px;">📚</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">View All 15 Quizzes</span>
-                </a>
-            </div>
-        </div>
-    </div>
 
-    <div class="container">
+
+    <!-- CHRISTMAS MINISTRY KIT BANNER (replaces Study Bundle banner) -->
+        <style>
+        .xk-wrap { max-width: 980px; margin: 4px auto 56px; padding: 0 10px; }
+        .xk { display: block; text-decoration: none; border-radius: 20px; overflow: hidden; background: #fff; border: 2px solid #e8c650; box-shadow: 0 3px 0 0 #e8c650, 0 14px 44px rgba(45,27,105,.22); transition: transform .22s, box-shadow .22s; }
+        .xk:hover { transform: translateY(-3px); box-shadow: 0 3px 0 0 #e8c650, 0 22px 56px rgba(45,27,105,.3); }
+        .xk-top { background: linear-gradient(135deg, #140c3a 0%, #2d1b69 55%, #4b2f86 100%); padding: 24px 30px 22px; display: flex; align-items: center; gap: 16px; position: relative; }
+        .xk-top::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #2d1b69, #e8c650 35%, #e8c650 65%, #2d1b69); }
+        .xk-emoji { font-size: 42px; flex-shrink: 0; }
+        .xk-eyebrow { font-size: 11px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; color: #e8c650; margin-bottom: 4px; }
+        .xk-head { font-family: 'Merriweather', serif; font-size: 24px; font-weight: 900; color: #fff; line-height: 1.3; }
+        .xk-head em { font-style: normal; color: #e8c650; }
+        .xk-body { display: flex; align-items: stretch; }
+        .xk-img { flex-shrink: 0; background: linear-gradient(180deg, #faf8ff, #f1ecff); display: flex; align-items: center; justify-content: center; padding: 24px 28px; border-right: 1.5px solid #ece6f8; }
+        .xk-img img { width: 170px; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.3); display: block; transform: rotate(-2deg); }
+        .xk-list { flex: 1; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+        .xk-label { font-size: 11px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #5a3e8a; margin-bottom: 2px; }
+        .xk-item { font-size: 15px; font-weight: 600; color: #2d2040; display: flex; align-items: center; gap: 9px; }
+        .xk-item::before { content: '✓'; color: #166534; font-weight: 900; flex-shrink: 0; }
+        .xk-item.bonus { color: #8a5a00; }
+        .xk-item.bonus::before { content: '🎁'; }
+        .xk-cta { flex-shrink: 0; width: 220px; padding: 22px 22px; background: #faf8ff; border-left: 1.5px solid #ece6f8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+        .xk-save { font-size: 11px; font-weight: 900; color: #fff; background: #166534; padding: 4px 12px; border-radius: 20px; letter-spacing: .4px; }
+        .xk-was { font-size: 14px; color: #b0a8c0; text-decoration: line-through; font-weight: 600; }
+        .xk-now { font-family: 'Merriweather', serif; font-size: 48px; font-weight: 900; color: #2d1b69; line-height: 1; }
+        .xk-btn { display: block; width: 100%; background: linear-gradient(135deg, #e8c650, #c9960a); color: #1e1250; font-size: 16px; font-weight: 900; padding: 14px 12px; border-radius: 11px; box-shadow: 0 6px 20px rgba(201,150,10,.4); }
+        .xk:hover .xk-btn { filter: brightness(1.06); }
+        .xk-fine { font-size: 11px; color: #9a8ab0; font-weight: 600; }
+        @media (max-width: 760px) {
+            .xk-top { padding: 18px 18px 16px; }
+            .xk-emoji { font-size: 34px; }
+            .xk-head { font-size: 19px; }
+            .xk-body { flex-direction: column; }
+            .xk-img { border-right: none; border-bottom: 1.5px solid #ece6f8; padding: 20px; }
+            .xk-img img { width: 160px; }
+            .xk-list { padding: 18px 20px; }
+            .xk-cta { width: 100%; border-left: none; border-top: 1.5px solid #ece6f8; padding: 18px 20px 22px; }
+        }
+        </style>
+        <style>
+        /* ── SLIM HERO (less scroll before the quizzes) ── */
+        .hero.hero-slim{padding:22px 5% 18px !important;}
+        .hero-slim .hero-inner{max-width:900px;}
+        .hero-slim h1{font-size:30px;margin-bottom:6px;animation:none;}
+        .hero-slim p{font-size:15px;margin-bottom:14px;animation:none;}
+        .hero-slim .ql-search-wrap{margin:0 auto 10px;max-width:520px;}
+        .hero-slim #ql-search{padding:11px 16px;border:none;box-shadow:0 4px 16px rgba(0,0,0,.18);}
+        .hero-slim .ql-jump{margin:0 0 8px;gap:6px;}
+        .hero-slim .ql-jump a{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;padding:5px 11px;}
+        .hero-slim .ql-jump a:hover{background:#fff;color:#667eea;}
+        .hero-slim .ql-legend{color:rgba(255,255,255,.85);font-size:12px;margin:0;gap:12px;}
+        .container{padding-top:22px !important;padding-bottom:30px !important;}
+        .ql-section{margin-bottom:24px;}
+        .ql-heading{font-size:21px;margin-bottom:6px;padding-bottom:8px;}
+        .ql-item a{padding:9px 8px;}
+        .xk-wrap{margin:0 auto 24px !important;}
+        .xk-top{padding:14px 22px 13px;}
+        .xk-emoji{font-size:30px;}
+        .xk-head{font-size:20px;}
+        .xk-img{padding:14px 20px;}
+        .xk-img img{width:110px;}
+        .xk-list{padding:14px 20px;gap:5px;}
+        .xk-item{font-size:14px;}
+        .xk-cta{padding:14px 18px;gap:6px;}
+        .xk-now{font-size:40px;}
+        .xk-btn{padding:11px 10px;font-size:15px;}
+        @media(max-width:760px){
+            .hero.hero-slim{padding:14px 16px 12px !important;}
+            .hero-slim h1{font-size:21px;line-height:1.25;margin-bottom:4px;}
+            .hero-slim p{font-size:13px;margin-bottom:10px;}
+            .hero-extra,.hero-extra2,.hero-slim .ql-legend{display:none;}
+            .hero-slim .ql-search-wrap{margin-bottom:8px;}
+            .hero-slim #ql-search{font-size:15px;padding:10px 14px;}
+            .hero-slim .ql-jump{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 -16px 0;padding:0 16px 2px;-ms-overflow-style:none;scrollbar-width:none;}
+            .hero-slim .ql-jump::-webkit-scrollbar{display:none;}
+            .hero-slim .ql-jump a{white-space:nowrap;flex-shrink:0;}
+            .container{padding-top:14px !important;}
+            .xk-wrap{padding:0;margin-bottom:18px !important;}
+            .xk-top{padding:12px 14px;gap:10px;}
+            .xk-emoji{font-size:26px;}
+            .xk-eyebrow{font-size:10px;margin-bottom:2px;}
+            .xk-head{font-size:15px;}
+            .xk-body{flex-direction:row !important;}
+            .xk-img{border-bottom:none !important;border-right:1.5px solid #ece6f8 !important;padding:10px !important;}
+            .xk-img img{width:64px !important;}
+            .xk-list{display:none;}
+            .xk-cta{width:auto !important;flex:1;border-top:none !important;border-left:none !important;padding:10px 12px !important;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 10px;}
+            .xk-save{order:1;font-size:10px;padding:3px 9px;}
+            .xk-was{order:2;font-size:12px;}
+            .xk-now{order:3;font-size:28px;}
+            .xk-btn{order:4;font-size:13px;padding:9px 8px;}
+            .xk-fine{display:none;}
+            .ql-heading{font-size:18px;}
+            .ql-title{font-size:15px;}
+            .ql-item a{padding:10px 4px;}
+        }
+        @media(min-width:761px){
+            .hero-slim .hero-inner{max-width:1100px;}
+            .hero-slim .ql-jump{flex-wrap:nowrap;}
+            .hero-slim .ql-search-wrap{margin-bottom:8px;}
+            .xk-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;align-content:center;}
+            .xk-label{grid-column:1/-1;}
+            .xk-item.bonus{grid-column:1/-1;}
+            .xk-item{font-size:13.5px;}
+            .xk-img img{width:90px;}
+            .xk-img{padding:10px 18px;}
+            .xk-top{padding:11px 22px 10px;}
+            .xk-head{font-size:19px;}
+            .xk-cta{width:200px;padding:12px 16px;gap:5px;}
+            .xk-now{font-size:34px;}
+            .xk-fine{display:none;}
+            .xk-wrap{margin-bottom:18px !important;}
+        }
+        </style>
+        <style>
+        /* ── ANIMATED SNOW + TREES in the Christmas quiz block ── */
+        .new-quizzes-banner{position:relative;overflow:hidden;padding-bottom:40px !important;}
+        .new-quizzes-banner > h2,.new-quizzes-banner > .new-quiz-grid{position:relative;z-index:1;}
+        .xq-decor{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+        .xq-snow{position:absolute;top:-18px;color:#fff;opacity:0;animation:xq-fall linear infinite;text-shadow:0 0 4px rgba(255,255,255,.6);}
+        @keyframes xq-fall{
+            0%{transform:translate(0,0) rotate(0deg);opacity:0;}
+            10%{opacity:.9;}
+            85%{opacity:.7;}
+            100%{transform:translate(var(--sw,8px),340px) rotate(200deg);opacity:0;}
+        }
+        .xq-tree{position:absolute;bottom:6px;font-size:20px;opacity:.85;transform-origin:50% 100%;animation:xq-sway 3.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(232,198,80,.55));}
+        @keyframes xq-sway{0%,100%{transform:rotate(-3deg) scale(1);filter:drop-shadow(0 0 3px rgba(232,198,80,.3));}50%{transform:rotate(3deg) scale(1.08);filter:drop-shadow(0 0 9px rgba(232,198,80,.85));}}
+        @media(max-width:760px){.xq-tree{font-size:16px;}.xq-tree:nth-of-type(even){display:none;}.xq-snow:nth-child(3n){display:none;}}
+        @media(prefers-reduced-motion:reduce){.xq-snow{animation:none;opacity:.6;top:20%;}.xq-tree{animation:none;}}
+        </style>
+        <style>
+        /* snow pile: builds up on the ground to a max height, then holds (resets on page reload) */
+        .xq-pile{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#fff 0%,#e9f1f7 100%);animation:xq-pile-grow 120s ease-out forwards;box-shadow:0 -2px 8px rgba(255,255,255,.35);}
+        .xq-pile::before{content:'';position:absolute;left:0;right:0;top:-9px;height:10px;background:radial-gradient(ellipse 24px 10px at 50% 100%,#fff 96%,transparent 100%) 0 0/46px 10px repeat-x;}
+        @keyframes xq-pile-grow{from{height:0}to{height:22px}}
+        .xq-tree{bottom:20px !important;}.new-quizzes-banner{padding-bottom:54px !important;}
+        @media(prefers-reduced-motion:reduce){.xq-pile{animation:none;height:14px;}}
+        </style>
+
+        <div class="xk-wrap">
+          <a href="christmas-ministry-kit" class="xk" aria-label="Christmas Ministry Kit Bundle">
+            <div class="xk-top">
+              <div class="xk-emoji">🎄</div>
+              <div>
+                <div class="xk-eyebrow">Christmas Ministry Kit</div>
+                <div class="xk-head">Planning a Christmas program? <em>It&rsquo;s done for you.</em></div>
+              </div>
+            </div>
+            <div class="xk-body">
+              <div class="xk-img">
+                <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle: 5 printable Nativity Bible activities">
+              </div>
+              <div class="xk-list">
+                <div class="xk-label">5 printable Nativity activities</div>
+                <div class="xk-item">Nativity Bible Quiz &mdash; 30 questions</div>
+                <div class="xk-item">Nativity Bingo &mdash; 50 cards + caller&rsquo;s card</div>
+                <div class="xk-item">Christmas Bible Crossword &mdash; 3 levels</div>
+                <div class="xk-item">Christmas Scavenger Hunt &mdash; 20 clues</div>
+                <div class="xk-item">Who Said It? Christmas Edition &mdash; 25 cards</div>
+                <div class="xk-item bonus">Bonus: 25 Days of Christmas Advent Devotional</div>
+              </div>
+              <div class="xk-cta">
+                <div class="xk-save">SAVE 23%</div>
+                <div class="xk-was">$21.95</div>
+                <div class="xk-now">$16.99</div>
+                <div class="xk-btn">Get the Christmas Kit &rarr;</div>
+                <div class="xk-fine">&#9889; Instant download &middot; print at home</div>
+              </div>
+            </div>
+          </a>
+        </div>
+<style>
+/* compact Christmas kit banner on phones (keeps the quiz close to the top) */
+.xk-wrap{margin:14px auto 18px!important}
+@media(max-width:760px){
+ .xk-wrap{padding:0 14px!important;margin:12px auto 14px!important}
+ .xk-top{padding:11px 14px!important;gap:10px!important}
+ .xk-emoji{font-size:24px!important}
+ .xk-eyebrow{font-size:10px!important;margin-bottom:2px!important}
+ .xk-head{font-size:15px!important}
+ .xk-body{flex-direction:row!important}
+ .xk-img{border-bottom:none!important;border-right:1.5px solid #ece6f8!important;padding:10px!important}
+ .xk-img img{width:60px!important}
+ .xk-list{display:none!important}
+ .xk-cta{width:auto!important;flex:1;border-top:none!important;border-left:none!important;padding:10px 12px!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:6px 10px!important}
+ .xk-save{order:1;font-size:10px!important;padding:3px 9px!important}
+ .xk-was{order:2;font-size:12px!important}
+ .xk-now{order:3;font-size:26px!important}
+ .xk-btn{order:4;font-size:13px!important;padding:9px 8px!important}
+ .xk-fine{display:none!important}
+}
+</style>
+<div class="container">
         <div class="intro-card">
             <h1>🎄 Christmas Bible Quiz</h1>
             <p class="subtitle" style="font-size: 18px; color: #c0392b; font-weight: 600; margin-top: -10px; margin-bottom: 20px;">30 Free KJV Questions About Jesus' Birth | Nativity Story</p>
@@ -227,7 +504,6 @@
                 <div class="stat-item"><div class="stat-number">~10 min</div><div class="stat-label">Duration</div></div>
                 <div class="stat-item"><div class="stat-number">Free</div><div class="stat-label">Always</div></div>
             </div>
-            <a href="quiz.html?category=christmas" class="btn btn-primary">🎯 Start Quiz Now!</a>
             <div class="topics-covered">
                 <h2>📚 Topics Covered:</h2>
                 <div class="topics-grid">
@@ -241,7 +517,282 @@
                     <div class="topic-item">✓ Flight to Egypt</div>
                 </div>
             </div>
+
+            <h2 id="quiz" style="font-family: 'Merriweather', serif; font-size: 26px; color: #2d3436; margin: 18px 0 6px;">Take the Christmas Bible Quiz</h2>
+            <p style="font-size: 16px; color: #636e72; line-height: 1.6; margin-bottom: 16px;">Tap an answer for each question. You&rsquo;ll see right away if you got it, with the verse to back it up. Answer all 30 to get your score.</p>
+            <div class="qa-list">
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>1.</span>Which prophet foretold Jesus would be born in Bethlehem?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Malachi</button><button type="button" class="qa-opt"><b>B</b>Jeremiah</button><button type="button" class="qa-opt"><b>C</b>Isaiah</button><button type="button" class="qa-opt"><b>D</b>Micah</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Micah</strong><br>But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth.<span class="qa-ref">Micah 5:2</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>2.</span>What sign did Isaiah prophesy about Jesus&#x27; birth?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A virgin birth</button><button type="button" class="qa-opt"><b>B</b>A star</button><button type="button" class="qa-opt"><b>C</b>Angels singing</button><button type="button" class="qa-opt"><b>D</b>Wise men coming</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) A virgin birth</strong><br>Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son.<span class="qa-ref">Isaiah 7:14</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>3.</span>Who was Zacharias&#x27; son, born before Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Simon</button><button type="button" class="qa-opt"><b>B</b>James</button><button type="button" class="qa-opt"><b>C</b>John the Baptist</button><button type="button" class="qa-opt"><b>D</b>Joseph</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) John the Baptist</strong><br>And there appeared unto him an angel of the Lord standing on the right side of the altar of incense.<span class="qa-ref">Luke 1:11</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>4.</span>Which angel announced Jesus&#x27; birth to Mary?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Raphael</button><button type="button" class="qa-opt"><b>B</b>Michael</button><button type="button" class="qa-opt"><b>C</b>Uriel</button><button type="button" class="qa-opt"><b>D</b>Gabriel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Gabriel</strong><br>And the angel said unto her, Fear not, Mary: for thou hast found favour with God.<span class="qa-ref">Luke 1:30</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>5.</span>What does the name &#x27;Jesus&#x27; mean?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Lord saves</button><button type="button" class="qa-opt"><b>B</b>Mighty God</button><button type="button" class="qa-opt"><b>C</b>Prince of Peace</button><button type="button" class="qa-opt"><b>D</b>God with us</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) The Lord saves</strong><br>And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS.<span class="qa-ref">Luke 1:31</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>6.</span>How did Mary respond to the angel&#x27;s message?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>She accepted it</button><button type="button" class="qa-opt"><b>B</b>She questioned it</button><button type="button" class="qa-opt"><b>C</b>She was afraid</button><button type="button" class="qa-opt"><b>D</b>She ran away</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) She accepted it</strong><br>And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word.<span class="qa-ref">Luke 1:38</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>7.</span>Who did Mary visit after the angel&#x27;s announcement?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Elisabeth</button><button type="button" class="qa-opt"><b>B</b>Joseph</button><button type="button" class="qa-opt"><b>C</b>Anna</button><button type="button" class="qa-opt"><b>D</b>Her mother</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Elisabeth</strong><br>And Mary arose in those days, and went into the hill country with haste, unto a city of Juda.<span class="qa-ref">Luke 1:39</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>8.</span>What happened when Mary greeted Elisabeth?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Elisabeth fainted</button><button type="button" class="qa-opt"><b>B</b>The baby leaped</button><button type="button" class="qa-opt"><b>C</b>Zacharias spoke</button><button type="button" class="qa-opt"><b>D</b>Angels appeared</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The baby leaped</strong><br>For, lo, as soon as the voice of thy salutation sounded in mine ears, the babe leaped in my womb for joy.<span class="qa-ref">Luke 1:44</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>9.</span>What is Mary&#x27;s song of praise called?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Nunc Dimittis</button><button type="button" class="qa-opt"><b>B</b>The Magnificat</button><button type="button" class="qa-opt"><b>C</b>The Benedictus</button><button type="button" class="qa-opt"><b>D</b>The Gloria</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The Magnificat</strong><br>And Mary said, My soul doth magnify the Lord, And my spirit hath rejoiced in God my Saviour.<span class="qa-ref">Luke 1:46-47</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>10.</span>How did Joseph learn about Mary&#x27;s pregnancy?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>In a dream</button><button type="button" class="qa-opt"><b>B</b>From Elisabeth</button><button type="button" class="qa-opt"><b>C</b>Mary told him</button><button type="button" class="qa-opt"><b>D</b>From a priest</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) In a dream</strong><br>Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife.<span class="qa-ref">Matthew 1:24</span></div>
+              </div>
+            <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
+              <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
+              <div class="ck-strip-text">
+                <div class="ck-strip-title">Running a Christmas Bible study or party?</div>
+                <div class="ck-strip-sub">5 printable Nativity activities + free Advent devotional &middot; $16.99</div>
+              </div>
+              <div class="ck-strip-btn">See the Kit &rarr;</div>
+            </a>
+
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>11.</span>Which Roman emperor ordered the census?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Tiberius Caesar</button><button type="button" class="qa-opt"><b>B</b>Julius Caesar</button><button type="button" class="qa-opt"><b>C</b>Caesar Augustus</button><button type="button" class="qa-opt"><b>D</b>Nero</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Caesar Augustus</strong><br>And it came to pass in those days, that there went out a decree from Caesar Augustus.<span class="qa-ref">Luke 2:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>12.</span>Why did Joseph and Mary travel to Bethlehem?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>For the census</button><button type="button" class="qa-opt"><b>B</b>To pay taxes</button><button type="button" class="qa-opt"><b>C</b>To escape Herod</button><button type="button" class="qa-opt"><b>D</b>To visit family</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) For the census</strong><br>And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea.<span class="qa-ref">Luke 2:4</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>13.</span>Where was Jesus born?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>In a manger</button><button type="button" class="qa-opt"><b>B</b>In a stable</button><button type="button" class="qa-opt"><b>C</b>In an inn</button><button type="button" class="qa-opt"><b>D</b>In a house</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) In a stable</strong><br>And she brought forth her firstborn son, and wrapped him in swaddling clothes.<span class="qa-ref">Luke 2:7</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>14.</span>Who were the first to hear about Jesus&#x27; birth?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Priests</button><button type="button" class="qa-opt"><b>B</b>Shepherds</button><button type="button" class="qa-opt"><b>C</b>King Herod</button><button type="button" class="qa-opt"><b>D</b>Wise men</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Shepherds</strong><br>And there were in the same country shepherds abiding in the field, keeping watch over their flock by night.<span class="qa-ref">Luke 2:8</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>15.</span>How did the shepherds react to the angel?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>They ran away</button><button type="button" class="qa-opt"><b>B</b>They worshiped</button><button type="button" class="qa-opt"><b>C</b>They were afraid</button><button type="button" class="qa-opt"><b>D</b>They rejoiced</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) They were afraid</strong><br>And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them.<span class="qa-ref">Luke 2:9</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>16.</span>What was the angel&#x27;s message to the shepherds?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>God is here</button><button type="button" class="qa-opt"><b>B</b>The Messiah comes</button><button type="button" class="qa-opt"><b>C</b>A king is born</button><button type="button" class="qa-opt"><b>D</b>A Saviour is born</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A Saviour is born</strong><br>For unto you is born this day in the city of David a Saviour, which is Christ the Lord.<span class="qa-ref">Luke 2:11</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>17.</span>What did the angels say?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peace on earth</button><button type="button" class="qa-opt"><b>B</b>Hosanna in the highest</button><button type="button" class="qa-opt"><b>C</b>Blessed be the King</button><button type="button" class="qa-opt"><b>D</b>Glory to God in the highest</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Glory to God in the highest</strong><br>And suddenly there was with the angel a multitude of the heavenly host praising God.<span class="qa-ref">Luke 2:13</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>18.</span>What did the shepherds do after hearing the angels?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Praised God</button><button type="button" class="qa-opt"><b>B</b>Told everyone</button><button type="button" class="qa-opt"><b>C</b>Went to find Jesus</button><button type="button" class="qa-opt"><b>D</b>Went home</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Went to find Jesus</strong><br>And they came with haste, and found Mary, and Joseph, and the babe lying in a manger.<span class="qa-ref">Luke 2:16</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>19.</span>When was Jesus circumcised?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>On the 40th day</button><button type="button" class="qa-opt"><b>B</b>On the 7th day</button><button type="button" class="qa-opt"><b>C</b>On the 8th day</button><button type="button" class="qa-opt"><b>D</b>On the 3rd day</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) On the 8th day</strong><br>And when eight days were accomplished for the circumcising of the child, his name was called JESUS.<span class="qa-ref">Luke 2:21</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>20.</span>What had the Holy Spirit revealed to Simeon?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He would live long</button><button type="button" class="qa-opt"><b>B</b>He would be blessed</button><button type="button" class="qa-opt"><b>C</b>He would see the Messiah</button><button type="button" class="qa-opt"><b>D</b>He would prophesy</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) He would see the Messiah</strong><br>And, behold, there was a man in Jerusalem, whose name was Simeon; and the same man was just and devout.<span class="qa-ref">Luke 2:25</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>21.</span>What did Simeon say when he saw baby Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>This is the King</button><button type="button" class="qa-opt"><b>B</b>Blessed be God</button><button type="button" class="qa-opt"><b>C</b>The Messiah has come</button><button type="button" class="qa-opt"><b>D</b>Now I can die in peace</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Now I can die in peace</strong><br>Lord, now lettest thou thy servant depart in peace, according to thy word: For mine eyes have seen thy salvation.<span class="qa-ref">Luke 2:29-30</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>22.</span>How old was Anna the prophetess?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>70 years</button><button type="button" class="qa-opt"><b>B</b>80 years</button><button type="button" class="qa-opt"><b>C</b>84 years</button><button type="button" class="qa-opt"><b>D</b>90 years</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 84 years</strong><br>And there was one Anna, a prophetess, the daughter of Phanuel, of the tribe of Aser.<span class="qa-ref">Luke 2:36</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>23.</span>Where did the wise men come from?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The west</button><button type="button" class="qa-opt"><b>B</b>The south</button><button type="button" class="qa-opt"><b>C</b>The east</button><button type="button" class="qa-opt"><b>D</b>The north</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) The east</strong><br>Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east.<span class="qa-ref">Matthew 2:1</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>24.</span>How did the wise men know about Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A prophet told them</button><button type="button" class="qa-opt"><b>B</b>An angel told them</button><button type="button" class="qa-opt"><b>C</b>They had a dream</button><button type="button" class="qa-opt"><b>D</b>They saw a star</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) They saw a star</strong><br>Saying, Where is he that is born King of the Jews? for we have seen his star in the east.<span class="qa-ref">Matthew 2:2</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>25.</span>How did King Herod react to news of Jesus&#x27; birth?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He rejoiced</button><button type="button" class="qa-opt"><b>B</b>He worshiped</button><button type="button" class="qa-opt"><b>C</b>He was troubled</button><button type="button" class="qa-opt"><b>D</b>He ignored it</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) He was troubled</strong><br>When Herod the king had heard these things, he was troubled, and all Jerusalem with him.<span class="qa-ref">Matthew 2:3</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>26.</span>How many wise men visited Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Three</button><button type="button" class="qa-opt"><b>B</b>Four</button><button type="button" class="qa-opt"><b>C</b>Two</button><button type="button" class="qa-opt"><b>D</b>The Bible doesn&#x27;t say</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) The Bible doesn&#x27;t say</strong><br>And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him.<span class="qa-ref">Matthew 2:11</span></div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>27.</span>Which gift symbolized Jesus&#x27; kingship?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Myrrh</button><button type="button" class="qa-opt"><b>B</b>Frankincense</button><button type="button" class="qa-opt"><b>C</b>Gold</button><button type="button" class="qa-opt"><b>D</b>All of them</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Gold</strong><br>And when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh.<span class="qa-ref">Matthew 2:11</span></div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>28.</span>Why didn&#x27;t the wise men return to Herod?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Joseph told them</button><button type="button" class="qa-opt"><b>B</b>God warned them in a dream</button><button type="button" class="qa-opt"><b>C</b>They forgot</button><button type="button" class="qa-opt"><b>D</b>They were afraid</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) God warned them in a dream</strong><br>And being warned of God in a dream that they should not return to Herod, they departed into their own country another way.<span class="qa-ref">Matthew 2:12</span></div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>29.</span>Where did Joseph take Jesus to escape Herod?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Egypt</button><button type="button" class="qa-opt"><b>B</b>Babylon</button><button type="button" class="qa-opt"><b>C</b>Damascus</button><button type="button" class="qa-opt"><b>D</b>Nazareth</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Egypt</strong><br>Arise, and take the young child and his mother, and flee into Egypt, and be thou there until I bring thee word.<span class="qa-ref">Matthew 2:13</span></div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>30.</span>How long did Jesus stay in Egypt?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Two years</button><button type="button" class="qa-opt"><b>B</b>Until He was 12</button><button type="button" class="qa-opt"><b>C</b>One year</button><button type="button" class="qa-opt"><b>D</b>Until Herod died</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Until Herod died</strong><br>And was there until the death of Herod: that it might be fulfilled which was spoken of the Lord by the prophet, saying, Out of Egypt have I called my son.<span class="qa-ref">Matthew 2:15</span></div>
+              </div>
+            </div>
+            <!-- RESULTS (shown after the last answer) -->
+            <div class="results" id="results" aria-live="polite">
+                <div class="score-circle">
+                    <div class="score-pct" id="scorePct">0%</div>
+                    <div class="score-raw" id="scoreRaw">0 / 30</div>
+                </div>
+                <h2>Quiz Complete!</h2>
+                <p class="results-msg" id="resultsMsg"></p>
+
+                <div class="share-label">Challenge your friends:</div>
+                <div class="share-row">
+                    <button class="share-btn share-fb" data-net="facebook">📘 Facebook</button>
+                    <button class="share-btn share-wa" data-net="whatsapp">💬 WhatsApp</button>
+                    <button class="share-btn share-x" data-net="x">✖ Post on X</button>
+                    <button class="share-btn share-copy" data-net="copy" id="copyBtn">🔗 Copy link</button>
+                </div>
+
+                <a href="kids-bible-quiz" class="next-quiz" id="nextQuiz">
+                    <span class="next-emoji">🌟</span>
+                    <span>
+                        <span class="next-label" style="display:block;">Up next</span>
+                        <span class="next-title" style="display:block;">Kids Bible Quiz: 30 Questions</span>
+                    </span>
+                    <span class="next-arrow">&rarr;</span>
+                </a>
+
+                <div style="text-align: left; margin: 4px 0 6px;">
+                  <a href="christmas-ministry-kit" class="ck ck-results" aria-label="Christmas Ministry Kit Bundle">
+                    <div class="ck-top">
+                      <div class="ck-emoji">🎄</div>
+                      <div class="ck-pain">Hosting a Christmas party, class or <em>Bible study</em>?</div>
+                    </div>
+                    <div class="ck-bottom">
+                      <div class="ck-img-wrap">
+                        <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle: 5 printable Nativity Bible activities">
+                      </div>
+                      <div class="ck-solution">
+                        <div class="ck-label">Christmas Ministry Kit &mdash; print at home</div>
+                        <div class="ck-list">
+                          <div class="ck-item">Nativity Bingo &mdash; 50 cards + caller&rsquo;s card</div>
+                          <div class="ck-item">Christmas crossword &mdash; 3 difficulty levels</div>
+                          <div class="ck-item">Scavenger hunt &amp; &ldquo;Who Said It?&rdquo; cards</div>
+                          <div class="ck-item">Bonus: 25-day Advent devotional (free)</div>
+                        </div>
+                      </div>
+                      <div class="ck-cta-col">
+                        <div class="ck-save">SAVE 23%</div>
+                        <div class="ck-price">
+                          <div class="ck-was">$21.95</div>
+                          <div class="ck-now">$16.99</div>
+                        </div>
+                        <div class="ck-btn">Get the Christmas Kit &rarr;</div>
+                        <div class="ck-fine">&#9889; Instant download</div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+
+                <!-- AMAZON AFFILIATE: ESV STUDY BIBLE (from Books of the Bible page) -->
+                <div style="text-align: left; margin-top: 18px;">
+                    <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 12px; padding: 12px 16px; text-align: center; margin-bottom: 14px;">
+                        <p style="font-size: 13px; color: #856404; margin: 0; font-weight: 600;">
+                            <span style="font-size: 16px;">&#9888;&#65039;</span> <strong>AFFILIATE DISCLOSURE:</strong> As an Amazon Associate, BibleQuizDaily earns from qualifying purchases. This helps us keep all Bible quizzes 100% free!
+                        </p>
+                    </div>
+                    <div class="esv-card" style="background:white;border-radius:16px;box-shadow:0 2px 16px rgba(0,0,0,0.08);overflow:hidden;border:2px solid #e4dff5;display:flex;align-items:stretch;flex-wrap:wrap;margin-bottom:18px;">
+                        <div class="esv-img" style="position:relative;flex-shrink:0;width:200px;background:#ede8fa;overflow:hidden;min-height:160px;">
+                            <img id="esv-r-img" src="esv.jpg" alt="ESV Study Bible" style="width:200px;height:100%;min-height:160px;object-fit:cover;display:block;transition:opacity 0.25s ease;">
+                            <button onclick="esvRPrev()" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;color:#5a3e8a;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;">&#8249;</button>
+                            <button onclick="esvRNext()" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;color:#5a3e8a;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;">&#8250;</button>
+                        </div>
+                        <div style="flex:1;padding:20px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-width:0;">
+                            <div style="flex:1;min-width:180px;">
+                                <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#5a3e8a;margin-bottom:5px;">&#128214; Recommended Bible Resource</div>
+                                <div style="font-family:'Merriweather',serif;font-size:18px;font-weight:900;color:#1a1a1a;margin-bottom:4px;line-height:1.3;">ESV Study Bible</div>
+                                <div style="font-size:13px;color:#636e72;font-weight:600;margin-bottom:8px;">20,000 study notes &middot; 200+ full-colour maps &middot; 95 scholars</div>
+                                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                                    <span style="background:#ede8fa;color:#5a3e8a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">Deep Study Notes</span>
+                                    <span style="background:#ede8fa;color:#5a3e8a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">Charts &amp; Timelines</span>
+                                </div>
+                            </div>
+                            <div style="flex-shrink:0;text-align:center;">
+                                <a href="https://amzn.to/4bvYyk3" target="_blank" rel="noopener sponsored" style="display:inline-flex;align-items:center;gap:8px;background:#FF9900;color:white;padding:12px 22px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 4px 14px rgba(255,153,0,.35);">&#128722; View on Amazon</a>
+                                <div style="font-size:11px;color:#636e72;margin-top:6px;font-style:italic;">Supports our free quizzes &#10084;&#65039;</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                (function(){
+                    var imgs=['esv.jpg','esv1.jpg','esv2.jpg','esv3.jpg','esv4.jpg'];
+                    var cur=0;
+                    function upd(i){var el=document.getElementById('esv-r-img');el.style.opacity='0';setTimeout(function(){el.src=imgs[i];el.style.opacity='1';},200);cur=i;}
+                    window.esvRNext=function(){upd((cur+1)%imgs.length);};
+                    window.esvRPrev=function(){upd((cur-1+imgs.length)%imgs.length);};
+                })();
+                </script>
+
+
+                <button class="retry-btn" id="retryBtn">↻ Try again</button>
+            </div>
+
+
+
         </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- PROMINENT INTERNAL LINKING SECTION - Browse More Quizzes -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    
+
         
         <!-- Social Share Buttons -->
         <div class="social-share" style="background: #f8f9ff; padding: 30px; border-radius: 15px; margin-top: 30px; text-align: center;">
@@ -268,24 +819,7 @@
 
 
         <!-- Related Quizzes Section -->
-        <div class="try-other">
-            <h2>✝️ You Might Also Like</h2>
-            <p style="color: #636e72; margin-bottom: 25px;">Continue your Bible learning journey with these related quizzes:</p>
-            <div class="quiz-links">
-                <a href="easter-bible-quiz" class="quiz-link">
-                    <strong>✝️ Easter Quiz</strong>
-                    <span style="display: block; font-size: 13px; color: #636e72; margin-top: 5px; font-weight: 400;">Another seasonal favorite</span>
-                </a>
-                <a href="jesus-life-quiz" class="quiz-link">
-                    <strong>🙏 Life of Jesus</strong>
-                    <span style="display: block; font-size: 13px; color: #636e72; margin-top: 5px; font-weight: 400;">Continue Jesus' story</span>
-                </a>
-                <a href="old-testament-quiz" class="quiz-link">
-                    <strong>📖 Old Testament</strong>
-                    <span style="display: block; font-size: 13px; color: #636e72; margin-top: 5px; font-weight: 400;">Prophecies fulfilled</span>
-                </a>
-            </div>
-        </div>
+        
 
     </div>
 
@@ -322,35 +856,7 @@ function shareOnWhatsApp(e) {
 
 
     <!-- Related Quizzes Section -->
-    <div style="background: white; border-radius: 20px; padding: 40px; margin: 30px auto; max-width: 900px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
-        <h2 style="color: #2d3436; font-family: 'Merriweather', serif; font-size: 28px; margin-bottom: 25px; text-align: center;">
-            ✝️ You Might Also Like
-        </h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
-            <a href="easter-bible-quiz" style="background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%); padding: 25px; border-radius: 12px; text-decoration: none; border-left: 4px solid #667eea; transition: all 0.3s; display: block;" onmouseover="this.style.transform='translateX(5px)'; this.style.boxShadow='0 4px 15px rgba(102,126,234,0.2)'" onmouseout="this.style.transform='translateX(0)'; this.style.boxShadow='none'">
-                <div style="font-size: 28px; margin-bottom: 8px;">✝️</div>
-                <h3 style="color: #667eea; font-size: 18px; font-weight: 700; margin-bottom: 8px;">Easter Quiz</h3>
-                <p style="color: #636e72; font-size: 14px; margin: 0;">Complete Jesus' story</p>
-            </a>
-            
-            <a href="jesus-life-quiz" style="background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%); padding: 25px; border-radius: 12px; text-decoration: none; border-left: 4px solid #667eea; transition: all 0.3s; display: block;" onmouseover="this.style.transform='translateX(5px)'; this.style.boxShadow='0 4px 15px rgba(102,126,234,0.2)'" onmouseout="this.style.transform='translateX(0)'; this.style.boxShadow='none'">
-                <div style="font-size: 28px; margin-bottom: 8px;">🙏</div>
-                <h3 style="color: #667eea; font-size: 18px; font-weight: 700; margin-bottom: 8px;">Life of Jesus</h3>
-                <p style="color: #636e72; font-size: 14px; margin: 0;">His full ministry</p>
-            </a>
-            
-            <a href="old-testament-quiz" style="background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%); padding: 25px; border-radius: 12px; text-decoration: none; border-left: 4px solid #667eea; transition: all 0.3s; display: block;" onmouseover="this.style.transform='translateX(5px)'; this.style.boxShadow='0 4px 15px rgba(102,126,234,0.2)'" onmouseout="this.style.transform='translateX(0)'; this.style.boxShadow='none'">
-                <div style="font-size: 28px; margin-bottom: 8px;">📖</div>
-                <h3 style="color: #667eea; font-size: 18px; font-weight: 700; margin-bottom: 8px;">Old Testament</h3>
-                <p style="color: #636e72; font-size: 14px; margin: 0;">The prophecies fulfilled</p>
-            </a>
-        </div>
-        <div style="text-align: center; margin-top: 30px;">
-            <a href="/#categories" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 35px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 16px; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 20px rgba(102,126,234,0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
-                📚 View All Quizzes
-            </a>
-        </div>
-    </div>
+    
 
     <!-- Social Share Buttons -->
     <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; padding: 40px; margin: 30px auto; max-width: 900px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
@@ -373,9 +879,8 @@ function shareOnWhatsApp(e) {
             <a href="https://wa.me/?text=Check%20out%20this%20Bible%20quiz!%20https://biblequizdaily.com/christmas-bible-quiz.html" target="_blank" rel="noopener" style="background: #25D366; color: white; padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 6px 20px rgba(37,211,102,0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
                 💬 WhatsApp
             </a>
-            <a href="/cdn-cgi/l/email-protection#dde2aea8bfb7b8bea9e09fb4bfb1b8fd8ca8b4a7fbbfb2b9a4e09eb5b8beb6fdb2a8a9fda9b5b4aefd9fb4bfb1b8fdaca8b4a7e7fdb5a9a9adaee7f2f2bfb4bfb1b8aca8b4a7b9bcb4b1a4f3beb2b0f2beb5afb4aea9b0bcaef0bfb4bfb1b8f0aca8b4a7f3b5a9b0b1" style="background: #636e72; color: white; padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 6px 20px rgba(99,110,114,0.4)'" onmouseout="this.style.transform='transla        </div>
+                    </div>
     </div>
-</div>
 
 <!-- SEO CONTENT -->
 <div style="max-width: 900px; margin: 60px auto; padding: 0 20px;">
@@ -383,9 +888,154 @@ function shareOnWhatsApp(e) {
         <h2 style="font-family: 'Merriweather', serif; font-size: 28px; color: #2d3436; margin-bottom: 20px;">The Real Christmas Story</h2>
         <p style="font-size: 17px; color: #636e72; line-height: 1.8; margin-bottom: 16px;">Test your knowledge of Jesus' actual birth story from Matthew and Luke. Angel's announcement, Bethlehem journey, manger birth, shepherds, wise men—all the nativity details that define Christmas celebration.</p>
         <div style="text-align: center; margin-top: 30px;">
-            <a href="quiz.html?category=christmas" style="display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%); color: white; text-decoration: none; border-radius: 25px; font-size: 18px; font-weight: 700;">Start Christmas Quiz</a>
+            <a href="#quiz" style="display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%); color: white; text-decoration: none; border-radius: 25px; font-size: 18px; font-weight: 700;">Start Christmas Quiz</a>
         </div>
     </div>
 </div>
+
+<div class="rq-card"><div class="rq-in"><h3>More Free Bible Quizzes</h3><ul class="ql-list"><li class="ql-item"><a href="abraham-quiz"><span class="ql-icon">⭐</span><span class="ql-title">Abraham Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="samson-quiz"><span class="ql-icon">💪</span><span class="ql-title">Samson Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="solomon-quiz"><span class="ql-icon">👑</span><span class="ql-title">King Solomon Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="parables-quiz"><span class="ql-icon">📚</span><span class="ql-title">Parables of Jesus Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="women-bible-quiz"><span class="ql-icon">👩</span><span class="ql-title">Women of the Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="paul-missionary-journeys-quiz"><span class="ql-icon">⛵</span><span class="ql-title">Paul's Missionary Journeys Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="revelation"><span class="ql-icon">🌟</span><span class="ql-title">Book of Revelation Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="kids-bible-quiz"><span class="ql-icon">🌟</span><span class="ql-title">Kids Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="bible-firsts-quiz"><span class="ql-icon">🥇</span><span class="ql-title">Bible Firsts Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="bible-numbers-quiz"><span class="ql-icon">🔢</span><span class="ql-title">Bible Numbers Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="bible-villains-quiz"><span class="ql-icon">😈</span><span class="ql-title">Bible Villains Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="genesis-quiz"><span class="ql-icon">📖</span><span class="ql-title">Genesis Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="moses-quiz"><span class="ql-icon">⚡</span><span class="ql-title">Moses Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="old-testament-quiz"><span class="ql-icon">📜</span><span class="ql-title">Old Testament Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="new-testament-quiz"><span class="ql-icon">✝️</span><span class="ql-title">New Testament Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="prophets-quiz"><span class="ql-icon">🔮</span><span class="ql-title">Bible Prophets Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="miracles-of-jesus-quiz"><span class="ql-icon">✨</span><span class="ql-title">Miracles of Jesus Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="jesus-life-quiz"><span class="ql-icon">🙏</span><span class="ql-title">Life of Jesus Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="hard-bible-quiz"><span class="ql-icon">🎯</span><span class="ql-title">Hard Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="/"><span class="ql-icon">🏠</span><span class="ql-title">All Bible Quizzes</span><span class="ql-go">&rsaquo;</span></a></li></ul></div></div>
+<footer style="background: #2d3436; color: white; padding: 60px 24px 32px; margin-top: 80px;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+                <div>
+                    <h3 style="font-family: 'Merriweather', serif; font-size: 24px; margin-bottom: 16px;">BibleQuizDaily</h3>
+                    <p style="color: #b2bec3; line-height: 1.6; margin-bottom: 20px;">Your free source for Bible trivia questions, Scripture knowledge testing, and spiritual growth.</p>
+                    <p style="color: #b2bec3; font-size: 14px;">© 2026 BibleQuizDaily.com</p>
+                </div>
+                
+                <div>
+                    <h4 style="font-weight: 700; margin-bottom: 16px;">New Quizzes</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 12px;"><a href="bible-geography-quiz" style="color: #b2bec3; text-decoration: none;">Bible Geography Quiz</a></li>
+                        <li style="margin-bottom: 12px;"><a href="genesis-quiz" style="color: #b2bec3; text-decoration: none;">Genesis Quiz</a></li>
+                        <li style="margin-bottom: 12px;"><a href="miracles-of-jesus-quiz" style="color: #b2bec3; text-decoration: none;">Miracles of Jesus</a></li>
+                        <li style="margin-bottom: 12px;"><a href="parables-quiz" style="color: #b2bec3; text-decoration: none;">Parables Quiz</a></li>
+                        <li style="margin-bottom: 12px;"><a href="moses-quiz" style="color: #b2bec3; text-decoration: none;">Moses Quiz</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="font-weight: 700; margin-bottom: 16px;">Popular Quizzes</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 12px;"><a href="kids-bible-quiz" style="color: #b2bec3; text-decoration: none;">Kids Bible Quiz</a></li>
+                        <li style="margin-bottom: 12px;"><a href="easy-bible-quiz" style="color: #b2bec3; text-decoration: none;">Easy Bible Quiz</a></li>
+                        <li style="margin-bottom: 12px;"><a href="old-testament-quiz" style="color: #b2bec3; text-decoration: none;">Old Testament</a></li>
+                        <li style="margin-bottom: 12px;"><a href="new-testament-quiz" style="color: #b2bec3; text-decoration: none;">New Testament</a></li>
+                        <li style="margin-bottom: 12px;"><a href="jesus-life-quiz" style="color: #b2bec3; text-decoration: none;">Life of Jesus</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="font-weight: 700; margin-bottom: 16px;">Resources</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 12px;"><a href="free-resources" style="color: #b2bec3; text-decoration: none;">Free Bible Resources</a></li>
+                        <li style="margin-bottom: 12px;"><a href="/" style="color: #b2bec3; text-decoration: none;">All Quizzes</a></li>
+                        <li style="margin-bottom: 12px;"><a href="about" style="color: #b2bec3; text-decoration: none;">About Us</a></li>
+                        <li style="margin-bottom: 12px;"><a href="privacy" style="color: #b2bec3; text-decoration: none;">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #4a4a4a; padding-top: 32px; text-align: center; color: #b2bec3; font-size: 14px;">
+                <p>Free Bible Quiz Questions & Trivia | Test Your Bible Knowledge | Interactive Bible Study Tools</p>
+            </div>
+        </div>
+    </footer>
+    <div class="tracker" id="tracker" aria-hidden="true">
+        <span><span id="tAnswered">0</span>/<span id="tTotal">30</span> answered</span>
+        <span class="t-ok">✓ <span id="tOk">0</span></span>
+        <span class="t-no">✗ <span id="tNo">0</span></span>
+    </div>
+<script>
+    (function () {
+        var QUIZ = { id: 'christmas', name: 'Christmas Bible Quiz', url: 'https://www.biblequizdaily.com/christmas-bible-quiz' };
+        function track(ev, params) { try { if (typeof gtag !== 'undefined') gtag('event', ev, Object.assign({ quiz_category: QUIZ.id }, params || {})); } catch (e) {} }
+
+        var items = Array.prototype.slice.call(document.querySelectorAll('.qa-item'));
+        var total = items.length, answered = 0, score = 0;
+        var tracker = document.getElementById('tracker');
+        document.getElementById('tTotal').textContent = total;
+
+        function updateTracker() {
+            document.getElementById('tAnswered').textContent = answered;
+            document.getElementById('tOk').textContent = score;
+            document.getElementById('tNo').textContent = answered - score;
+            tracker.classList.toggle('show', answered > 0 && answered < total);
+        }
+
+        items.forEach(function (item, qi) {
+            var correct = parseInt(item.getAttribute('data-correct'), 10);
+            var opts = Array.prototype.slice.call(item.querySelectorAll('.qa-opt'));
+            opts.forEach(function (btn, oi) {
+                btn.addEventListener('click', function () {
+                    if (item.classList.contains('answered')) return;
+                    if (answered === 0) track('quiz_start', { quiz_name: QUIZ.name });
+                    item.classList.add('answered');
+                    opts.forEach(function (b) { b.disabled = true; });
+                    opts[correct].classList.add('correct');
+                    if (oi === correct) { score++; item.classList.add('right'); }
+                    else { btn.classList.add('incorrect'); item.classList.add('wrong'); }
+                    answered++;
+                    updateTracker();
+                    if (answered === total) showResults();
+                });
+            });
+        });
+
+        function message(p) {
+            var M = ["Outstanding! You have excellent Bible knowledge! 🌟", "Great job! You know your Scripture well! 📖", "Good work! A few details slipped past you. 📖", "Not bad! Keep studying and try again. 📚", "Keep studying! God's Word is a treasure worth searching. 💎"];
+            if (p >= 90) return M[0];
+            if (p >= 75) return M[1];
+            if (p >= 60) return M[2];
+            if (p >= 40) return M[3];
+            return M[4];
+        }
+
+        var lastPct = 0;
+        function showResults() {
+            lastPct = Math.round(score / total * 100);
+            document.getElementById('scorePct').textContent = lastPct + '%';
+            document.getElementById('scoreRaw').textContent = score + ' / ' + total;
+            document.getElementById('resultsMsg').textContent = message(lastPct);
+            var r = document.getElementById('results');
+            r.classList.add('show');
+            setTimeout(function () { r.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
+            track('quiz_complete', { score: lastPct, correct_answers: score, total_questions: total });
+        }
+
+        function shareText() { return 'I scored ' + lastPct + '% on the ' + QUIZ.name + ' at BibleQuizDaily! Can you beat me? 📖'; }
+        document.querySelectorAll('.share-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var net = b.getAttribute('data-net'), u = encodeURIComponent(QUIZ.url), t = encodeURIComponent(shareText());
+                track('share', { method: net, score: lastPct });
+                if (net === 'facebook') window.open('https://www.facebook.com/sharer/sharer.php?u=' + u, '_blank');
+                else if (net === 'whatsapp') window.open('https://wa.me/?text=' + t + '%20' + u, '_blank');
+                else if (net === 'x') window.open('https://twitter.com/intent/tweet?text=' + t + '&url=' + u, '_blank');
+                else if (net === 'copy') {
+                    var done = function () { b.textContent = '✓ Link copied'; setTimeout(function () { b.textContent = '🔗 Copy link'; }, 2000); };
+                    if (navigator.clipboard) navigator.clipboard.writeText(shareText() + ' ' + QUIZ.url).then(done, function () { window.prompt('Copy this link:', QUIZ.url); });
+                    else window.prompt('Copy this link:', QUIZ.url);
+                }
+            });
+        });
+
+        document.getElementById('nextQuiz').addEventListener('click', function () { track('next_quiz_click', { next: this.getAttribute('href') }); });
+        document.querySelectorAll('a[href="christmas-ministry-kit"]').forEach(function (a) {
+            a.addEventListener('click', function () { track('banner_click', { product: 'christmas-ministry-kit' }); });
+        });
+
+        document.getElementById('retryBtn').addEventListener('click', function () {
+            items.forEach(function (item) {
+                item.classList.remove('answered', 'right', 'wrong');
+                item.querySelectorAll('.qa-opt').forEach(function (b) { b.disabled = false; b.classList.remove('correct', 'incorrect'); });
+            });
+            answered = 0; score = 0; updateTracker();
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+            track('quiz_retry');
+        });
+    })();
+(function(){function sw(id,t){document.getElementById(id).src=t.src;t.parentElement.querySelectorAll('img').forEach(function(x){x.style.border='2px solid transparent'});t.style.border='2px solid #667eea';}window.changeFlashCardImage=function(t){sw('flashCardImage',t)};window.changeBibleGuideImage=function(t){sw('bibleGuideImage',t)};})();
+</script>
 </body>
 </html>

@@ -135,6 +135,148 @@
         @media (max-width: 900px) { .eb-left { width: 100%; } .easter-features { justify-content: center; } .eb-right { justify-content: center; } }
         @media (max-width: 768px) { .intro-card h1 { font-size: 28px; } .quiz-stats { flex-direction: column; } }
     </style>
+<script>document.documentElement.classList.add("js");</script>
+<style id="qa-css">
+        /* ON-PAGE QUESTIONS & ANSWERS */
+        .qa-list { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+        .qa-item { background: #f8f9ff; border: 1.5px solid #e4dff5; border-radius: 14px; padding: 20px 22px; }
+        .qa-q { font-size: 17px; font-weight: 700; color: var(--text-dark); line-height: 1.5; margin-bottom: 12px; }
+        .qa-q span { color: var(--primary); margin-right: 6px; }
+        .qa-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .qa-opt { font-family: inherit; text-align: left; background: white; border-radius: 10px; padding: 12px 14px; font-size: 15px; color: #3a3a4a; border: 2px solid #ece8f7; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; line-height: 1.4; }
+        .qa-opt b { color: var(--primary-dark); margin-right: 6px; }
+        .qa-opt:hover:not(:disabled) { border-color: var(--primary); transform: translateX(3px); }
+        .qa-opt:disabled { cursor: default; }
+        .qa-opt.correct { background: #51cf66; border-color: #51cf66; color: white; }
+        .qa-opt.incorrect { background: #ff6b6b; border-color: #ff6b6b; color: white; }
+        .qa-opt.correct b, .qa-opt.incorrect b { color: white; }
+        .qa-item.answered .qa-opt:not(.correct):not(.incorrect) { opacity: .55; }
+        .qa-ans { margin-top: 12px; padding: 14px 16px; background: #edfbef; border-left: 4px solid #51cf66; border-radius: 0 10px 10px 0; font-size: 15px; color: #2d3436; line-height: 1.6; }
+        .qa-item.wrong .qa-ans { background: #fff1f1; border-left-color: #ff6b6b; }
+        .qa-verdict { display: none; font-weight: 800; margin-right: 6px; }
+        .qa-item.right .qa-verdict.ok, .qa-item.wrong .qa-verdict.no { display: inline; }
+        .qa-verdict.ok { color: #166534; } .qa-verdict.no { color: #c0392b; }
+        .qa-ans strong { color: #166534; }
+        .qa-ref { display: block; margin-top: 6px; font-style: italic; color: var(--primary); font-weight: 600; font-size: 14px; }
+        .js .qa-item:not(.answered) .qa-ans { display: none; }
+
+        /* STICKY SCORE TRACKER */
+        .tracker { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 500; background: #2d1b69; color: white; border-radius: 30px; padding: 10px 20px; font-size: 14px; font-weight: 700; display: none; gap: 16px; align-items: center; box-shadow: 0 8px 28px rgba(0,0,0,.3); white-space: nowrap; }
+        .tracker.show { display: flex; }
+        .tracker .t-ok { color: #8ef0a0; } .tracker .t-no { color: #ffb0b0; }
+
+        /* RESULTS */
+        .results { display: none; margin-top: 30px; background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%); border: 2px solid #e4dff5; border-radius: 18px; padding: 30px 24px; text-align: center; }
+        .results.show { display: block; }
+        .score-circle { width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; box-shadow: 0 12px 32px rgba(102,126,234,.4); }
+        .score-pct { font-size: 46px; font-weight: 900; line-height: 1; }
+        .score-raw { font-size: 14px; font-weight: 700; opacity: .85; margin-top: 4px; }
+        .results h2 { font-family: 'Merriweather', serif; font-size: 26px; color: var(--text-dark); margin-bottom: 8px; }
+        .results-msg { font-size: 17px; color: var(--text-light); margin-bottom: 22px; }
+        .share-label { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+        .share-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 26px; }
+        .share-btn { font-family: inherit; border: none; cursor: pointer; color: white; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 24px; }
+        .share-fb { background: #1877F2; } .share-wa { background: #25D366; } .share-x { background: #111; } .share-copy { background: #6c5ce7; }
+        .next-quiz { display: flex; align-items: center; gap: 14px; text-align: left; text-decoration: none; background: white; border: 2px solid var(--primary); border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; }
+        .next-quiz:hover { background: #f4f2ff; }
+        .next-emoji { font-size: 34px; flex-shrink: 0; }
+        .next-label { font-size: 11px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: var(--primary); }
+        .next-title { font-family: 'Merriweather', serif; font-size: 17px; font-weight: 900; color: var(--text-dark); line-height: 1.3; }
+        .next-arrow { margin-left: auto; font-size: 22px; color: var(--primary); font-weight: 900; }
+        .retry-btn { font-family: inherit; background: none; border: 2px solid #b2bec3; color: var(--text-light); font-weight: 700; font-size: 15px; padding: 10px 22px; border-radius: 24px; cursor: pointer; margin-top: 6px; }
+        @media (max-width: 560px) { .esv-card .esv-img { width: 100% !important; height: 220px; } .esv-card .esv-img img { width: 100% !important; object-fit: contain !important; } }
+        @media (max-width: 768px) { .intro-card { padding: 26px 20px; } .intro-card h1 { font-size: 28px; } .quiz-stats { flex-direction: column; } .qa-opts { grid-template-columns: 1fr; } .results { padding: 24px 16px; } }
+    .ck-wrap { max-width: 860px; margin: 4px auto 52px; padding: 0 20px; }
+    .ck { display: block; text-decoration: none; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 0 0 #e8c650, 0 8px 32px rgba(59,31,110,.13); border: 1.5px solid #e8e2f4; transition: box-shadow .22s, transform .22s; }
+    .ck:hover { box-shadow: 0 2px 0 0 #e8c650, 0 16px 48px rgba(59,31,110,.2); transform: translateY(-2px); }
+    .ck-top { background: linear-gradient(135deg, #1e1250 0%, #2d1b69 55%, #4b2f86 100%); padding: 18px 24px 16px; display: flex; align-items: center; gap: 12px; }
+    .ck-emoji { font-size: 32px; flex-shrink: 0; }
+    .ck-pain { font-family: 'Merriweather', serif; font-size: 16px; font-weight: 900; color: white; line-height: 1.4; flex: 1; }
+    .ck-pain em { font-style: normal; color: #e8c650; }
+    .ck-bottom { display: flex; align-items: stretch; }
+    .ck-img-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 16px 20px; background: #faf8ff; border-right: 1.5px solid #e8e2f4; min-width: 130px; }
+    .ck-img-wrap img { width: 84px; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.25); display: block; }
+    .ck-solution { flex: 1; padding: 16px 16px 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .ck-label { font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #5a3e8a; }
+    .ck-list { display: flex; flex-direction: column; gap: 3px; }
+    .ck-item { font-size: 12px; color: #4a3a6a; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+    .ck-item::before { content: '✓'; color: #166534; font-weight: 900; font-size: 11px; flex-shrink: 0; }
+    .ck-cta-col { flex-shrink: 0; border-left: 1.5px solid #e8e2f4; padding: 16px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #faf8ff; min-width: 148px; text-align: center; }
+    .ck-save { font-size: 10px; font-weight: 900; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 20px; }
+    .ck-price { display: flex; align-items: baseline; gap: 6px; }
+    .ck-was { font-size: 12px; color: #b0a8c0; text-decoration: line-through; font-weight: 600; }
+    .ck-now { font-family: 'Merriweather', serif; font-size: 34px; font-weight: 900; color: #2d1b69; line-height: 1; }
+    .ck-btn { display: block; width: 100%; background: linear-gradient(135deg, #5a3e8a, #2d1b69); color: white; font-size: 13px; font-weight: 900; padding: 11px 12px; border-radius: 9px; text-align: center; box-shadow: 0 4px 14px rgba(59,31,110,.3); transition: transform .2s; }
+    .ck:hover .ck-btn { transform: scale(1.03); }
+    .ck-fine { font-size: 10px; color: #9a8ab0; font-weight: 600; }
+    /* bigger version inside the results card */
+    .ck-results .ck-top { padding: 20px 24px 18px; }
+    .ck-results .ck-pain { font-size: 19px; }
+    .ck-results .ck-emoji { font-size: 38px; }
+    .ck-results .ck-img-wrap { min-width: 160px; padding: 20px; }
+    .ck-results .ck-img-wrap img { width: 120px; }
+    .ck-results .ck-label { font-size: 11px; }
+    .ck-results .ck-item { font-size: 14px; }
+    .ck-results .ck-now { font-size: 40px; }
+    .ck-results .ck-btn { font-size: 15px; padding: 14px 12px; }
+    @media(max-width:620px) { .ck-results .ck-img-wrap img { width: 150px; } .ck-results .ck-pain { font-size: 17px; } }
+    /* compact strip used between questions */
+    .ck-strip { display: flex; align-items: center; gap: 14px; text-decoration: none; background: linear-gradient(135deg, #1e1250 0%, #4b2f86 100%); border-radius: 14px; padding: 12px 16px; margin: 6px 0; box-shadow: 0 2px 0 0 #e8c650, 0 6px 20px rgba(59,31,110,.18); }
+    .ck-strip img { width: 52px; border-radius: 5px; box-shadow: 0 4px 12px rgba(0,0,0,.35); flex-shrink: 0; }
+    .ck-strip-text { flex: 1; min-width: 0; }
+    .ck-strip-title { font-family: 'Merriweather', serif; font-size: 15px; font-weight: 900; color: white; line-height: 1.3; }
+    .ck-strip-sub { font-size: 12px; color: #dcc8ff; font-weight: 600; margin-top: 2px; }
+    .ck-strip-btn { flex-shrink: 0; background: #FFD700; color: #2d1b69; font-size: 12px; font-weight: 900; padding: 8px 14px; border-radius: 20px; white-space: nowrap; }
+    @media(max-width:620px) {
+        .ck-top { padding: 14px 16px 12px; }
+        .ck-pain { font-size: 14px; }
+        .ck-bottom { flex-wrap: wrap; }
+        .ck-img-wrap { border-right: none; border-bottom: 1.5px solid #e8e2f4; width: 100%; padding: 14px 20px; }
+        .ck-cta-col { border-left: none; border-top: 1.5px solid #e8e2f4; width: 100%; padding: 14px 16px; }
+        .ck-strip { flex-wrap: wrap; }
+        .ck-strip-btn { width: 100%; text-align: center; }
+    }
+
+/* compact stats + mobile tightening (quiz-first layout) */
+.qa-list .ck-strip{margin:4px 0}
+.results .ck{text-align:left}
+@media(max-width:640px){
+ .container{margin-top:16px!important}
+ .intro-card{padding:20px!important}
+ .intro-card h1{font-size:24px!important;margin-bottom:10px!important}
+ .intro-card .subtitle{font-size:15px!important;margin-top:0!important;margin-bottom:6px!important}
+ .qa-item{padding:16px 14px}
+ .share-btn{flex:1 1 45%}
+}
+
+/* stats + topics as compact lists instead of tiles */
+.intro-card .quiz-stats{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:2px 0!important;margin:10px 0 14px!important;font-size:16px}
+.intro-card .quiz-stats .stat-item{background:none!important;padding:0!important;border-radius:0;display:inline-flex;align-items:baseline;gap:6px;text-align:left}
+.intro-card .quiz-stats .stat-item+.stat-item::before{content:"\00b7";margin:0 10px;color:#b2bec3;font-weight:900}
+.intro-card .quiz-stats .stat-number{font-size:16px!important;font-weight:800}
+.intro-card .quiz-stats .stat-label{font-size:15px!important}
+.topics-covered{background:none!important;padding:0!important;margin-top:12px!important}
+.topics-covered h2{font-size:18px!important;margin-bottom:6px!important}
+.topics-covered .topics-grid{display:block!important;columns:3;column-gap:24px;margin-top:4px!important}
+.topics-covered .topic-item{background:none!important;border-left:none!important;border-radius:0;padding:4px 0!important;font-size:15px;break-inside:avoid;font-weight:600}
+.topics-covered>p{margin-top:10px!important;font-size:15px!important;line-height:1.6!important}
+@media(max-width:640px){.topics-covered .topics-grid{columns:2;column-gap:14px}.topics-covered .topic-item{font-size:14px;padding:3px 0!important}.intro-card .quiz-stats{font-size:15px;gap:2px 16px!important}.intro-card .quiz-stats .stat-item+.stat-item::before{display:none}.intro-card>p,.intro-card p{font-size:15.5px!important;line-height:1.6!important;margin-bottom:8px!important}}
+
+</style>
+<style id="rq-css">
+.rq-card{max-width:900px;margin:22px auto;padding:0 20px}
+.rq-in{background:#fff;border-radius:16px;padding:18px 22px 10px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.rq-in h3{font-family:'Merriweather',serif;font-size:19px;color:#2d3436;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid #eef0f6}
+.ql-list{list-style:none;display:grid;grid-template-columns:1fr;gap:0 28px;margin:0;padding:0}
+@media(min-width:700px){.ql-list{grid-template-columns:repeat(2,1fr)}}
+.ql-item a{display:flex;align-items:center;gap:11px;padding:10px 6px;border-bottom:1px solid #e9edf1;text-decoration:none;color:#2d3436;border-radius:8px;transition:background .12s}
+.ql-item a:hover{background:#eef1ff}.ql-item a:hover .ql-title{color:#667eea}
+.ql-icon{font-size:20px;width:26px;text-align:center;flex-shrink:0}
+.ql-title{font-weight:700;font-size:15.5px;flex:1;min-width:0}
+.ql-go{color:#b2bec3;font-weight:900}
+footer li{margin-bottom:6px!important}
+@media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
+</style>
 </head>
 <body>
         <header>
@@ -153,37 +295,516 @@
                     </div>
                 </li>
                 <li><a href="free-resources">Free Downloads</a></li>
-                <li><a href="complete-easter-bundle">&#128423; Easter Products</a></li>
-                <li><a href="ultimate-easter-sunday-school-kit">Blog</a></li>
+                <li><a href="blog">Blog</a></li>
                 <li><a href="shop" class="nav-shop-btn">&#128722; Shop</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Related Quizzes Bar -->
-    <div style="max-width: 1200px; margin: 20px auto; padding: 0 20px;">
-        <div style="background: linear-gradient(135deg, #f8fff9 0%, #fff 100%); border: 2px solid #c8e6c9; border-radius: 16px; padding: 24px;">
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-                <span style="font-size: 28px;">🎯</span>
-                <h3 style="font-size: 20px; font-weight: 800; color: #2d3436; margin: 0;">More Hard Bible Quizzes</h3>
+
+    <!-- CHRISTMAS MINISTRY KIT BANNER (replaces Study Bundle banner) -->
+        <style>
+        .xk-wrap { max-width: 980px; margin: 4px auto 56px; padding: 0 10px; }
+        .xk { display: block; text-decoration: none; border-radius: 20px; overflow: hidden; background: #fff; border: 2px solid #e8c650; box-shadow: 0 3px 0 0 #e8c650, 0 14px 44px rgba(45,27,105,.22); transition: transform .22s, box-shadow .22s; }
+        .xk:hover { transform: translateY(-3px); box-shadow: 0 3px 0 0 #e8c650, 0 22px 56px rgba(45,27,105,.3); }
+        .xk-top { background: linear-gradient(135deg, #140c3a 0%, #2d1b69 55%, #4b2f86 100%); padding: 24px 30px 22px; display: flex; align-items: center; gap: 16px; position: relative; }
+        .xk-top::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #2d1b69, #e8c650 35%, #e8c650 65%, #2d1b69); }
+        .xk-emoji { font-size: 42px; flex-shrink: 0; }
+        .xk-eyebrow { font-size: 11px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; color: #e8c650; margin-bottom: 4px; }
+        .xk-head { font-family: 'Merriweather', serif; font-size: 24px; font-weight: 900; color: #fff; line-height: 1.3; }
+        .xk-head em { font-style: normal; color: #e8c650; }
+        .xk-body { display: flex; align-items: stretch; }
+        .xk-img { flex-shrink: 0; background: linear-gradient(180deg, #faf8ff, #f1ecff); display: flex; align-items: center; justify-content: center; padding: 24px 28px; border-right: 1.5px solid #ece6f8; }
+        .xk-img img { width: 170px; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.3); display: block; transform: rotate(-2deg); }
+        .xk-list { flex: 1; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+        .xk-label { font-size: 11px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #5a3e8a; margin-bottom: 2px; }
+        .xk-item { font-size: 15px; font-weight: 600; color: #2d2040; display: flex; align-items: center; gap: 9px; }
+        .xk-item::before { content: '✓'; color: #166534; font-weight: 900; flex-shrink: 0; }
+        .xk-item.bonus { color: #8a5a00; }
+        .xk-item.bonus::before { content: '🎁'; }
+        .xk-cta { flex-shrink: 0; width: 220px; padding: 22px 22px; background: #faf8ff; border-left: 1.5px solid #ece6f8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+        .xk-save { font-size: 11px; font-weight: 900; color: #fff; background: #166534; padding: 4px 12px; border-radius: 20px; letter-spacing: .4px; }
+        .xk-was { font-size: 14px; color: #b0a8c0; text-decoration: line-through; font-weight: 600; }
+        .xk-now { font-family: 'Merriweather', serif; font-size: 48px; font-weight: 900; color: #2d1b69; line-height: 1; }
+        .xk-btn { display: block; width: 100%; background: linear-gradient(135deg, #e8c650, #c9960a); color: #1e1250; font-size: 16px; font-weight: 900; padding: 14px 12px; border-radius: 11px; box-shadow: 0 6px 20px rgba(201,150,10,.4); }
+        .xk:hover .xk-btn { filter: brightness(1.06); }
+        .xk-fine { font-size: 11px; color: #9a8ab0; font-weight: 600; }
+        @media (max-width: 760px) {
+            .xk-top { padding: 18px 18px 16px; }
+            .xk-emoji { font-size: 34px; }
+            .xk-head { font-size: 19px; }
+            .xk-body { flex-direction: column; }
+            .xk-img { border-right: none; border-bottom: 1.5px solid #ece6f8; padding: 20px; }
+            .xk-img img { width: 160px; }
+            .xk-list { padding: 18px 20px; }
+            .xk-cta { width: 100%; border-left: none; border-top: 1.5px solid #ece6f8; padding: 18px 20px 22px; }
+        }
+        </style>
+        <style>
+        /* ── SLIM HERO (less scroll before the quizzes) ── */
+        .hero.hero-slim{padding:22px 5% 18px !important;}
+        .hero-slim .hero-inner{max-width:900px;}
+        .hero-slim h1{font-size:30px;margin-bottom:6px;animation:none;}
+        .hero-slim p{font-size:15px;margin-bottom:14px;animation:none;}
+        .hero-slim .ql-search-wrap{margin:0 auto 10px;max-width:520px;}
+        .hero-slim #ql-search{padding:11px 16px;border:none;box-shadow:0 4px 16px rgba(0,0,0,.18);}
+        .hero-slim .ql-jump{margin:0 0 8px;gap:6px;}
+        .hero-slim .ql-jump a{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;padding:5px 11px;}
+        .hero-slim .ql-jump a:hover{background:#fff;color:#667eea;}
+        .hero-slim .ql-legend{color:rgba(255,255,255,.85);font-size:12px;margin:0;gap:12px;}
+        .container{padding-top:22px !important;padding-bottom:30px !important;}
+        .ql-section{margin-bottom:24px;}
+        .ql-heading{font-size:21px;margin-bottom:6px;padding-bottom:8px;}
+        .ql-item a{padding:9px 8px;}
+        .xk-wrap{margin:0 auto 24px !important;}
+        .xk-top{padding:14px 22px 13px;}
+        .xk-emoji{font-size:30px;}
+        .xk-head{font-size:20px;}
+        .xk-img{padding:14px 20px;}
+        .xk-img img{width:110px;}
+        .xk-list{padding:14px 20px;gap:5px;}
+        .xk-item{font-size:14px;}
+        .xk-cta{padding:14px 18px;gap:6px;}
+        .xk-now{font-size:40px;}
+        .xk-btn{padding:11px 10px;font-size:15px;}
+        @media(max-width:760px){
+            .hero.hero-slim{padding:14px 16px 12px !important;}
+            .hero-slim h1{font-size:21px;line-height:1.25;margin-bottom:4px;}
+            .hero-slim p{font-size:13px;margin-bottom:10px;}
+            .hero-extra,.hero-extra2,.hero-slim .ql-legend{display:none;}
+            .hero-slim .ql-search-wrap{margin-bottom:8px;}
+            .hero-slim #ql-search{font-size:15px;padding:10px 14px;}
+            .hero-slim .ql-jump{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 -16px 0;padding:0 16px 2px;-ms-overflow-style:none;scrollbar-width:none;}
+            .hero-slim .ql-jump::-webkit-scrollbar{display:none;}
+            .hero-slim .ql-jump a{white-space:nowrap;flex-shrink:0;}
+            .container{padding-top:14px !important;}
+            .xk-wrap{padding:0;margin-bottom:18px !important;}
+            .xk-top{padding:12px 14px;gap:10px;}
+            .xk-emoji{font-size:26px;}
+            .xk-eyebrow{font-size:10px;margin-bottom:2px;}
+            .xk-head{font-size:15px;}
+            .xk-body{flex-direction:row !important;}
+            .xk-img{border-bottom:none !important;border-right:1.5px solid #ece6f8 !important;padding:10px !important;}
+            .xk-img img{width:64px !important;}
+            .xk-list{display:none;}
+            .xk-cta{width:auto !important;flex:1;border-top:none !important;border-left:none !important;padding:10px 12px !important;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 10px;}
+            .xk-save{order:1;font-size:10px;padding:3px 9px;}
+            .xk-was{order:2;font-size:12px;}
+            .xk-now{order:3;font-size:28px;}
+            .xk-btn{order:4;font-size:13px;padding:9px 8px;}
+            .xk-fine{display:none;}
+            .ql-heading{font-size:18px;}
+            .ql-title{font-size:15px;}
+            .ql-item a{padding:10px 4px;}
+        }
+        @media(min-width:761px){
+            .hero-slim .hero-inner{max-width:1100px;}
+            .hero-slim .ql-jump{flex-wrap:nowrap;}
+            .hero-slim .ql-search-wrap{margin-bottom:8px;}
+            .xk-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;align-content:center;}
+            .xk-label{grid-column:1/-1;}
+            .xk-item.bonus{grid-column:1/-1;}
+            .xk-item{font-size:13.5px;}
+            .xk-img img{width:90px;}
+            .xk-img{padding:10px 18px;}
+            .xk-top{padding:11px 22px 10px;}
+            .xk-head{font-size:19px;}
+            .xk-cta{width:200px;padding:12px 16px;gap:5px;}
+            .xk-now{font-size:34px;}
+            .xk-fine{display:none;}
+            .xk-wrap{margin-bottom:18px !important;}
+        }
+        </style>
+        <style>
+        /* ── ANIMATED SNOW + TREES in the Christmas quiz block ── */
+        .new-quizzes-banner{position:relative;overflow:hidden;padding-bottom:40px !important;}
+        .new-quizzes-banner > h2,.new-quizzes-banner > .new-quiz-grid{position:relative;z-index:1;}
+        .xq-decor{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+        .xq-snow{position:absolute;top:-18px;color:#fff;opacity:0;animation:xq-fall linear infinite;text-shadow:0 0 4px rgba(255,255,255,.6);}
+        @keyframes xq-fall{
+            0%{transform:translate(0,0) rotate(0deg);opacity:0;}
+            10%{opacity:.9;}
+            85%{opacity:.7;}
+            100%{transform:translate(var(--sw,8px),340px) rotate(200deg);opacity:0;}
+        }
+        .xq-tree{position:absolute;bottom:6px;font-size:20px;opacity:.85;transform-origin:50% 100%;animation:xq-sway 3.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(232,198,80,.55));}
+        @keyframes xq-sway{0%,100%{transform:rotate(-3deg) scale(1);filter:drop-shadow(0 0 3px rgba(232,198,80,.3));}50%{transform:rotate(3deg) scale(1.08);filter:drop-shadow(0 0 9px rgba(232,198,80,.85));}}
+        @media(max-width:760px){.xq-tree{font-size:16px;}.xq-tree:nth-of-type(even){display:none;}.xq-snow:nth-child(3n){display:none;}}
+        @media(prefers-reduced-motion:reduce){.xq-snow{animation:none;opacity:.6;top:20%;}.xq-tree{animation:none;}}
+        </style>
+        <style>
+        /* snow pile: builds up on the ground to a max height, then holds (resets on page reload) */
+        .xq-pile{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#fff 0%,#e9f1f7 100%);animation:xq-pile-grow 120s ease-out forwards;box-shadow:0 -2px 8px rgba(255,255,255,.35);}
+        .xq-pile::before{content:'';position:absolute;left:0;right:0;top:-9px;height:10px;background:radial-gradient(ellipse 24px 10px at 50% 100%,#fff 96%,transparent 100%) 0 0/46px 10px repeat-x;}
+        @keyframes xq-pile-grow{from{height:0}to{height:22px}}
+        .xq-tree{bottom:20px !important;}.new-quizzes-banner{padding-bottom:54px !important;}
+        @media(prefers-reduced-motion:reduce){.xq-pile{animation:none;height:14px;}}
+        </style>
+
+        <div class="xk-wrap">
+          <a href="christmas-ministry-kit" class="xk" aria-label="Christmas Ministry Kit Bundle">
+            <div class="xk-top">
+              <div class="xk-emoji">🎄</div>
+              <div>
+                <div class="xk-eyebrow">Christmas Ministry Kit</div>
+                <div class="xk-head">Planning a Christmas program? <em>It&rsquo;s done for you.</em></div>
+              </div>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;">
-                <a href="who-said-it-bible-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">🗣️</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Who Said It? Quiz</span>
-                </a>                <a href="who-am-i-bible-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">🎭</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Who Am I? Riddles</span>
-                </a>                <a href="hard-bible-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">🎯</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Hard Bible Quiz</span>
-                </a>                <a href="bible-firsts-quiz" style="background: white; padding: 12px 16px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                    <span style="font-size: 24px;">🥇</span>
-                    <span style="font-size: 15px; font-weight: 700; color: #2d3436;">Bible Firsts Quiz</span>
+            <div class="xk-body">
+              <div class="xk-img">
+                <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle: 5 printable Nativity Bible activities">
+              </div>
+              <div class="xk-list">
+                <div class="xk-label">5 printable Nativity activities</div>
+                <div class="xk-item">Nativity Bible Quiz &mdash; 30 questions</div>
+                <div class="xk-item">Nativity Bingo &mdash; 50 cards + caller&rsquo;s card</div>
+                <div class="xk-item">Christmas Bible Crossword &mdash; 3 levels</div>
+                <div class="xk-item">Christmas Scavenger Hunt &mdash; 20 clues</div>
+                <div class="xk-item">Who Said It? Christmas Edition &mdash; 25 cards</div>
+                <div class="xk-item bonus">Bonus: 25 Days of Christmas Advent Devotional</div>
+              </div>
+              <div class="xk-cta">
+                <div class="xk-save">SAVE 23%</div>
+                <div class="xk-was">$21.95</div>
+                <div class="xk-now">$16.99</div>
+                <div class="xk-btn">Get the Christmas Kit &rarr;</div>
+                <div class="xk-fine">&#9889; Instant download &middot; print at home</div>
+              </div>
+            </div>
+          </a>
+        </div>
+<style>
+/* compact Christmas kit banner on phones (keeps the quiz close to the top) */
+.xk-wrap{margin:14px auto 18px!important}
+@media(max-width:760px){
+ .xk-wrap{padding:0 14px!important;margin:12px auto 14px!important}
+ .xk-top{padding:11px 14px!important;gap:10px!important}
+ .xk-emoji{font-size:24px!important}
+ .xk-eyebrow{font-size:10px!important;margin-bottom:2px!important}
+ .xk-head{font-size:15px!important}
+ .xk-body{flex-direction:row!important}
+ .xk-img{border-bottom:none!important;border-right:1.5px solid #ece6f8!important;padding:10px!important}
+ .xk-img img{width:60px!important}
+ .xk-list{display:none!important}
+ .xk-cta{width:auto!important;flex:1;border-top:none!important;border-left:none!important;padding:10px 12px!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:6px 10px!important}
+ .xk-save{order:1;font-size:10px!important;padding:3px 9px!important}
+ .xk-was{order:2;font-size:12px!important}
+ .xk-now{order:3;font-size:26px!important}
+ .xk-btn{order:4;font-size:13px!important;padding:9px 8px!important}
+ .xk-fine{display:none!important}
+}
+</style>
+<div class="container">
+        <div class="intro-card">
+            <h1>😈 Bible Villains Quiz</h1>
+            <p class="subtitle" style="font-size: 18px; color: #c0392b; font-weight: 600; margin-top: -10px; margin-bottom: 20px;">30 Hard KJV Questions — The Antagonists of Scripture</p>
+            <p>Every great story has an antagonist. The Bible has some of the most memorable villains in all of literature — a queen who silenced a prophet, a prime minister who plotted genocide, a general who murdered innocent priests, a disciple who sold his master for silver. Do you know their stories as well as you know the heroes?</p>
+            <div class="quiz-stats">
+                <div class="stat-item">
+                    <div class="stat-number">30</div>
+                    <div class="stat-label">Questions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15 min</div>
+                    <div class="stat-label">Duration</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">🔴 Hard</div>
+                    <div class="stat-label">Difficulty</div>
+                </div>
+            </div>
+            <div class="topics-covered">
+                <h2>📚 Topics Covered:</h2>
+                <div class="topics-grid">
+                    <div class="topic-item">👸 Wicked Queens of Israel</div>
+                    <div class="topic-item">🤴 Evil Kings and Rulers</div>
+                    <div class="topic-item">🐍 The Adversary and Deception</div>
+                    <div class="topic-item">⚔️ Military Enemies of God's People</div>
+                    <div class="topic-item">💰 Betrayers and False Friends</div>
+                    <div class="topic-item">🔮 False Prophets and Sorcerers</div>
+                    <div class="topic-item">🏛️ Political Antagonists</div>
+                    <div class="topic-item">👹 Those Who Defied God Directly</div>
+                    <div class="topic-item">💔 Those Who Corrupted the Faithful</div>
+                    <div class="topic-item">🌑 Villains in the Early Church</div>
+                </div>
+                <p style="margin-top: 20px; color: var(--text-light);">
+                    <strong>Perfect for:</strong> Bible study groups, Sunday School teachers, homeschool families, and serious students of Scripture looking for a genuine challenge.
+                </p>
+            </div>
+
+            <h2 id="quiz" style="font-family: 'Merriweather', serif; font-size: 26px; color: #2d3436; margin: 18px 0 6px;">Take the Bible Villains Quiz</h2>
+            <p style="font-size: 16px; color: #636e72; line-height: 1.6; margin-bottom: 16px;">Tap an answer for each question. You&rsquo;ll see right away if you got it, with the verse to back it up. Answer all 30 to get your score.</p>
+            <div class="qa-list">
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>1.</span>Who tempted Eve to eat the forbidden fruit in the Garden of Eden?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Adam</button><button type="button" class="qa-opt"><b>B</b>The serpent</button><button type="button" class="qa-opt"><b>C</b>An angel</button><button type="button" class="qa-opt"><b>D</b>Cain</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The serpent</strong><br>The serpent, identified elsewhere as Satan, deceived Eve (Genesis 3:1-6; Revelation 12:9).</div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>2.</span>Who killed his brother Abel out of jealousy?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Lamech</button><button type="button" class="qa-opt"><b>B</b>Cain</button><button type="button" class="qa-opt"><b>C</b>Enoch</button><button type="button" class="qa-opt"><b>D</b>Seth</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Cain</strong><br>Cain murdered his brother Abel after God rejected his offering (Genesis 4:8).</div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>3.</span>Who was the Egyptian ruler who pursued the Israelites to the Red Sea after letting them go?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Pharaoh</button><button type="button" class="qa-opt"><b>B</b>Sennacherib</button><button type="button" class="qa-opt"><b>C</b>Herod</button><button type="button" class="qa-opt"><b>D</b>Nebuchadnezzar</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Pharaoh</strong><br>Pharaoh changed his mind and chased Israel to the Red Sea, where his army was destroyed (Exodus 14).</div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>4.</span>Which Philistine giant did David defeat with a sling and stone?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Sisera</button><button type="button" class="qa-opt"><b>B</b>Rabshakeh</button><button type="button" class="qa-opt"><b>C</b>Goliath</button><button type="button" class="qa-opt"><b>D</b>Og</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Goliath</strong><br>Goliath of Gath challenged Israel and was slain by David (1 Samuel 17).</div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>5.</span>Who betrayed Samson to the Philistines by discovering the secret of his strength?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Delilah</button><button type="button" class="qa-opt"><b>B</b>Michal</button><button type="button" class="qa-opt"><b>C</b>Jael</button><button type="button" class="qa-opt"><b>D</b>Deborah</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Delilah</strong><br>Delilah persuaded Samson to reveal his secret and delivered him to the Philistines (Judges 16).</div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>6.</span>Which wicked queen promoted Baal worship and persecuted the prophets of God?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Jezebel</button><button type="button" class="qa-opt"><b>B</b>Herodias</button><button type="button" class="qa-opt"><b>C</b>Vashti</button><button type="button" class="qa-opt"><b>D</b>Athaliah</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Jezebel</strong><br>Jezebel, wife of King Ahab, killed the LORD&#x27;s prophets and opposed Elijah (1 Kings 18-19).</div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>7.</span>Who was the wicked king of Israel married to Jezebel?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Jeroboam</button><button type="button" class="qa-opt"><b>B</b>Jehu</button><button type="button" class="qa-opt"><b>C</b>Ahab</button><button type="button" class="qa-opt"><b>D</b>Omri</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Ahab</strong><br>Ahab did evil above all who were before him, largely through Jezebel&#x27;s influence (1 Kings 16:30-33).</div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>8.</span>Who plotted to have all the Jews in the Persian empire destroyed?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Xerxes</button><button type="button" class="qa-opt"><b>B</b>Mordecai</button><button type="button" class="qa-opt"><b>C</b>Haman</button><button type="button" class="qa-opt"><b>D</b>Memucan</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Haman</strong><br>Haman schemed to annihilate the Jews but was foiled by Esther (Esther 3, 7).</div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>9.</span>Which king cast Shadrach, Meshach, and Abednego into a fiery furnace?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Darius</button><button type="button" class="qa-opt"><b>B</b>Cyrus</button><button type="button" class="qa-opt"><b>C</b>Belshazzar</button><button type="button" class="qa-opt"><b>D</b>Nebuchadnezzar</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Nebuchadnezzar</strong><br>Nebuchadnezzar ordered the three men thrown into the furnace for refusing to worship his golden image (Daniel 3).</div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>10.</span>Which king ordered the massacre of infant boys in Bethlehem, trying to kill the infant Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Archelaus</button><button type="button" class="qa-opt"><b>B</b>Herod the Great</button><button type="button" class="qa-opt"><b>C</b>Herod Antipas</button><button type="button" class="qa-opt"><b>D</b>Herod Agrippa</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Herod the Great</strong><br>Herod the Great ordered the massacre after being deceived by the wise men (Matthew 2:16).</div>
+              </div>
+            <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
+              <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
+              <div class="ck-strip-text">
+                <div class="ck-strip-title">Running a Christmas Bible study or party?</div>
+                <div class="ck-strip-sub">5 printable Nativity activities + free Advent devotional &middot; $16.99</div>
+              </div>
+              <div class="ck-strip-btn">See the Kit &rarr;</div>
+            </a>
+
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>11.</span>Which ruler ordered the beheading of John the Baptist?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Pontius Pilate</button><button type="button" class="qa-opt"><b>B</b>Felix</button><button type="button" class="qa-opt"><b>C</b>Herod Antipas</button><button type="button" class="qa-opt"><b>D</b>Herod the Great</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Herod Antipas</strong><br>Herod Antipas had John the Baptist beheaded at a birthday feast (Matthew 14:1-11).</div>
+              </div>
+              <div class="qa-item" data-correct="0">
+                <div class="qa-q"><span>12.</span>Whose request, prompted by her mother, led to John the Baptist&#x27;s beheading?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Herodias&#x27;s daughter</button><button type="button" class="qa-opt"><b>B</b>Herod&#x27;s wife Vashti</button><button type="button" class="qa-opt"><b>C</b>Bernice</button><button type="button" class="qa-opt"><b>D</b>Drusilla</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Herodias&#x27;s daughter</strong><br>Herodias&#x27;s daughter danced for Herod and, at her mother&#x27;s urging, asked for John&#x27;s head (Matthew 14:6-8).</div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>13.</span>Who betrayed Jesus to the chief priests with a kiss for thirty pieces of silver?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Simon the Zealot</button><button type="button" class="qa-opt"><b>B</b>Judas Iscariot</button><button type="button" class="qa-opt"><b>C</b>Simon Peter</button><button type="button" class="qa-opt"><b>D</b>Thomas</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Judas Iscariot</strong><br>Judas Iscariot identified Jesus to the arresting soldiers with a kiss (Matthew 26:47-49).</div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>14.</span>Which Roman governor sentenced Jesus to be crucified?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Felix</button><button type="button" class="qa-opt"><b>B</b>Pontius Pilate</button><button type="button" class="qa-opt"><b>C</b>Herod Antipas</button><button type="button" class="qa-opt"><b>D</b>Festus</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Pontius Pilate</strong><br>Pilate, though finding no fault in Jesus, handed Him over to be crucified (Matthew 27:24-26).</div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>15.</span>Which high priest presided over the council that condemned Jesus?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Annas</button><button type="button" class="qa-opt"><b>B</b>Ananias</button><button type="button" class="qa-opt"><b>C</b>Gamaliel</button><button type="button" class="qa-opt"><b>D</b>Caiaphas</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Caiaphas</strong><br>Caiaphas was high priest that year and led the council against Jesus (John 18:13-14).</div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>16.</span>Who persecuted the early church, holding the coats of those who stoned Stephen, before his conversion?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ananias</button><button type="button" class="qa-opt"><b>B</b>Saul (later Paul)</button><button type="button" class="qa-opt"><b>C</b>Barnabas</button><button type="button" class="qa-opt"><b>D</b>Silas</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Saul (later Paul)</strong><br>Saul approved of Stephen&#x27;s death and ravaged the church before meeting Jesus on the Damascus road (Acts 8:1, 9:1-6).</div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>17.</span>Who is described as the adversary who tested Job with suffering, by God&#x27;s permission?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Abaddon</button><button type="button" class="qa-opt"><b>B</b>Leviathan</button><button type="button" class="qa-opt"><b>C</b>Belial</button><button type="button" class="qa-opt"><b>D</b>Satan</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Satan</strong><br>Satan appeared before God and was permitted to test Job (Job 1:6-12).</div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>18.</span>Which son of David conspired to overthrow his father and seize the throne?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Amnon</button><button type="button" class="qa-opt"><b>B</b>Absalom</button><button type="button" class="qa-opt"><b>C</b>Adonijah</button><button type="button" class="qa-opt"><b>D</b>Solomon</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Absalom</strong><br>Absalom led a rebellion against King David (2 Samuel 15).</div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>19.</span>Which king of Judah is described as doing more evil than any king before him, filling Jerusalem with idolatry?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Jehoiakim</button><button type="button" class="qa-opt"><b>B</b>Amon</button><button type="button" class="qa-opt"><b>C</b>Ahaz</button><button type="button" class="qa-opt"><b>D</b>Manasseh</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Manasseh</strong><br>Manasseh led Judah into deep idolatry, even sacrificing his own son (2 Kings 21:1-9).</div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>20.</span>Which foolish king&#x27;s harsh policies caused the kingdom of Israel to split in two?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Jeroboam</button><button type="button" class="qa-opt"><b>B</b>Abijah</button><button type="button" class="qa-opt"><b>C</b>Rehoboam</button><button type="button" class="qa-opt"><b>D</b>Solomon</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Rehoboam</strong><br>Rehoboam rejected wise counsel, and ten tribes revolted, forming the northern kingdom (1 Kings 12).</div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>21.</span>Which sorcerer tried to buy the power of the Holy Spirit from the apostles?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Bar-Jesus</button><button type="button" class="qa-opt"><b>B</b>Elymas</button><button type="button" class="qa-opt"><b>C</b>Simon Magus</button><button type="button" class="qa-opt"><b>D</b>Demetrius</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Simon Magus</strong><br>Simon offered money for the power to lay hands on people and impart the Spirit (Acts 8:18-19).</div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>22.</span>Who betrayed David&#x27;s location to Saul and later killed the priests of Nob?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Cush the Benjamite</button><button type="button" class="qa-opt"><b>B</b>Ziba</button><button type="button" class="qa-opt"><b>C</b>Doeg the Edomite</button><button type="button" class="qa-opt"><b>D</b>Ahithophel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Doeg the Edomite</strong><br>Doeg informed Saul of David&#x27;s whereabouts and slaughtered eighty-five priests at Saul&#x27;s command (1 Samuel 22:9-18).</div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>23.</span>Which trusted counselor betrayed David to join Absalom&#x27;s rebellion?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Hushai</button><button type="button" class="qa-opt"><b>B</b>Ahithophel</button><button type="button" class="qa-opt"><b>C</b>Joab</button><button type="button" class="qa-opt"><b>D</b>Shimei</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Ahithophel</strong><br>Ahithophel, David&#x27;s counselor, defected to Absalom&#x27;s side (2 Samuel 15:12).</div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>24.</span>Who mocked and opposed Nehemiah&#x27;s rebuilding of Jerusalem&#x27;s walls?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Sanballat</button><button type="button" class="qa-opt"><b>B</b>Tobiah</button><button type="button" class="qa-opt"><b>C</b>Both Sanballat and Tobiah</button><button type="button" class="qa-opt"><b>D</b>Geshem</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Both Sanballat and Tobiah</strong><br>Sanballat and Tobiah repeatedly mocked and plotted against Nehemiah&#x27;s work (Nehemiah 4:1-8).</div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>25.</span>Which prophet was hired by a Moabite king to curse Israel, though God turned his words to blessing?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Medad</button><button type="button" class="qa-opt"><b>B</b>Eldad</button><button type="button" class="qa-opt"><b>C</b>Balaam</button><button type="button" class="qa-opt"><b>D</b>Balak</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Balaam</strong><br>Balak hired Balaam to curse Israel, but God caused him to bless them instead (Numbers 22-24).</div>
+              </div>
+              <div class="qa-item" data-correct="3">
+                <div class="qa-q"><span>26.</span>Who was the mighty hunter and ruler associated with the rebellion at the Tower of Babel?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Noah</button><button type="button" class="qa-opt"><b>B</b>Ham</button><button type="button" class="qa-opt"><b>C</b>Cush</button><button type="button" class="qa-opt"><b>D</b>Nimrod</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Nimrod</strong><br>Nimrod is described as a mighty hunter and the beginning of a great kingdom including Babel (Genesis 10:8-10).</div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>27.</span>Who deceived Jacob by substituting his daughter Leah for Rachel on the wedding night?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Bethuel</button><button type="button" class="qa-opt"><b>B</b>Laban</button><button type="button" class="qa-opt"><b>C</b>Rebekah</button><button type="button" class="qa-opt"><b>D</b>Nahor</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Laban</strong><br>Laban tricked Jacob into marrying Leah first (Genesis 29:21-25).</div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>28.</span>Who falsely accused Joseph of attempted assault, leading to his imprisonment in Egypt?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Pharaoh&#x27;s daughter</button><button type="button" class="qa-opt"><b>B</b>Asenath</button><button type="button" class="qa-opt"><b>C</b>Potiphar&#x27;s wife</button><button type="button" class="qa-opt"><b>D</b>Potiphar</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Potiphar&#x27;s wife</strong><br>Potiphar&#x27;s wife lied about Joseph after he refused her advances (Genesis 39:7-20).</div>
+              </div>
+              <div class="qa-item" data-correct="2">
+                <div class="qa-q"><span>29.</span>Which wicked queen of Judah killed her own grandchildren to seize the throne?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Maacah</button><button type="button" class="qa-opt"><b>B</b>Nehushta</button><button type="button" class="qa-opt"><b>C</b>Athaliah</button><button type="button" class="qa-opt"><b>D</b>Jezebel</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Athaliah</strong><br>Athaliah destroyed the royal family to make herself queen (2 Kings 11:1).</div>
+              </div>
+              <div class="qa-item" data-correct="1">
+                <div class="qa-q"><span>30.</span>Who loved to have preeminence in the church and refused to welcome the apostle John&#x27;s messengers?</div>
+                <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Demetrius</button><button type="button" class="qa-opt"><b>B</b>Diotrephes</button><button type="button" class="qa-opt"><b>C</b>Hymenaeus</button><button type="button" class="qa-opt"><b>D</b>Gaius</button></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Diotrephes</strong><br>John names Diotrephes as one who loved preeminence and rejected apostolic authority (3 John 1:9-10).</div>
+              </div>
+            </div>
+            <!-- RESULTS (shown after the last answer) -->
+            <div class="results" id="results" aria-live="polite">
+                <div class="score-circle">
+                    <div class="score-pct" id="scorePct">0%</div>
+                    <div class="score-raw" id="scoreRaw">0 / 30</div>
+                </div>
+                <h2>Quiz Complete!</h2>
+                <p class="results-msg" id="resultsMsg"></p>
+
+                <div class="share-label">Challenge your friends:</div>
+                <div class="share-row">
+                    <button class="share-btn share-fb" data-net="facebook">📘 Facebook</button>
+                    <button class="share-btn share-wa" data-net="whatsapp">💬 WhatsApp</button>
+                    <button class="share-btn share-x" data-net="x">✖ Post on X</button>
+                    <button class="share-btn share-copy" data-net="copy" id="copyBtn">🔗 Copy link</button>
+                </div>
+
+                <a href="bible-firsts-quiz" class="next-quiz" id="nextQuiz">
+                    <span class="next-emoji">🥇</span>
+                    <span>
+                        <span class="next-label" style="display:block;">Up next</span>
+                        <span class="next-title" style="display:block;">Bible Firsts Quiz: 30 Questions</span>
+                    </span>
+                    <span class="next-arrow">&rarr;</span>
                 </a>
+
+                <div style="text-align: left; margin: 4px 0 6px;">
+                  <a href="christmas-ministry-kit" class="ck ck-results" aria-label="Christmas Ministry Kit Bundle">
+                    <div class="ck-top">
+                      <div class="ck-emoji">🎄</div>
+                      <div class="ck-pain">Hosting a Christmas party, class or <em>Bible study</em>?</div>
+                    </div>
+                    <div class="ck-bottom">
+                      <div class="ck-img-wrap">
+                        <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle: 5 printable Nativity Bible activities">
+                      </div>
+                      <div class="ck-solution">
+                        <div class="ck-label">Christmas Ministry Kit &mdash; print at home</div>
+                        <div class="ck-list">
+                          <div class="ck-item">Nativity Bingo &mdash; 50 cards + caller&rsquo;s card</div>
+                          <div class="ck-item">Christmas crossword &mdash; 3 difficulty levels</div>
+                          <div class="ck-item">Scavenger hunt &amp; &ldquo;Who Said It?&rdquo; cards</div>
+                          <div class="ck-item">Bonus: 25-day Advent devotional (free)</div>
+                        </div>
+                      </div>
+                      <div class="ck-cta-col">
+                        <div class="ck-save">SAVE 23%</div>
+                        <div class="ck-price">
+                          <div class="ck-was">$21.95</div>
+                          <div class="ck-now">$16.99</div>
+                        </div>
+                        <div class="ck-btn">Get the Christmas Kit &rarr;</div>
+                        <div class="ck-fine">&#9889; Instant download</div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+
+                <!-- AMAZON AFFILIATE: ESV STUDY BIBLE (from Books of the Bible page) -->
+                <div style="text-align: left; margin-top: 18px;">
+                    <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 12px; padding: 12px 16px; text-align: center; margin-bottom: 14px;">
+                        <p style="font-size: 13px; color: #856404; margin: 0; font-weight: 600;">
+                            <span style="font-size: 16px;">&#9888;&#65039;</span> <strong>AFFILIATE DISCLOSURE:</strong> As an Amazon Associate, BibleQuizDaily earns from qualifying purchases. This helps us keep all Bible quizzes 100% free!
+                        </p>
+                    </div>
+                    <div class="esv-card" style="background:white;border-radius:16px;box-shadow:0 2px 16px rgba(0,0,0,0.08);overflow:hidden;border:2px solid #e4dff5;display:flex;align-items:stretch;flex-wrap:wrap;margin-bottom:18px;">
+                        <div class="esv-img" style="position:relative;flex-shrink:0;width:200px;background:#ede8fa;overflow:hidden;min-height:160px;">
+                            <img id="esv-r-img" src="esv.jpg" alt="ESV Study Bible" style="width:200px;height:100%;min-height:160px;object-fit:cover;display:block;transition:opacity 0.25s ease;">
+                            <button onclick="esvRPrev()" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;color:#5a3e8a;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;">&#8249;</button>
+                            <button onclick="esvRNext()" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.92);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;color:#5a3e8a;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;">&#8250;</button>
+                        </div>
+                        <div style="flex:1;padding:20px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-width:0;">
+                            <div style="flex:1;min-width:180px;">
+                                <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#5a3e8a;margin-bottom:5px;">&#128214; Recommended Bible Resource</div>
+                                <div style="font-family:'Merriweather',serif;font-size:18px;font-weight:900;color:#1a1a1a;margin-bottom:4px;line-height:1.3;">ESV Study Bible</div>
+                                <div style="font-size:13px;color:#636e72;font-weight:600;margin-bottom:8px;">20,000 study notes &middot; 200+ full-colour maps &middot; 95 scholars</div>
+                                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                                    <span style="background:#ede8fa;color:#5a3e8a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">Deep Study Notes</span>
+                                    <span style="background:#ede8fa;color:#5a3e8a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">Charts &amp; Timelines</span>
+                                </div>
+                            </div>
+                            <div style="flex-shrink:0;text-align:center;">
+                                <a href="https://amzn.to/4bvYyk3" target="_blank" rel="noopener sponsored" style="display:inline-flex;align-items:center;gap:8px;background:#FF9900;color:white;padding:12px 22px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 4px 14px rgba(255,153,0,.35);">&#128722; View on Amazon</a>
+                                <div style="font-size:11px;color:#636e72;margin-top:6px;font-style:italic;">Supports our free quizzes &#10084;&#65039;</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                (function(){
+                    var imgs=['esv.jpg','esv1.jpg','esv2.jpg','esv3.jpg','esv4.jpg'];
+                    var cur=0;
+                    function upd(i){var el=document.getElementById('esv-r-img');el.style.opacity='0';setTimeout(function(){el.src=imgs[i];el.style.opacity='1';},200);cur=i;}
+                    window.esvRNext=function(){upd((cur+1)%imgs.length);};
+                    window.esvRPrev=function(){upd((cur-1+imgs.length)%imgs.length);};
+                })();
+                </script>
+
+
+                <button class="retry-btn" id="retryBtn">↻ Try again</button>
             </div>
+
+
+
         </div>
     </div>
+
+    <!-- Related Quizzes Bar -->
+    
 
         <!-- COMPLETE COLLECTION BANNER -->
     <div style="max-width:1200px;margin:20px auto 30px;padding:0 20px;">
@@ -217,46 +838,7 @@
         </div>
       </div>
     </div>
-    <div class="container">
-        <div class="intro-card">
-            <h1>😈 Bible Villains Quiz</h1>
-            <p class="subtitle" style="font-size: 18px; color: #c0392b; font-weight: 600; margin-top: -10px; margin-bottom: 20px;">30 Hard KJV Questions — The Antagonists of Scripture</p>
-            <p>Every great story has an antagonist. The Bible has some of the most memorable villains in all of literature — a queen who silenced a prophet, a prime minister who plotted genocide, a general who murdered innocent priests, a disciple who sold his master for silver. Do you know their stories as well as you know the heroes?</p>
-            <div class="quiz-stats">
-                <div class="stat-item">
-                    <div class="stat-number">30</div>
-                    <div class="stat-label">Questions</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">15 min</div>
-                    <div class="stat-label">Duration</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">🔴 Hard</div>
-                    <div class="stat-label">Difficulty</div>
-                </div>
-            </div>
-            <a href="quiz.html?category=bible-villains" class="btn btn-primary">😈 Start Bible Villains Quiz</a>
-            <div class="topics-covered">
-                <h2>📚 Topics Covered:</h2>
-                <div class="topics-grid">
-                    <div class="topic-item">👸 Wicked Queens of Israel</div>
-                    <div class="topic-item">🤴 Evil Kings and Rulers</div>
-                    <div class="topic-item">🐍 The Adversary and Deception</div>
-                    <div class="topic-item">⚔️ Military Enemies of God's People</div>
-                    <div class="topic-item">💰 Betrayers and False Friends</div>
-                    <div class="topic-item">🔮 False Prophets and Sorcerers</div>
-                    <div class="topic-item">🏛️ Political Antagonists</div>
-                    <div class="topic-item">👹 Those Who Defied God Directly</div>
-                    <div class="topic-item">💔 Those Who Corrupted the Faithful</div>
-                    <div class="topic-item">🌑 Villains in the Early Church</div>
-                </div>
-                <p style="margin-top: 20px; color: var(--text-light);">
-                    <strong>Perfect for:</strong> Bible study groups, Sunday School teachers, homeschool families, and serious students of Scripture looking for a genuine challenge.
-                </p>
-            </div>
-        </div>
-    </div>
+
 
     <!-- SEO CONTENT SECTION -->
     <div style="max-width: 900px; margin: 40px auto 0; padding: 0 20px;">
@@ -286,14 +868,14 @@
 
 
             <div style="text-align: center; margin-top: 40px;">
-                <a href="quiz.html?category=bible-villains" class="btn btn-primary" style="display: inline-block; padding: 18px 45px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 30px; font-size: 20px; font-weight: 700;">😈 Start Bible Villains Quiz</a>
+                <a href="#quiz" class="btn btn-primary" style="display: inline-block; padding: 18px 45px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 30px; font-size: 20px; font-weight: 700;">😈 Start Bible Villains Quiz</a>
             </div>
         </div>
     </div>
+    
 
-    <!-- EASTER BANNER REPEATED BEFORE FOOTER -->
-            <!-- FOOTER -->
-    <footer style="background: #2d3436; color: white; padding: 60px 24px 32px; margin-top: 40px;">
+<div class="rq-card"><div class="rq-in"><h3>More Free Bible Quizzes</h3><ul class="ql-list"><li class="ql-item"><a href="abraham-quiz"><span class="ql-icon">⭐</span><span class="ql-title">Abraham Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="samson-quiz"><span class="ql-icon">💪</span><span class="ql-title">Samson Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="solomon-quiz"><span class="ql-icon">👑</span><span class="ql-title">King Solomon Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="parables-quiz"><span class="ql-icon">📚</span><span class="ql-title">Parables of Jesus Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="women-bible-quiz"><span class="ql-icon">👩</span><span class="ql-title">Women of the Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="paul-missionary-journeys-quiz"><span class="ql-icon">⛵</span><span class="ql-title">Paul's Missionary Journeys Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="revelation"><span class="ql-icon">🌟</span><span class="ql-title">Book of Revelation Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="christmas-bible-quiz"><span class="ql-icon">🎄</span><span class="ql-title">Christmas Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="kids-bible-quiz"><span class="ql-icon">🌟</span><span class="ql-title">Kids Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="bible-firsts-quiz"><span class="ql-icon">🥇</span><span class="ql-title">Bible Firsts Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="bible-numbers-quiz"><span class="ql-icon">🔢</span><span class="ql-title">Bible Numbers Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="genesis-quiz"><span class="ql-icon">📖</span><span class="ql-title">Genesis Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="moses-quiz"><span class="ql-icon">⚡</span><span class="ql-title">Moses Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="old-testament-quiz"><span class="ql-icon">📜</span><span class="ql-title">Old Testament Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="new-testament-quiz"><span class="ql-icon">✝️</span><span class="ql-title">New Testament Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="prophets-quiz"><span class="ql-icon">🔮</span><span class="ql-title">Bible Prophets Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="miracles-of-jesus-quiz"><span class="ql-icon">✨</span><span class="ql-title">Miracles of Jesus Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="jesus-life-quiz"><span class="ql-icon">🙏</span><span class="ql-title">Life of Jesus Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="hard-bible-quiz"><span class="ql-icon">🎯</span><span class="ql-title">Hard Bible Quiz</span><span class="ql-go">&rsaquo;</span></a></li><li class="ql-item"><a href="/"><span class="ql-icon">🏠</span><span class="ql-title">All Bible Quizzes</span><span class="ql-go">&rsaquo;</span></a></li></ul></div></div>
+<footer style="background: #2d3436; color: white; padding: 60px 24px 32px; margin-top: 40px;">
         <div style="max-width: 1400px; margin: 0 auto;">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
                 <div>
@@ -338,5 +920,101 @@
             </div>
         </div>
     </footer>
+    <div class="tracker" id="tracker" aria-hidden="true">
+        <span><span id="tAnswered">0</span>/<span id="tTotal">30</span> answered</span>
+        <span class="t-ok">✓ <span id="tOk">0</span></span>
+        <span class="t-no">✗ <span id="tNo">0</span></span>
+    </div>
+<script>
+    (function () {
+        var QUIZ = { id: 'bible-villains', name: 'Bible Villains Quiz', url: 'https://www.biblequizdaily.com/bible-villains-quiz' };
+        function track(ev, params) { try { if (typeof gtag !== 'undefined') gtag('event', ev, Object.assign({ quiz_category: QUIZ.id }, params || {})); } catch (e) {} }
+
+        var items = Array.prototype.slice.call(document.querySelectorAll('.qa-item'));
+        var total = items.length, answered = 0, score = 0;
+        var tracker = document.getElementById('tracker');
+        document.getElementById('tTotal').textContent = total;
+
+        function updateTracker() {
+            document.getElementById('tAnswered').textContent = answered;
+            document.getElementById('tOk').textContent = score;
+            document.getElementById('tNo').textContent = answered - score;
+            tracker.classList.toggle('show', answered > 0 && answered < total);
+        }
+
+        items.forEach(function (item, qi) {
+            var correct = parseInt(item.getAttribute('data-correct'), 10);
+            var opts = Array.prototype.slice.call(item.querySelectorAll('.qa-opt'));
+            opts.forEach(function (btn, oi) {
+                btn.addEventListener('click', function () {
+                    if (item.classList.contains('answered')) return;
+                    if (answered === 0) track('quiz_start', { quiz_name: QUIZ.name });
+                    item.classList.add('answered');
+                    opts.forEach(function (b) { b.disabled = true; });
+                    opts[correct].classList.add('correct');
+                    if (oi === correct) { score++; item.classList.add('right'); }
+                    else { btn.classList.add('incorrect'); item.classList.add('wrong'); }
+                    answered++;
+                    updateTracker();
+                    if (answered === total) showResults();
+                });
+            });
+        });
+
+        function message(p) {
+            var M = ["Outstanding! You have excellent Bible knowledge! 🌟", "Great job! You know your Scripture well! 📖", "Good work! A few details slipped past you. 📖", "Not bad! Keep studying and try again. 📚", "Keep studying! God's Word is a treasure worth searching. 💎"];
+            if (p >= 90) return M[0];
+            if (p >= 75) return M[1];
+            if (p >= 60) return M[2];
+            if (p >= 40) return M[3];
+            return M[4];
+        }
+
+        var lastPct = 0;
+        function showResults() {
+            lastPct = Math.round(score / total * 100);
+            document.getElementById('scorePct').textContent = lastPct + '%';
+            document.getElementById('scoreRaw').textContent = score + ' / ' + total;
+            document.getElementById('resultsMsg').textContent = message(lastPct);
+            var r = document.getElementById('results');
+            r.classList.add('show');
+            setTimeout(function () { r.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
+            track('quiz_complete', { score: lastPct, correct_answers: score, total_questions: total });
+        }
+
+        function shareText() { return 'I scored ' + lastPct + '% on the ' + QUIZ.name + ' at BibleQuizDaily! Can you beat me? 📖'; }
+        document.querySelectorAll('.share-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var net = b.getAttribute('data-net'), u = encodeURIComponent(QUIZ.url), t = encodeURIComponent(shareText());
+                track('share', { method: net, score: lastPct });
+                if (net === 'facebook') window.open('https://www.facebook.com/sharer/sharer.php?u=' + u, '_blank');
+                else if (net === 'whatsapp') window.open('https://wa.me/?text=' + t + '%20' + u, '_blank');
+                else if (net === 'x') window.open('https://twitter.com/intent/tweet?text=' + t + '&url=' + u, '_blank');
+                else if (net === 'copy') {
+                    var done = function () { b.textContent = '✓ Link copied'; setTimeout(function () { b.textContent = '🔗 Copy link'; }, 2000); };
+                    if (navigator.clipboard) navigator.clipboard.writeText(shareText() + ' ' + QUIZ.url).then(done, function () { window.prompt('Copy this link:', QUIZ.url); });
+                    else window.prompt('Copy this link:', QUIZ.url);
+                }
+            });
+        });
+
+        document.getElementById('nextQuiz').addEventListener('click', function () { track('next_quiz_click', { next: this.getAttribute('href') }); });
+        document.querySelectorAll('a[href="christmas-ministry-kit"]').forEach(function (a) {
+            a.addEventListener('click', function () { track('banner_click', { product: 'christmas-ministry-kit' }); });
+        });
+
+        document.getElementById('retryBtn').addEventListener('click', function () {
+            items.forEach(function (item) {
+                item.classList.remove('answered', 'right', 'wrong');
+                item.querySelectorAll('.qa-opt').forEach(function (b) { b.disabled = false; b.classList.remove('correct', 'incorrect'); });
+            });
+            answered = 0; score = 0; updateTracker();
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+            track('quiz_retry');
+        });
+    })();
+(function(){function sw(id,t){document.getElementById(id).src=t.src;t.parentElement.querySelectorAll('img').forEach(function(x){x.style.border='2px solid transparent'});t.style.border='2px solid #667eea';}window.changeFlashCardImage=function(t){sw('flashCardImage',t)};window.changeBibleGuideImage=function(t){sw('bibleGuideImage',t)};})();
+</script>
 </body>
 </html>
