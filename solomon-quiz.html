@@ -436,6 +436,22 @@
 footer li{margin-bottom:6px!important}
 @media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
 </style>
+<style id="mobile-fix">
+/* phone-width fixes for banners that used fixed desktop widths */
+@media (max-width:640px){
+ div[style*="grid-template-columns: 400px 1fr"]{grid-template-columns:1fr !important}
+ div[style*="grid-template-columns: 400px 1fr"]>div{min-width:0 !important}
+ div[style*="display: flex; gap: 12px; margin-top: 12px;"]{flex-wrap:wrap !important}
+ #esv-strip{flex-direction:column !important;flex-wrap:nowrap !important}
+ #esv-strip>div{width:100% !important;min-width:0 !important;flex:none !important}
+ #esv-strip img#esv-main-img{width:100% !important;height:180px !important;min-height:0 !important;object-fit:cover}
+ #esv-strip>div:last-child{padding:16px 18px !important}
+ #esv-strip>div:last-child{flex-direction:column !important;align-items:stretch !important;gap:12px !important}
+ #esv-strip>div:last-child>div{min-width:0 !important;width:100% !important;flex:none !important}
+ #esv-strip>div:last-child>div:last-child a{display:block !important;text-align:center}
+ div[style*="border-radius:18px"][style*="overflow:hidden"][style*="display:flex"]{flex-wrap:wrap !important}
+}
+</style>
 </head>
 <body>
     <header>
@@ -719,12 +735,12 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>5.</span>How many years did it take Solomon to build the temple?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>5 years</button><button type="button" class="qa-opt"><b>B</b>7 years</button><button type="button" class="qa-opt"><b>C</b>10 years</button><button type="button" class="qa-opt"><b>D</b>14 years</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 7 years</strong><br>So he built the house, and finished it; and covered the house with beams and boards of cedar.<span class="qa-ref">1 Kings 6:9</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 7 years</strong><br>And in the eleventh year, in the month Bul, which is the eighth month, was the house finished throughout all the parts thereof, and according to all the fashion of it. So was he seven years in building it.<span class="qa-ref">1 Kings 6:38</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>6.</span>How many wives did Solomon have?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>300 wives</button><button type="button" class="qa-opt"><b>B</b>500 wives</button><button type="button" class="qa-opt"><b>C</b>700 wives</button><button type="button" class="qa-opt"><b>D</b>1,000 wives</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 700 wives</strong><br>And Solomon had forty thousand stalls of horses for his chariots, and twelve thousand horsemen.<span class="qa-ref">1 Kings 4:26</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 700 wives</strong><br>And he had seven hundred wives, princesses, and three hundred concubines: and his wives turned away his heart.<span class="qa-ref">1 Kings 11:3</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>7.</span>How many concubines did Solomon have in addition to his 700 wives?</div>
@@ -763,7 +779,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>12.</span>Approximately how many proverbs did Solomon speak, according to 1 Kings 4?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>1,000 proverbs</button><button type="button" class="qa-opt"><b>B</b>2,000 proverbs</button><button type="button" class="qa-opt"><b>C</b>3,000 proverbs</button><button type="button" class="qa-opt"><b>D</b>5,000 proverbs</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 3,000 proverbs</strong><br>The proverbs of Solomon the son of David, king of Israel.<span class="qa-ref">Proverbs 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 3,000 proverbs</strong><br>And he spake three thousand proverbs: and his songs were a thousand and five.<span class="qa-ref">1 Kings 4:32</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>13.</span>How many songs did Solomon compose?</div>
@@ -773,27 +789,27 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>14.</span>In Solomon&#x27;s famous judgment, two women claimed the same baby. What did he threaten to do to reveal the true mother?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ask witnesses from the city</button><button type="button" class="qa-opt"><b>B</b>Divide the child in two with a sword</button><button type="button" class="qa-opt"><b>C</b>Ask the women to pray</button><button type="button" class="qa-opt"><b>D</b>Cast lots</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Divide the child in two with a sword</strong><br>Then came there two women, that were harlots, unto the king, and stood before him.<span class="qa-ref">1 Kings 3:16</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Divide the child in two with a sword</strong><br>And the king said, Divide the living child in two, and give half to the one, and half to the other.<span class="qa-ref">1 Kings 3:25</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>15.</span>What did God tell Solomon would happen if he turned from following Him?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Israel would be cut off from the land and the house become a heap</button><button type="button" class="qa-opt"><b>B</b>His wealth would be taken</button><button type="button" class="qa-opt"><b>C</b>The rains would cease</button><button type="button" class="qa-opt"><b>D</b>His throne would be given to a foreigner</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Israel would be cut off from the land and the house become a heap</strong><br>And the LORD said unto him, I have heard thy prayer and thy supplication, that thou hast made before me: I have hallowed this house.<span class="qa-ref">1 Kings 9:3</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Israel would be cut off from the land and the house become a heap</strong><br>But if ye shall at all turn from following me, ye or your children, and will not keep my commandments and my statutes which I have set before you, but go and serve other gods, and worship them: Then will I cut off Israel out of the land which I have given them; and this house, which I have hallowed for my name, will I cast out of my sight; and Israel shall be a proverb and a byword among all people:<span class="qa-ref">1 Kings 9:6-7</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>16.</span>With which king did Solomon make an alliance by marrying his daughter?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Pharaoh, King of Egypt</button><button type="button" class="qa-opt"><b>B</b>The King of Tyre</button><button type="button" class="qa-opt"><b>C</b>The King of Assyria</button><button type="button" class="qa-opt"><b>D</b>The King of Babylon</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Pharaoh, King of Egypt</strong><br>So king Solomon exceeded all the kings of the earth for riches and for wisdom.<span class="qa-ref">1 Kings 10:23</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Pharaoh, King of Egypt</strong><br>And Solomon made affinity with Pharaoh king of Egypt, and took Pharaoh’s daughter, and brought her into the city of David, until he had made an end of building his own house, and the house of the LORD, and the wall of Jerusalem round about.<span class="qa-ref">1 Kings 3:1</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>17.</span>Which king supplied the cedar and fir trees for Solomon&#x27;s temple?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The King of Sidon</button><button type="button" class="qa-opt"><b>B</b>The King of Egypt</button><button type="button" class="qa-opt"><b>C</b>Hiram, King of Tyre</button><button type="button" class="qa-opt"><b>D</b>The King of Damascus</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Hiram, King of Tyre</strong><br>And Hiram king of Tyre sent his servants unto Solomon; for he had heard that they had anointed him king in the room of his father.<span class="qa-ref">1 Kings 5:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Hiram, King of Tyre</strong><br>So Hiram gave Solomon cedar trees and fir trees according to all his desire.<span class="qa-ref">1 Kings 5:10</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>18.</span>Where was Solomon when God appeared to him in a dream and offered him whatever he wanted?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Hebron</button><button type="button" class="qa-opt"><b>B</b>Sinai</button><button type="button" class="qa-opt"><b>C</b>Gibeon</button><button type="button" class="qa-opt"><b>D</b>Jerusalem</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Gibeon</strong><br>And Solomon made affinity with Pharaoh king of Egypt, and took Pharaoh&#x27;s daughter, and brought her into the city of David.<span class="qa-ref">1 Kings 3:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Gibeon</strong><br>In Gibeon the LORD appeared to Solomon in a dream by night: and God said, Ask what I shall give thee.<span class="qa-ref">1 Kings 3:5</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>19.</span>According to Proverbs, what is the beginning of wisdom?</div>
@@ -818,7 +834,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>23.</span>What was Solomon&#x27;s great sin that God condemned before he died?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He refused to go to war</button><button type="button" class="qa-opt"><b>B</b>He built altars for his wives&#x27; false gods</button><button type="button" class="qa-opt"><b>C</b>He kept Gentile slaves</button><button type="button" class="qa-opt"><b>D</b>He taxed the people too heavily</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) He built altars for his wives&#x27; false gods</strong><br>Hear, O Israel: The LORD our God is one LORD: and thou shalt love the LORD thy God with all thine heart.<span class="qa-ref">Deuteronomy 6:4-5</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) He built altars for his wives&#x27; false gods</strong><br>Then did Solomon build an high place for Chemosh, the abomination of Moab, in the hill that is before Jerusalem, and for Molech, the abomination of the children of Ammon. And likewise did he for all his strange wives, which burnt incense and sacrificed unto their gods.<span class="qa-ref">1 Kings 11:7-8</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>24.</span>What valuable material was so plentiful in Jerusalem during Solomon&#x27;s reign that it was compared to stones in the street?</div>
@@ -828,27 +844,27 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>25.</span>How many steps led up to Solomon&#x27;s great throne?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>4 steps</button><button type="button" class="qa-opt"><b>B</b>6 steps</button><button type="button" class="qa-opt"><b>C</b>7 steps</button><button type="button" class="qa-opt"><b>D</b>12 steps</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 6 steps</strong><br>Moreover the king made a great throne of ivory, and overlaid it with the best gold.<span class="qa-ref">1 Kings 10:18</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 6 steps</strong><br>The throne had six steps, and the top of the throne was round behind: and there were stays on either side on the place of the seat, and two lions stood beside the stays.<span class="qa-ref">1 Kings 10:19</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>26.</span>God had specifically warned Israel&#x27;s kings not to multiply wives. Where is this warning found?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Leviticus 18</button><button type="button" class="qa-opt"><b>B</b>Deuteronomy 17</button><button type="button" class="qa-opt"><b>C</b>Exodus 20</button><button type="button" class="qa-opt"><b>D</b>Numbers 30</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Deuteronomy 17</strong><br>But king Solomon loved many strange women, together with the daughter of Pharaoh, women of the Moabites, Ammonites, Edomites, Zidonians, and Hittites.<span class="qa-ref">1 Kings 11:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Deuteronomy 17</strong><br>Neither shall he multiply wives to himself, that his heart turn not away: neither shall he greatly multiply to himself silver and gold.<span class="qa-ref">Deuteronomy 17:17</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>27.</span>How many of Solomon&#x27;s kingdom tribes did God promise to tear away and give to his servant?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>5 tribes</button><button type="button" class="qa-opt"><b>B</b>8 tribes</button><button type="button" class="qa-opt"><b>C</b>10 tribes</button><button type="button" class="qa-opt"><b>D</b>11 tribes</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 10 tribes</strong><br>And Jeroboam the son of Nebat, an Ephrathite of Zereda...even he lifted up his hand against the king.<span class="qa-ref">1 Kings 11:26</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 10 tribes</strong><br>And he said to Jeroboam, Take thee ten pieces: for thus saith the LORD, the God of Israel, Behold, I will rend the kingdom out of the hand of Solomon, and will give ten tribes to thee:<span class="qa-ref">1 Kings 11:31</span></div>
               </div>
-              <div class="qa-item" data-correct="1">
+              <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>28.</span>What was the name of Solomon&#x27;s great administrative official over the twelve districts of Israel?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Azariah</button><button type="button" class="qa-opt"><b>B</b>Zadok</button><button type="button" class="qa-opt"><b>C</b>Nathan</button><button type="button" class="qa-opt"><b>D</b>Benaiah</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Zadok</strong><br>And it came to pass, when Solomon had finished the building of the house of the LORD...that the LORD appeared to Solomon.<span class="qa-ref">1 Kings 9:1-2</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Azariah</strong><br>And Azariah the son of Nathan was over the officers: and Zabud the son of Nathan was principal officer, and the king’s friend:<span class="qa-ref">1 Kings 4:5</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>29.</span>How many years did Solomon rule as king of Israel?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>20 years</button><button type="button" class="qa-opt"><b>B</b>30 years</button><button type="button" class="qa-opt"><b>C</b>40 years</button><button type="button" class="qa-opt"><b>D</b>50 years</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 40 years</strong><br>And Benaiah the son of Jehoiada was over the host: and Zadok and Abiathar were the priests.<span class="qa-ref">1 Kings 4:4</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 40 years</strong><br>And the time that Solomon reigned in Jerusalem over all Israel was forty years.<span class="qa-ref">1 Kings 11:42</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>30.</span>What did Solomon give to Hiram of Tyre annually in exchange for cedar and fir trees?</div>

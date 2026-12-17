@@ -251,6 +251,22 @@
 footer li{margin-bottom:6px!important}
 @media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
 </style>
+<style id="mobile-fix">
+/* phone-width fixes for banners that used fixed desktop widths */
+@media (max-width:640px){
+ div[style*="grid-template-columns: 400px 1fr"]{grid-template-columns:1fr !important}
+ div[style*="grid-template-columns: 400px 1fr"]>div{min-width:0 !important}
+ div[style*="display: flex; gap: 12px; margin-top: 12px;"]{flex-wrap:wrap !important}
+ #esv-strip{flex-direction:column !important;flex-wrap:nowrap !important}
+ #esv-strip>div{width:100% !important;min-width:0 !important;flex:none !important}
+ #esv-strip img#esv-main-img{width:100% !important;height:180px !important;min-height:0 !important;object-fit:cover}
+ #esv-strip>div:last-child{padding:16px 18px !important}
+ #esv-strip>div:last-child{flex-direction:column !important;align-items:stretch !important;gap:12px !important}
+ #esv-strip>div:last-child>div{min-width:0 !important;width:100% !important;flex:none !important}
+ #esv-strip>div:last-child>div:last-child a{display:block !important;text-align:center}
+ div[style*="border-radius:18px"][style*="overflow:hidden"][style*="display:flex"]{flex-wrap:wrap !important}
+}
+</style>
 </head>
 <body>
         <header>
@@ -538,7 +554,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>9.</span>Samson found a swarm of bees and honey inside the carcass of which animal he had killed?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A lion that had attacked him</button><button type="button" class="qa-opt"><b>B</b>A bear he had slain</button><button type="button" class="qa-opt"><b>C</b>A horse fallen in battle</button><button type="button" class="qa-opt"><b>D</b>An ox from a nearby farm</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) A lion that had attacked him</strong><br>And he found a new jawbone of an ass, and put forth his hand, and took it, and slew a thousand men therewith.<span class="qa-ref">Judges 15:15</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) A lion that had attacked him</strong><br>And after a time he returned to take her, and he turned aside to see the carcase of the lion: and, behold, there was a swarm of bees and honey in the carcase of the lion.<span class="qa-ref">Judges 14:8</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>10.</span>What birds did God send to feed the Israelites with meat in the wilderness?</div>
@@ -622,7 +638,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>24.</span>What animals was the Prodigal Son reduced to feeding in the far country?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Sheep and goats</button><button type="button" class="qa-opt"><b>B</b>Swine — pigs</button><button type="button" class="qa-opt"><b>C</b>Oxen and donkeys</button><button type="button" class="qa-opt"><b>D</b>Cattle and horses</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Swine — pigs</strong><br>And he arose and came to his father. But when he was yet a great way off, his father saw him.<span class="qa-ref">Luke 15:20</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Swine — pigs</strong><br>And he went and joined himself to a citizen of that country; and he sent him into his fields to feed swine.<span class="qa-ref">Luke 15:15</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>25.</span>According to Isaiah 11:6, which animals shall dwell together in peace in God&#x27;s coming kingdom?</div>
@@ -637,7 +653,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>27.</span>According to Genesis 6:19, why did God tell Noah to bring two of every living creature?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>So each animal would have a companion on the long voyage</button><button type="button" class="qa-opt"><b>B</b>So Noah could offer sacrifices from the extra pairs</button><button type="button" class="qa-opt"><b>C</b>To replenish the earth quickly after the flood had passed</button><button type="button" class="qa-opt"><b>D</b>To keep them alive with thee — male and female to preserve every kind</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) To keep them alive with thee — male and female to preserve every kind</strong><br>Two and two of all flesh, wherein is the breath of life, came unto Noah into the ark.<span class="qa-ref">Genesis 7:15</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) To keep them alive with thee — male and female to preserve every kind</strong><br>And of every living thing of all flesh, two of every sort shalt thou bring into the ark, to keep them alive with thee; they shall be male and female.<span class="qa-ref">Genesis 6:19</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>28.</span>What small birds does Jesus use in Luke 12:6 to illustrate God&#x27;s care for even the smallest things?</div>

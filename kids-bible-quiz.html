@@ -286,6 +286,22 @@
 footer li{margin-bottom:6px!important}
 @media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
 </style>
+<style id="mobile-fix">
+/* phone-width fixes for banners that used fixed desktop widths */
+@media (max-width:640px){
+ div[style*="grid-template-columns: 400px 1fr"]{grid-template-columns:1fr !important}
+ div[style*="grid-template-columns: 400px 1fr"]>div{min-width:0 !important}
+ div[style*="display: flex; gap: 12px; margin-top: 12px;"]{flex-wrap:wrap !important}
+ #esv-strip{flex-direction:column !important;flex-wrap:nowrap !important}
+ #esv-strip>div{width:100% !important;min-width:0 !important;flex:none !important}
+ #esv-strip img#esv-main-img{width:100% !important;height:180px !important;min-height:0 !important;object-fit:cover}
+ #esv-strip>div:last-child{padding:16px 18px !important}
+ #esv-strip>div:last-child{flex-direction:column !important;align-items:stretch !important;gap:12px !important}
+ #esv-strip>div:last-child>div{min-width:0 !important;width:100% !important;flex:none !important}
+ #esv-strip>div:last-child>div:last-child a{display:block !important;text-align:center}
+ div[style*="border-radius:18px"][style*="overflow:hidden"][style*="display:flex"]{flex-wrap:wrap !important}
+}
+</style>
 </head>
 <body>
     <header>
@@ -497,6 +513,18 @@ footer li{margin-bottom:6px!important}
  .xk-fine{display:none!important}
 }
 </style>
+<style id="awin-css">.aw-ring{max-width:760px;margin:0 auto 22px;padding:0 16px;text-align:center}.aw-ring .aw-note{display:inline-block;background:rgba(255,255,255,.96);color:#2d2040;font-size:13px;font-weight:700;line-height:1.3;padding:5px 14px;border-radius:20px;margin:0 0 10px}.aw-ring img{max-width:100%;max-height:260px;width:auto;height:auto}</style>
+<div class="aw-ring" id="aw-ring">
+<p class="aw-note">Sponsored &middot; We may earn a commission if you buy through this link.</p>
+<!-- START ADVERTISER: Elah Ring from awin.com -->
+
+<a rel="sponsored" href="https://www.awin1.com/cread.php?s=5046652&v=131671&q=622401&r=2766858">
+    <img src="https://www.awin1.com/cshow.php?s=5046652&v=131671&q=622401&r=2766858" border="0">
+</a>
+
+<!-- END ADVERTISER: Elah Ring from awin.com -->
+</div>
+
 <div class="container">
         <div class="intro-card">
             <h1>🌟 Kids Bible Quiz</h1>
@@ -544,7 +572,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>2.</span>How many days did God take to create everything?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>5 days</button><button type="button" class="qa-opt"><b>B</b>6 days</button><button type="button" class="qa-opt"><b>C</b>7 days</button><button type="button" class="qa-opt"><b>D</b>8 days</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 6 days</strong><br>And God called the dry land Earth; and the gathering together of the waters called he Seas.<span class="qa-ref">Genesis 1:10</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 6 days</strong><br>For in six days the LORD made heaven and earth, the sea, and all that in them is, and rested the seventh day: wherefore the LORD blessed the sabbath day, and hallowed it.<span class="qa-ref">Exodus 20:11</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>3.</span>Who was the first woman God created?</div>
@@ -564,7 +592,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>6.</span>How many of each animal went on the ark?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>One</button><button type="button" class="qa-opt"><b>B</b>Two</button><button type="button" class="qa-opt"><b>C</b>Three</button><button type="button" class="qa-opt"><b>D</b>Four</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Two</strong><br>Of every clean beast thou shalt take to thee by sevens.<span class="qa-ref">Genesis 7:2</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Two</strong><br>There went in two and two unto Noah into the ark, the male and the female, as God had commanded Noah.<span class="qa-ref">Genesis 7:9</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>7.</span>What bird brought Noah an olive leaf?</div>
@@ -574,17 +602,17 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>8.</span>What sign did God put in the sky after the flood?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The sun</button><button type="button" class="qa-opt"><b>B</b>A cloud</button><button type="button" class="qa-opt"><b>C</b>A rainbow</button><button type="button" class="qa-opt"><b>D</b>A star</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) A rainbow</strong><br>And I will establish my covenant with you.<span class="qa-ref">Genesis 9:11</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) A rainbow</strong><br>I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth.<span class="qa-ref">Genesis 9:13</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>9.</span>Who was Abraham&#x27;s special promised son?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Isaac</button><button type="button" class="qa-opt"><b>B</b>Jacob</button><button type="button" class="qa-opt"><b>C</b>Esau</button><button type="button" class="qa-opt"><b>D</b>Joseph</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Isaac</strong><br>And he said, Take now thy son, thine only son Isaac, whom thou lovest.<span class="qa-ref">Genesis 22:2</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Isaac</strong><br>And God said, Sarah thy wife shall bear thee a son indeed; and thou shalt call his name Isaac: and I will establish my covenant with him for an everlasting covenant, and with his seed after him.<span class="qa-ref">Genesis 17:19</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>10.</span>What did Esau sell for a bowl of soup?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>His house</button><button type="button" class="qa-opt"><b>B</b>His coat</button><button type="button" class="qa-opt"><b>C</b>His sheep</button><button type="button" class="qa-opt"><b>D</b>His birthright</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) His birthright</strong><br>And Esau said, Behold, I am at the point to die: and what profit shall this birthright do to me?<span class="qa-ref">Genesis 25:32</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) His birthright</strong><br>And Jacob said, Swear to me this day; and he sware unto him: and he sold his birthright unto Jacob. Then Jacob gave Esau bread and pottage of lentiles; and he did eat and drink, and rose up, and went his way: thus Esau despised his birthright.<span class="qa-ref">Genesis 25:33-34</span></div>
               </div>
             <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
               <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
@@ -603,32 +631,32 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>12.</span>What was burning but not burning up when God spoke to Moses?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A house</button><button type="button" class="qa-opt"><b>B</b>A mountain</button><button type="button" class="qa-opt"><b>C</b>A tree</button><button type="button" class="qa-opt"><b>D</b>A bush</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A bush</strong><br>And Moses hid his face; for he was afraid to look upon God.<span class="qa-ref">Exodus 3:6</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A bush</strong><br>And the angel of the LORD appeared unto him in a flame of fire out of the midst of a bush: and he looked, and, behold, the bush burned with fire, and the bush was not consumed.<span class="qa-ref">Exodus 3:2</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>13.</span>What sea did God part for Moses and the Israelites?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Blue Sea</button><button type="button" class="qa-opt"><b>B</b>The Red Sea</button><button type="button" class="qa-opt"><b>C</b>The Dead Sea</button><button type="button" class="qa-opt"><b>D</b>The Black Sea</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The Red Sea</strong><br>And the LORD said unto Moses, Stretch out thine hand over the sea.<span class="qa-ref">Exodus 14:26</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The Red Sea</strong><br>And Moses stretched out his hand over the sea; and the LORD caused the sea to go back by a strong east wind all that night, and made the sea dry land, and the waters were divided.<span class="qa-ref">Exodus 14:21</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>14.</span>How many commandments did God give Moses?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>5</button><button type="button" class="qa-opt"><b>B</b>8</button><button type="button" class="qa-opt"><b>C</b>10</button><button type="button" class="qa-opt"><b>D</b>12</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 10</strong><br>And he gave unto Moses, when he had made an end of communing with him upon mount Sinai, two tables of stone.<span class="qa-ref">Exodus 31:18</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 10</strong><br>And he was there with the LORD forty days and forty nights; he did neither eat bread, nor drink water. And he wrote upon the tables the words of the covenant, the ten commandments.<span class="qa-ref">Exodus 34:28</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>15.</span>What made the walls of Jericho fall down?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Rain</button><button type="button" class="qa-opt"><b>B</b>An earthquake</button><button type="button" class="qa-opt"><b>C</b>A giant</button><button type="button" class="qa-opt"><b>D</b>Trumpets and shouting</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Trumpets and shouting</strong><br>And the walls of Jericho fell down flat.<span class="qa-ref">Joshua 6:20</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Trumpets and shouting</strong><br>So the people shouted when the priests blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city.<span class="qa-ref">Joshua 6:20</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>16.</span>What weapon did David use to defeat Goliath?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A sling and stone</button><button type="button" class="qa-opt"><b>B</b>An arrow</button><button type="button" class="qa-opt"><b>C</b>A spear</button><button type="button" class="qa-opt"><b>D</b>A sword</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) A sling and stone</strong><br>And he took his staff in his hand, and chose him five smooth stones out of the brook.<span class="qa-ref">1 Samuel 17:40</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) A sling and stone</strong><br>So David prevailed over the Philistine with a sling and with a stone, and smote the Philistine, and slew him; but there was no sword in the hand of David.<span class="qa-ref">1 Samuel 17:50</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>17.</span>Who was the strongest man in the Bible?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Samson</button><button type="button" class="qa-opt"><b>B</b>Peter</button><button type="button" class="qa-opt"><b>C</b>Goliath</button><button type="button" class="qa-opt"><b>D</b>David</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Samson</strong><br>So the LORD sent a pestilence upon Israel from the morning even to the time appointed.<span class="qa-ref">2 Samuel 24:15</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Samson</strong><br>And Samson lay till midnight, and arose at midnight, and took the doors of the gate of the city, and the two posts, and went away with them, bar and all, and put them upon his shoulders, and carried them up to the top of an hill that is before Hebron.<span class="qa-ref">Judges 16:3</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>18.</span>How did Elijah go to heaven?</div>
@@ -638,7 +666,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>19.</span>Where was Daniel thrown for praying to God?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A river</button><button type="button" class="qa-opt"><b>B</b>A pit of lions</button><button type="button" class="qa-opt"><b>C</b>A cave</button><button type="button" class="qa-opt"><b>D</b>A fire</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) A pit of lions</strong><br>Now when Daniel knew that the writing was signed, he went into his house.<span class="qa-ref">Daniel 6:10</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) A pit of lions</strong><br>Then the king commanded, and they brought Daniel, and cast him into the den of lions. Now the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee.<span class="qa-ref">Daniel 6:16</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>20.</span>Who was Jesus&#x27; mother?</div>
@@ -653,17 +681,17 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>22.</span>Who visited baby Jesus first?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Shepherds</button><button type="button" class="qa-opt"><b>B</b>Kings</button><button type="button" class="qa-opt"><b>C</b>Teachers</button><button type="button" class="qa-opt"><b>D</b>Soldiers</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Shepherds</strong><br>And there were in the same country shepherds abiding in the field.<span class="qa-ref">Luke 2:8</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Shepherds</strong><br>And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us. And they came with haste, and found Mary, and Joseph, and the babe lying in a manger.<span class="qa-ref">Luke 2:15-16</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>23.</span>Jesus healed people who were what?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Sick</button><button type="button" class="qa-opt"><b>B</b>Rich</button><button type="button" class="qa-opt"><b>C</b>Happy</button><button type="button" class="qa-opt"><b>D</b>Strong</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Sick</strong><br>And, behold, there came a leper and worshipped him.<span class="qa-ref">Matthew 8:2</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Sick</strong><br>And Jesus went about all Galilee, teaching in their synagogues, and preaching the gospel of the kingdom, and healing all manner of sickness and all manner of disease among the people.<span class="qa-ref">Matthew 4:23</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>24.</span>What miracle food did Jesus multiply?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Bread and fish</button><button type="button" class="qa-opt"><b>B</b>Apples and honey</button><button type="button" class="qa-opt"><b>C</b>Grapes and cheese</button><button type="button" class="qa-opt"><b>D</b>Meat and vegetables</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Bread and fish</strong><br>And Jesus said unto them, How many loaves have ye?<span class="qa-ref">Mark 6:38</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Bread and fish</strong><br>And when he had taken the five loaves and the two fishes, he looked up to heaven, and blessed, and brake the loaves, and gave them to his disciples to set before them; and the two fishes divided he among them all.<span class="qa-ref">Mark 6:41</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>25.</span>Did Jesus love children?</div>
@@ -673,17 +701,17 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>26.</span>How many special disciples did Jesus choose?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>7</button><button type="button" class="qa-opt"><b>B</b>10</button><button type="button" class="qa-opt"><b>C</b>12</button><button type="button" class="qa-opt"><b>D</b>20</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 12</strong><br>And he saith unto them, Follow me, and I will make you fishers of men.<span class="qa-ref">Matthew 4:19</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 12</strong><br>And when it was day, he called unto him his disciples: and of them he chose twelve, whom also he named apostles;<span class="qa-ref">Luke 6:13</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>27.</span>What should children do to talk to God?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Sing</button><button type="button" class="qa-opt"><b>B</b>Shout</button><button type="button" class="qa-opt"><b>C</b>Pray</button><button type="button" class="qa-opt"><b>D</b>Dance</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Pray</strong><br>And when they had prayed, the place was shaken where they were assembled together.<span class="qa-ref">Acts 4:31</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Pray</strong><br>After this manner therefore pray ye: Our Father which art in heaven, Hallowed be thy name.<span class="qa-ref">Matthew 6:9</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>28.</span>Who died on the cross to save us?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peter</button><button type="button" class="qa-opt"><b>B</b>Jesus</button><button type="button" class="qa-opt"><b>C</b>David</button><button type="button" class="qa-opt"><b>D</b>Moses</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Jesus</strong><br>Jesus saith unto him, I am the way, the truth, and the life.<span class="qa-ref">John 14:6</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Jesus</strong><br>But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.<span class="qa-ref">Romans 5:8</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>29.</span>After Jesus rose from the dead, where did he go?</div>

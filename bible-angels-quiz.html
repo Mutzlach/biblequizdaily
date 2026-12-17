@@ -248,6 +248,22 @@
 footer li{margin-bottom:6px!important}
 @media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
 </style>
+<style id="mobile-fix">
+/* phone-width fixes for banners that used fixed desktop widths */
+@media (max-width:640px){
+ div[style*="grid-template-columns: 400px 1fr"]{grid-template-columns:1fr !important}
+ div[style*="grid-template-columns: 400px 1fr"]>div{min-width:0 !important}
+ div[style*="display: flex; gap: 12px; margin-top: 12px;"]{flex-wrap:wrap !important}
+ #esv-strip{flex-direction:column !important;flex-wrap:nowrap !important}
+ #esv-strip>div{width:100% !important;min-width:0 !important;flex:none !important}
+ #esv-strip img#esv-main-img{width:100% !important;height:180px !important;min-height:0 !important;object-fit:cover}
+ #esv-strip>div:last-child{padding:16px 18px !important}
+ #esv-strip>div:last-child{flex-direction:column !important;align-items:stretch !important;gap:12px !important}
+ #esv-strip>div:last-child>div{min-width:0 !important;width:100% !important;flex:none !important}
+ #esv-strip>div:last-child>div:last-child a{display:block !important;text-align:center}
+ div[style*="border-radius:18px"][style*="overflow:hidden"][style*="display:flex"]{flex-wrap:wrap !important}
+}
+</style>
 </head>
 <body>
         <header>
@@ -510,7 +526,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>4.</span>What winged creatures did God place east of the Garden of Eden to guard the tree of life?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Archangels</button><button type="button" class="qa-opt"><b>B</b>Seraphim</button><button type="button" class="qa-opt"><b>C</b>Thrones</button><button type="button" class="qa-opt"><b>D</b>Cherubim</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Cherubim</strong><br>And the LORD God said, Behold, the man is become as one of us.<span class="qa-ref">Genesis 3:24</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Cherubim</strong><br>So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life.<span class="qa-ref">Genesis 3:24</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>5.</span>What happened to Peter&#x27;s chains when the angel appeared to him in prison?</div>
@@ -525,7 +541,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>7.</span>What did the angel do to Jacob during their all-night wrestling match?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He touched the hollow of Jacob&#x27;s thigh and put it out of joint</button><button type="button" class="qa-opt"><b>B</b>He blessed Jacob without touching him</button><button type="button" class="qa-opt"><b>C</b>He departed when day broke without blessing him</button><button type="button" class="qa-opt"><b>D</b>He revealed his true name to Jacob</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) He touched the hollow of Jacob&#x27;s thigh and put it out of joint</strong><br>And Jacob was left alone; and there wrestled a man with him until the breaking of the day.<span class="qa-ref">Genesis 32:24</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) He touched the hollow of Jacob&#x27;s thigh and put it out of joint</strong><br>And when he saw that he prevailed not against him, he touched the hollow of his thigh; and the hollow of Jacob’s thigh was out of joint, as he wrestled with him.<span class="qa-ref">Genesis 32:25</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>8.</span>According to Hebrews 13:2, what have some people done without knowing it?</div>
@@ -540,7 +556,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>10.</span>Which psalm says God shall give His angels charge over you to keep you in all your ways?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Psalm 103</button><button type="button" class="qa-opt"><b>B</b>Psalm 91</button><button type="button" class="qa-opt"><b>C</b>Psalm 46</button><button type="button" class="qa-opt"><b>D</b>Psalm 23</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Psalm 91</strong><br>He shall give his angels charge over thee, to keep thee in all thy ways.<span class="qa-ref">Psalm 91:11</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Psalm 91</strong><br>For he shall give his angels charge over thee, to keep thee in all thy ways.<span class="qa-ref">Psalm 91:11</span></div>
               </div>
             <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
               <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
@@ -554,7 +570,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>11.</span>To which woman did the angel of the Lord say I will multiply thy seed exceedingly?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Rebekah</button><button type="button" class="qa-opt"><b>B</b>Sarah</button><button type="button" class="qa-opt"><b>C</b>Rachel</button><button type="button" class="qa-opt"><b>D</b>Hagar</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Hagar</strong><br>And the angel of the LORD found her by a fountain of water in the wilderness.<span class="qa-ref">Genesis 16:7</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Hagar</strong><br>And the angel of the LORD said unto her, I will multiply thy seed exceedingly, that it shall not be numbered for multitude.<span class="qa-ref">Genesis 16:10</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>12.</span>Who does Michael fight against in the war in heaven described in Revelation 12?</div>
@@ -584,7 +600,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>17.</span>What does Psalm 103:20 say the angels do?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>They sing before the throne day and night without ceasing</button><button type="button" class="qa-opt"><b>B</b>They guard the gates of heaven day and night</button><button type="button" class="qa-opt"><b>C</b>They number ten thousand times ten thousand</button><button type="button" class="qa-opt"><b>D</b>They excel in strength and do His commandments, hearkening to the voice of His word</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) They excel in strength and do His commandments, hearkening to the voice of His word</strong><br>Bless the LORD, ye his angels, that excel in strength, that do his commandments.<span class="qa-ref">Psalm 103:20</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) They excel in strength and do His commandments, hearkening to the voice of His word</strong><br>Bless the LORD, ye his angels, that excel in strength, that do his commandments, hearkening unto the voice of his word.<span class="qa-ref">Psalm 103:20</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>18.</span>What did Jacob see ascending and descending the ladder in his dream at Bethel?</div>
@@ -604,7 +620,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>21.</span>How many visitors came to Abraham at Mamre before the destruction of Sodom?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Three</button><button type="button" class="qa-opt"><b>B</b>One</button><button type="button" class="qa-opt"><b>C</b>Two</button><button type="button" class="qa-opt"><b>D</b>Four</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Three</strong><br>And the LORD said, Shall I hide from Abraham that thing which I do?<span class="qa-ref">Genesis 18:17</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Three</strong><br>And he lift up his eyes and looked, and, lo, three men stood by him: and when he saw them, he ran to meet them from the tent door, and bowed himself toward the ground,<span class="qa-ref">Genesis 18:2</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>22.</span>How many legions of angels did Jesus say the Father could send to deliver Him?</div>
@@ -614,7 +630,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>23.</span>What had the angel done to the stone in front of Jesus&#x27;s tomb when the women arrived?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Carried it away entirely</button><button type="button" class="qa-opt"><b>B</b>Broken it into pieces</button><button type="button" class="qa-opt"><b>C</b>Rolled it away and sat upon it</button><button type="button" class="qa-opt"><b>D</b>Pushed it to the side of the entrance</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Rolled it away and sat upon it</strong><br>And the angel answered and said unto the women, Fear not ye: for I know that ye seek Jesus.<span class="qa-ref">Matthew 28:5</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Rolled it away and sat upon it</strong><br>And, behold, there was a great earthquake: for the angel of the Lord descended from heaven, and came and rolled back the stone from the door, and sat upon it.<span class="qa-ref">Matthew 28:2</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>24.</span>According to Matthew 18:10, what do the angels of little children always behold?</div>
@@ -624,7 +640,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>25.</span>In the book of Revelation, what are the four living creatures around the throne doing day and night without rest?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Saying Holy, holy, holy, Lord God Almighty</button><button type="button" class="qa-opt"><b>B</b>Declaring the judgments of God</button><button type="button" class="qa-opt"><b>C</b>Sounding their trumpets</button><button type="button" class="qa-opt"><b>D</b>Casting their crowns before the throne</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Saying Holy, holy, holy, Lord God Almighty</strong><br>And the LORD said unto Moses, Yet will I bring one plague more upon Pharaoh.<span class="qa-ref">Exodus 11:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Saying Holy, holy, holy, Lord God Almighty</strong><br>And the four beasts had each of them six wings about him; and they were full of eyes within: and they rest not day and night, saying, Holy, holy, holy, LORD God Almighty, which was, and is, and is to come.<span class="qa-ref">Revelation 4:8</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>26.</span>In Revelation chapters 2 and 3, to how many churches did Jesus send messages through angels?</div>
@@ -644,12 +660,12 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>29.</span>What did the angel tell John when John fell down to worship him in Revelation 22?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Rise up and worship only God most high</button><button type="button" class="qa-opt"><b>B</b>See thou do it not: for I am thy fellowservant; worship God</button><button type="button" class="qa-opt"><b>C</b>I am the Alpha and Omega, worship me not</button><button type="button" class="qa-opt"><b>D</b>Stand up for the Lord thy God is coming quickly</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) See thou do it not: for I am thy fellowservant; worship God</strong><br>And I John saw these things, and heard them. And when I had heard and seen, I fell down to worship before the feet of the angel.<span class="qa-ref">Revelation 22:8</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) See thou do it not: for I am thy fellowservant; worship God</strong><br>Then saith he unto me, See thou do it not: for I am thy fellowservant, and of thy brethren the prophets, and of them which keep the sayings of this book: worship God.<span class="qa-ref">Revelation 22:9</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>30.</span>In Isaiah 6, what did the seraph use to purge Isaiah&#x27;s lips before he received his calling?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The breath of God breathed upon him</button><button type="button" class="qa-opt"><b>B</b>Holy water from the altar</button><button type="button" class="qa-opt"><b>C</b>The word of the Lord spoken directly to his mouth</button><button type="button" class="qa-opt"><b>D</b>A live coal taken from off the altar with tongs</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A live coal taken from off the altar with tongs</strong><br>Also I heard the voice of the Lord, saying, Whom shall I send, and who will go for us?<span class="qa-ref">Isaiah 6:8</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A live coal taken from off the altar with tongs</strong><br>Then flew one of the seraphims unto me, having a live coal in his hand, which he had taken with the tongs from off the altar:<span class="qa-ref">Isaiah 6:6</span></div>
               </div>
             </div>
             <!-- RESULTS (shown after the last answer) -->

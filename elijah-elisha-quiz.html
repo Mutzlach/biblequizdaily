@@ -252,6 +252,22 @@
 footer li{margin-bottom:6px!important}
 @media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
 </style>
+<style id="mobile-fix">
+/* phone-width fixes for banners that used fixed desktop widths */
+@media (max-width:640px){
+ div[style*="grid-template-columns: 400px 1fr"]{grid-template-columns:1fr !important}
+ div[style*="grid-template-columns: 400px 1fr"]>div{min-width:0 !important}
+ div[style*="display: flex; gap: 12px; margin-top: 12px;"]{flex-wrap:wrap !important}
+ #esv-strip{flex-direction:column !important;flex-wrap:nowrap !important}
+ #esv-strip>div{width:100% !important;min-width:0 !important;flex:none !important}
+ #esv-strip img#esv-main-img{width:100% !important;height:180px !important;min-height:0 !important;object-fit:cover}
+ #esv-strip>div:last-child{padding:16px 18px !important}
+ #esv-strip>div:last-child{flex-direction:column !important;align-items:stretch !important;gap:12px !important}
+ #esv-strip>div:last-child>div{min-width:0 !important;width:100% !important;flex:none !important}
+ #esv-strip>div:last-child>div:last-child a{display:block !important;text-align:center}
+ div[style*="border-radius:18px"][style*="overflow:hidden"][style*="display:flex"]{flex-wrap:wrap !important}
+}
+</style>
 </head>
 <body>
         <header>
@@ -618,7 +634,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>23.</span>What did Elisha throw into the pot of poisonous stew to make it safe for the sons of the prophets to eat?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Salt as he had used on the waters of Jericho</button><button type="button" class="qa-opt"><b>B</b>Oil from a cruse</button><button type="button" class="qa-opt"><b>C</b>Meal — flour — from a new cruse</button><button type="button" class="qa-opt"><b>D</b>Fresh clean water from the spring</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Meal — flour — from a new cruse</strong><br>And there was a great famine in Samaria: and, behold, they besieged it.<span class="qa-ref">2 Kings 6:25</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Meal — flour — from a new cruse</strong><br>But he said, Then bring meal. And he cast it into the pot; and he said, Pour out for the people, that they may eat. And there was no harm in the pot.<span class="qa-ref">2 Kings 4:41</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>24.</span>What remarkable miracle occurred when a dead man&#x27;s body touched the bones of Elisha in his sepulchre?</div>
@@ -643,7 +659,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>28.</span>What was the name of the wicked queen who threatened to kill Elijah within one day after the victory on Mount Carmel?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Athaliah queen of Judah</button><button type="button" class="qa-opt"><b>B</b>Jezebel wife of Ahab</button><button type="button" class="qa-opt"><b>C</b>Herodias wife of Herod</button><button type="button" class="qa-opt"><b>D</b>Zipporah wife of Moses</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Jezebel wife of Ahab</strong><br>And there came a messenger, and told him, saying, Behold, the messengers came to me from beyond the river.<span class="qa-ref">1 Kings 19:2</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Jezebel wife of Ahab</strong><br>Then Jezebel sent a messenger unto Elijah, saying, So let the gods do to me, and more also, if I make not thy life as the life of one of them by to morrow about this time.<span class="qa-ref">1 Kings 19:2</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>29.</span>In which New Testament passage does Elijah appear alongside Moses speaking with Jesus?</div>

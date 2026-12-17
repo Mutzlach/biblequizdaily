@@ -302,6 +302,22 @@
 footer li{margin-bottom:6px!important}
 @media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
 </style>
+<style id="mobile-fix">
+/* phone-width fixes for banners that used fixed desktop widths */
+@media (max-width:640px){
+ div[style*="grid-template-columns: 400px 1fr"]{grid-template-columns:1fr !important}
+ div[style*="grid-template-columns: 400px 1fr"]>div{min-width:0 !important}
+ div[style*="display: flex; gap: 12px; margin-top: 12px;"]{flex-wrap:wrap !important}
+ #esv-strip{flex-direction:column !important;flex-wrap:nowrap !important}
+ #esv-strip>div{width:100% !important;min-width:0 !important;flex:none !important}
+ #esv-strip img#esv-main-img{width:100% !important;height:180px !important;min-height:0 !important;object-fit:cover}
+ #esv-strip>div:last-child{padding:16px 18px !important}
+ #esv-strip>div:last-child{flex-direction:column !important;align-items:stretch !important;gap:12px !important}
+ #esv-strip>div:last-child>div{min-width:0 !important;width:100% !important;flex:none !important}
+ #esv-strip>div:last-child>div:last-child a{display:block !important;text-align:center}
+ div[style*="border-radius:18px"][style*="overflow:hidden"][style*="display:flex"]{flex-wrap:wrap !important}
+}
+</style>
 </head>
 <body>
     <header>
@@ -414,6 +430,18 @@ footer li{margin-bottom:6px!important}
 </style>
 
 
+<style id="awin-css">.aw-ring{max-width:760px;margin:0 auto 22px;padding:0 16px;text-align:center}.aw-ring .aw-note{display:inline-block;background:rgba(255,255,255,.96);color:#2d2040;font-size:13px;font-weight:700;line-height:1.3;padding:5px 14px;border-radius:20px;margin:0 0 10px}.aw-ring img{max-width:100%;max-height:260px;width:auto;height:auto}</style>
+<div class="aw-ring" id="aw-ring">
+<p class="aw-note">Sponsored &middot; We may earn a commission if you buy through this link.</p>
+<!-- START ADVERTISER: Elah Ring from awin.com -->
+
+<a rel="sponsored" href="https://www.awin1.com/cread.php?s=5046653&v=131671&q=622401&r=2766858">
+    <img src="https://www.awin1.com/cshow.php?s=5046653&v=131671&q=622401&r=2766858" border="0">
+</a>
+
+<!-- END ADVERTISER: Elah Ring from awin.com -->
+</div>
+
 <div class="container">
         <div class="intro-card">
             <h1>📚 Books of the Bible Quiz: Can You Name All 66 Books?</h1>
@@ -469,7 +497,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>3.</span>Which book contains 150 chapters of songs and prayers?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Proverbs</button><button type="button" class="qa-opt"><b>B</b>Psalms</button><button type="button" class="qa-opt"><b>C</b>Song of Solomon</button><button type="button" class="qa-opt"><b>D</b>Lamentations</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Psalms</strong><br>The LORD is my shepherd; I shall not want.<span class="qa-ref">Psalm 23:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Psalms</strong><br>Praise ye the LORD. Praise God in his sanctuary: praise him in the firmament of his power.<span class="qa-ref">Psalm 150:1</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>4.</span>How many Gospel books are in the New Testament?</div>
@@ -479,7 +507,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>5.</span>Which Gospel is known for emphasizing Jesus&#x27;s deity and divine nature?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Matthew</button><button type="button" class="qa-opt"><b>B</b>Mark</button><button type="button" class="qa-opt"><b>C</b>Luke</button><button type="button" class="qa-opt"><b>D</b>John</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) John</strong><br>For God so loved the world, that he gave his only begotten Son.<span class="qa-ref">John 3:16</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) John</strong><br>But these are written, that ye might believe that Jesus is the Christ, the Son of God; and that believing ye might have life through his name.<span class="qa-ref">John 20:31</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>6.</span>Which book contains the most systematic explanation of Christian doctrine?</div>
@@ -489,7 +517,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>7.</span>Which book tells the story of Israel&#x27;s deliverance from Egypt?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Genesis</button><button type="button" class="qa-opt"><b>B</b>Exodus</button><button type="button" class="qa-opt"><b>C</b>Numbers</button><button type="button" class="qa-opt"><b>D</b>Deuteronomy</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Exodus</strong><br>And Moses went up unto God, and the LORD called unto him out of the mountain.<span class="qa-ref">Exodus 19:3</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Exodus</strong><br>I am the LORD thy God, which have brought thee out of the land of Egypt, out of the house of bondage.<span class="qa-ref">Exodus 20:2</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>8.</span>Which book is known for its wisdom sayings and practical advice?</div>
@@ -523,22 +551,22 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>12.</span>Which book begins with &#x27;Vanity of vanities, all is vanity&#x27;?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Job</button><button type="button" class="qa-opt"><b>B</b>Ecclesiastes</button><button type="button" class="qa-opt"><b>C</b>Proverbs</button><button type="button" class="qa-opt"><b>D</b>Song of Solomon</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Ecclesiastes</strong><br>The words of the Preacher, the son of David, king in Jerusalem.<span class="qa-ref">Ecclesiastes 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Ecclesiastes</strong><br>Vanity of vanities, saith the Preacher, vanity of vanities; all is vanity.<span class="qa-ref">Ecclesiastes 1:2</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>13.</span>What are the first five books of the Bible called?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Gospels</button><button type="button" class="qa-opt"><b>B</b>The Pentateuch</button><button type="button" class="qa-opt"><b>C</b>The Prophets</button><button type="button" class="qa-opt"><b>D</b>The Epistles</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The Pentateuch</strong><br>And the LORD called unto Moses, and spake unto him out of the tabernacle of the congregation.<span class="qa-ref">Leviticus 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The Pentateuch</strong><br>And he said unto them, These are the words which I spake unto you, while I was yet with you, that all things must be fulfilled, which were written in the law of Moses, and in the prophets, and in the psalms, concerning me.<span class="qa-ref">Luke 24:44</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>14.</span>Which book comes after Joshua in the Old Testament?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ruth</button><button type="button" class="qa-opt"><b>B</b>Judges</button><button type="button" class="qa-opt"><b>C</b>1 Samuel</button><button type="button" class="qa-opt"><b>D</b>2 Samuel</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Judges</strong><br>In those days there was no king in Israel: every man did that which was right in his own eyes.<span class="qa-ref">Judges 21:25</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Judges</strong><br>Now after the death of Joshua it came to pass, that the children of Israel asked the LORD, saying, Who shall go up for us against the Canaanites first, to fight against them?<span class="qa-ref">Judges 1:1</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>15.</span>How many books did the Apostle Paul write?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>9</button><button type="button" class="qa-opt"><b>B</b>11</button><button type="button" class="qa-opt"><b>C</b>13</button><button type="button" class="qa-opt"><b>D</b>15</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 13</strong><br>The word of the LORD that came to Joel the son of Pethuel.<span class="qa-ref">Joel 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 13</strong><br>Paul, a servant of Jesus Christ, called to be an apostle, separated unto the gospel of God,<span class="qa-ref">Romans 1:1</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>16.</span>Which book comes immediately after Genesis?</div>
@@ -548,7 +576,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>17.</span>Which two books are named after the prophet Samuel?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>1 &amp; 2 Samuel</button><button type="button" class="qa-opt"><b>B</b>1 &amp; 2 Kings</button><button type="button" class="qa-opt"><b>C</b>1 &amp; 2 Chronicles</button><button type="button" class="qa-opt"><b>D</b>Samuel &amp; Saul</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) 1 &amp; 2 Samuel</strong><br>Then Samuel took a vial of oil, and poured it upon his head.<span class="qa-ref">1 Samuel 10:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) 1 &amp; 2 Samuel</strong><br>Wherefore it came to pass, when the time was come about after Hannah had conceived, that she bare a son, and called his name Samuel, saying, Because I have asked him of the LORD.<span class="qa-ref">1 Samuel 1:20</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>18.</span>What is the last book of the Old Testament?</div>
@@ -578,7 +606,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>23.</span>Which short book tells the story of a Moabite woman who became King David&#x27;s great-grandmother?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Esther</button><button type="button" class="qa-opt"><b>B</b>Ruth</button><button type="button" class="qa-opt"><b>C</b>Judges</button><button type="button" class="qa-opt"><b>D</b>1 Samuel</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Ruth</strong><br>And Naomi said unto her two daughters in law, Go, return each to her mother&#x27;s house.<span class="qa-ref">Ruth 1:8</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Ruth</strong><br>And the women her neighbours gave it a name, saying, There is a son born to Naomi; and they called his name Obed: he is the father of Jesse, the father of David.<span class="qa-ref">Ruth 4:17</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>24.</span>How many Major Prophets are in the Old Testament?</div>
@@ -588,7 +616,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>25.</span>Which prophet is known as the &#x27;weeping prophet&#x27;?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Isaiah</button><button type="button" class="qa-opt"><b>B</b>Jeremiah</button><button type="button" class="qa-opt"><b>C</b>Ezekiel</button><button type="button" class="qa-opt"><b>D</b>Daniel</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Jeremiah</strong><br>The words of Jeremiah the son of Hilkiah, of the priests that were in Anathoth.<span class="qa-ref">Jeremiah 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Jeremiah</strong><br>Oh that my head were waters, and mine eyes a fountain of tears, that I might weep day and night for the slain of the daughter of my people!<span class="qa-ref">Jeremiah 9:1</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>26.</span>Which book is Jeremiah&#x27;s poetic lament over Jerusalem&#x27;s destruction?</div>
@@ -632,7 +660,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>32.</span>Which book contains Paul&#x27;s famous passage &#x27;I can do all things through Christ&#x27;?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ephesians</button><button type="button" class="qa-opt"><b>B</b>Philippians</button><button type="button" class="qa-opt"><b>C</b>Colossians</button><button type="button" class="qa-opt"><b>D</b>1 Thessalonians</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Philippians</strong><br>Paul and Timotheus, the servants of Jesus Christ, to all the saints in Christ Jesus which are at Philippi.<span class="qa-ref">Philippians 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Philippians</strong><br>I can do all things through Christ which strengtheneth me.<span class="qa-ref">Philippians 4:13</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>33.</span>Which three books are known as the &#x27;Pastoral Epistles&#x27;?</div>
@@ -642,7 +670,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>34.</span>Which book emphasizes that &#x27;faith without works is dead&#x27;?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>James</button><button type="button" class="qa-opt"><b>B</b>Hebrews</button><button type="button" class="qa-opt"><b>C</b>Romans</button><button type="button" class="qa-opt"><b>D</b>Galatians</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) James</strong><br>James, a servant of God and of the Lord Jesus Christ, to the twelve tribes which are scattered abroad.<span class="qa-ref">James 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) James</strong><br>For as the body without the spirit is dead, so faith without works is dead also.<span class="qa-ref">James 2:26</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>35.</span>How many epistles did Peter write?</div>
@@ -659,15 +687,15 @@ footer li{margin-bottom:6px!important}
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Obadiah</button><button type="button" class="qa-opt"><b>B</b>Jonah</button><button type="button" class="qa-opt"><b>C</b>Haggai</button><button type="button" class="qa-opt"><b>D</b>Malachi</button></div>
                 <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Obadiah</strong><br>The vision of Obadiah. Thus saith the Lord GOD concerning Edom.<span class="qa-ref">Obadiah 1:1</span></div>
               </div>
-              <div class="qa-item" data-correct="2">
+              <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>38.</span>Which is the second-shortest book in the New Testament?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>2 John</button><button type="button" class="qa-opt"><b>B</b>3 John</button><button type="button" class="qa-opt"><b>C</b>Jude</button><button type="button" class="qa-opt"><b>D</b>Philemon</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Jude</strong><br>Jude, the servant of Jesus Christ, and brother of James, to them that are sanctified by God the Father.<span class="qa-ref">Jude 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 3 John</strong><br>The elder unto the wellbeloved Gaius, whom I love in the truth.<span class="qa-ref">3 John 1:1</span></div>
               </div>
-              <div class="qa-item" data-correct="1">
+              <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>39.</span>Which is the shortest book in the New Testament (only 13 verses)?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>2 John</button><button type="button" class="qa-opt"><b>B</b>3 John</button><button type="button" class="qa-opt"><b>C</b>Philemon</button><button type="button" class="qa-opt"><b>D</b>Jude</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 3 John</strong><br>The elder unto the wellbeloved Gaius, whom I love in the truth.<span class="qa-ref">3 John 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) 2 John</strong><br>The elder unto the elect lady and her children, whom I love in the truth; and not I only, but also all they that have known the truth;<span class="qa-ref">2 John 1:1</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>40.</span>Which book comes immediately before Haggai?</div>
@@ -682,7 +710,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>42.</span>Which prophet had visions of flying scrolls, lampstands, and olive trees?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Ezekiel</button><button type="button" class="qa-opt"><b>B</b>Daniel</button><button type="button" class="qa-opt"><b>C</b>Zechariah</button><button type="button" class="qa-opt"><b>D</b>Haggai</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Zechariah</strong><br>In the eighth month, in the second year of Darius, came the word of the LORD unto Zechariah.<span class="qa-ref">Zechariah 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Zechariah</strong><br>Then I turned, and lifted up mine eyes, and looked, and behold a flying roll.<span class="qa-ref">Zechariah 5:1</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>43.</span>Which Minor Prophet was swallowed by a great fish?</div>
@@ -692,17 +720,17 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>44.</span>Which prophet was a shepherd before God called him to prophesy?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Amos</button><button type="button" class="qa-opt"><b>B</b>Hosea</button><button type="button" class="qa-opt"><b>C</b>Micah</button><button type="button" class="qa-opt"><b>D</b>Joel</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Amos</strong><br>The words of Amos, who was among the herdmen of Tekoa.<span class="qa-ref">Amos 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Amos</strong><br>Then answered Amos, and said to Amaziah, I was no prophet, neither was I a prophet’s son; but I was an herdman, and a gatherer of sycomore fruit:<span class="qa-ref">Amos 7:14</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>45.</span>Which book has an unknown author but emphasizes Jesus as High Priest?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>James</button><button type="button" class="qa-opt"><b>B</b>Hebrews</button><button type="button" class="qa-opt"><b>C</b>1 Peter</button><button type="button" class="qa-opt"><b>D</b>Jude</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Hebrews</strong><br>God, who at sundry times and in divers manners spake in time past unto the fathers by the prophets.<span class="qa-ref">Hebrews 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Hebrews</strong><br>Seeing then that we have a great high priest, that is passed into the heavens, Jesus the Son of God, let us hold fast our profession.<span class="qa-ref">Hebrews 4:14</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>46.</span>Which book warns about false teachers and the Day of the Lord?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>1 Peter</button><button type="button" class="qa-opt"><b>B</b>2 Peter</button><button type="button" class="qa-opt"><b>C</b>Jude</button><button type="button" class="qa-opt"><b>D</b>1 John</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 2 Peter</strong><br>Simon Peter, a servant and an apostle of Jesus Christ, to them that have obtained like precious faith.<span class="qa-ref">2 Peter 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) 2 Peter</strong><br>But the day of the Lord will come as a thief in the night; in the which the heavens shall pass away with a great noise, and the elements shall melt with fervent heat, the earth also and the works that are therein shall be burned up.<span class="qa-ref">2 Peter 3:10</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>47.</span>How many epistles did the Apostle John write?</div>
@@ -722,7 +750,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>50.</span>Which epistle strongly defends salvation by grace through faith, not works?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Romans</button><button type="button" class="qa-opt"><b>B</b>Galatians</button><button type="button" class="qa-opt"><b>C</b>Ephesians</button><button type="button" class="qa-opt"><b>D</b>Philippians</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Galatians</strong><br>Paul, an apostle, (not of men, neither by man, but by Jesus Christ, and God the Father).<span class="qa-ref">Galatians 1:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Galatians</strong><br>Knowing that a man is not justified by the works of the law, but by the faith of Jesus Christ, even we have believed in Jesus Christ, that we might be justified by the faith of Christ, and not by the works of the law: for by the works of the law shall no flesh be justified.<span class="qa-ref">Galatians 2:16</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>51.</span>Which three epistles are called the &#x27;Prison Epistles&#x27;?</div>
@@ -742,7 +770,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>54.</span>Which Gospel was written last and emphasizes Jesus as the Word made flesh?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Matthew</button><button type="button" class="qa-opt"><b>B</b>Mark</button><button type="button" class="qa-opt"><b>C</b>Luke</button><button type="button" class="qa-opt"><b>D</b>John</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) John</strong><br>Now there was a man of the Pharisees, named Nicodemus, a ruler of the Jews.<span class="qa-ref">John 3:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) John</strong><br>And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.<span class="qa-ref">John 1:14</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>55.</span>Which Gospel writer also wrote the book of Acts?</div>

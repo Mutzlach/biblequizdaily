@@ -436,6 +436,22 @@
 footer li{margin-bottom:6px!important}
 @media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
 </style>
+<style id="mobile-fix">
+/* phone-width fixes for banners that used fixed desktop widths */
+@media (max-width:640px){
+ div[style*="grid-template-columns: 400px 1fr"]{grid-template-columns:1fr !important}
+ div[style*="grid-template-columns: 400px 1fr"]>div{min-width:0 !important}
+ div[style*="display: flex; gap: 12px; margin-top: 12px;"]{flex-wrap:wrap !important}
+ #esv-strip{flex-direction:column !important;flex-wrap:nowrap !important}
+ #esv-strip>div{width:100% !important;min-width:0 !important;flex:none !important}
+ #esv-strip img#esv-main-img{width:100% !important;height:180px !important;min-height:0 !important;object-fit:cover}
+ #esv-strip>div:last-child{padding:16px 18px !important}
+ #esv-strip>div:last-child{flex-direction:column !important;align-items:stretch !important;gap:12px !important}
+ #esv-strip>div:last-child>div{min-width:0 !important;width:100% !important;flex:none !important}
+ #esv-strip>div:last-child>div:last-child a{display:block !important;text-align:center}
+ div[style*="border-radius:18px"][style*="overflow:hidden"][style*="display:flex"]{flex-wrap:wrap !important}
+}
+</style>
 </head>
 <body>
     <header>
@@ -699,12 +715,12 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>1.</span>From which city did God call Abram to leave?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Haran</button><button type="button" class="qa-opt"><b>B</b>Damascus</button><button type="button" class="qa-opt"><b>C</b>Nineveh</button><button type="button" class="qa-opt"><b>D</b>Ur of the Chaldees</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Ur of the Chaldees</strong><br>Now the LORD had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father&#x27;s house, unto a land that I will shew thee.<span class="qa-ref">Genesis 12:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Ur of the Chaldees</strong><br>And he said unto him, I am the LORD that brought thee out of Ur of the Chaldees, to give thee this land to inherit it.<span class="qa-ref">Genesis 15:7</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>2.</span>How old was Abram when he departed from Haran to go to Canaan?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>55 years old</button><button type="button" class="qa-opt"><b>B</b>65 years old</button><button type="button" class="qa-opt"><b>C</b>75 years old</button><button type="button" class="qa-opt"><b>D</b>85 years old</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 75 years old</strong><br>And I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing.<span class="qa-ref">Genesis 12:2</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 75 years old</strong><br>So Abram departed, as the LORD had spoken unto him; and Lot went with him: and Abram was seventy and five years old when he departed out of Haran.<span class="qa-ref">Genesis 12:4</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>3.</span>What does the name Abraham mean?</div>
@@ -714,37 +730,37 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>4.</span>When Abram and Lot separated because the land could not support both their flocks, who chose first which land to take?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>God assigned each man his portion</button><button type="button" class="qa-opt"><b>B</b>Abram chose first</button><button type="button" class="qa-opt"><b>C</b>Lot chose first</button><button type="button" class="qa-opt"><b>D</b>They cast lots</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Lot chose first</strong><br>And Abram said unto Lot, Let there be no strife, I pray thee, between me and thee...for we be brethren.<span class="qa-ref">Genesis 13:8</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Lot chose first</strong><br>Then Lot chose him all the plain of Jordan; and Lot journeyed east: and they separated themselves the one from the other.<span class="qa-ref">Genesis 13:11</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>5.</span>What did God promise Abraham when He showed him the stars of the sky?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>That he would have great wealth</button><button type="button" class="qa-opt"><b>B</b>That all nations would fear him</button><button type="button" class="qa-opt"><b>C</b>That he would live to see his grandchildren</button><button type="button" class="qa-opt"><b>D</b>That his descendants would be as numerous as the stars</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) That his descendants would be as numerous as the stars</strong><br>And he believed in the LORD; and he counted it to him for righteousness.<span class="qa-ref">Genesis 15:6</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) That his descendants would be as numerous as the stars</strong><br>And he brought him forth abroad, and said, Look now toward heaven, and tell the stars, if thou be able to number them: and he said unto him, So shall thy seed be.<span class="qa-ref">Genesis 15:5</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>6.</span>What was the name of Hagar&#x27;s son, who was Abram&#x27;s firstborn?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Keturah</button><button type="button" class="qa-opt"><b>B</b>Ishmael</button><button type="button" class="qa-opt"><b>C</b>Midian</button><button type="button" class="qa-opt"><b>D</b>Isaac</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Ishmael</strong><br>And Sarai said unto Abram, Behold now, the LORD hath restrained me from bearing: I pray thee, go in unto my maid.<span class="qa-ref">Genesis 16:2</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Ishmael</strong><br>And Hagar bare Abram a son: and Abram called his son’s name, which Hagar bare, Ishmael.<span class="qa-ref">Genesis 16:15</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>7.</span>How old was Abraham when he was circumcised as the sign of the covenant?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>75 years old</button><button type="button" class="qa-opt"><b>B</b>85 years old</button><button type="button" class="qa-opt"><b>C</b>99 years old</button><button type="button" class="qa-opt"><b>D</b>100 years old</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 99 years old</strong><br>This is my covenant, which ye shall keep, between me and you and thy seed after thee; Every man child among you shall be circumcised.<span class="qa-ref">Genesis 17:10</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 99 years old</strong><br>And Abraham was ninety years old and nine, when he was circumcised in the flesh of his foreskin.<span class="qa-ref">Genesis 17:24</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>8.</span>What was Sarah&#x27;s reaction when she heard she would bear a son at ninety years old?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>She fell on her face in worship</button><button type="button" class="qa-opt"><b>B</b>She fainted in disbelief</button><button type="button" class="qa-opt"><b>C</b>She laughed within herself</button><button type="button" class="qa-opt"><b>D</b>She wept with joy</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) She laughed within herself</strong><br>And God said, Sarah thy wife shall bear thee a son indeed; and thou shalt call his name Isaac.<span class="qa-ref">Genesis 17:19</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) She laughed within herself</strong><br>Therefore Sarah laughed within herself, saying, After I am waxed old shall I have pleasure, my lord being old also?<span class="qa-ref">Genesis 18:12</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>9.</span>How many visitors appeared to Abraham at the oaks of Mamre?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A great multitude</button><button type="button" class="qa-opt"><b>B</b>Three men</button><button type="button" class="qa-opt"><b>C</b>One angel</button><button type="button" class="qa-opt"><b>D</b>Two angels</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Three men</strong><br>And the LORD appeared unto him in the plains of Mamre: and he sat in the tent door in the heat of the day.<span class="qa-ref">Genesis 18:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Three men</strong><br>And he lift up his eyes and looked, and, lo, three men stood by him: and when he saw them, he ran to meet them from the tent door, and bowed himself toward the ground,<span class="qa-ref">Genesis 18:2</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>10.</span>What was Abraham&#x27;s final negotiated number when interceding for Sodom?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>50 righteous people</button><button type="button" class="qa-opt"><b>B</b>45 righteous people</button><button type="button" class="qa-opt"><b>C</b>20 righteous people</button><button type="button" class="qa-opt"><b>D</b>10 righteous people</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) 10 righteous people</strong><br>And Abraham drew near, and said, Wilt thou also destroy the righteous with the wicked?<span class="qa-ref">Genesis 18:23</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) 10 righteous people</strong><br>And he said, Oh let not the LORD be angry, and I will speak yet but this once: Peradventure ten shall be found there. And he said, I will not destroy it for ten’s sake.<span class="qa-ref">Genesis 18:32</span></div>
               </div>
             <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
               <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
@@ -758,7 +774,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>11.</span>Where did God command Abraham to offer Isaac as a burnt offering?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Mount Carmel</button><button type="button" class="qa-opt"><b>B</b>Mount Sinai</button><button type="button" class="qa-opt"><b>C</b>Mount Hermon</button><button type="button" class="qa-opt"><b>D</b>Mount Moriah</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Mount Moriah</strong><br>And Abraham rose up early in the morning, and saddled his ass, and took two of his young men with him, and Isaac his son.<span class="qa-ref">Genesis 22:3</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Mount Moriah</strong><br>And he said, Take now thy son, thine only son Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering upon one of the mountains which I will tell thee of.<span class="qa-ref">Genesis 22:2</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>12.</span>When Abraham raised the knife over Isaac, what did God provide as a substitute sacrifice?</div>
@@ -778,22 +794,22 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>15.</span>How old was Abraham when he died?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>150 years old</button><button type="button" class="qa-opt"><b>B</b>165 years old</button><button type="button" class="qa-opt"><b>C</b>175 years old</button><button type="button" class="qa-opt"><b>D</b>180 years old</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 175 years old</strong><br>Then Abraham gave up the ghost, and died in a good old age, an old man, and full of years.<span class="qa-ref">Genesis 25:8</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 175 years old</strong><br>And these are the days of the years of Abraham’s life which he lived, an hundred threescore and fifteen years. Then Abraham gave up the ghost, and died in a good old age, an old man, and full of years; and was gathered to his people.<span class="qa-ref">Genesis 25:7-8</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>16.</span>Who did Abraham send to find a wife for Isaac from his homeland?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>His oldest servant</button><button type="button" class="qa-opt"><b>B</b>His nephew Lot</button><button type="button" class="qa-opt"><b>C</b>His son Ishmael</button><button type="button" class="qa-opt"><b>D</b>A Canaanite merchant</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) His oldest servant</strong><br>And he said, LORD God of my master Abraham, I pray thee, send me good speed this day.<span class="qa-ref">Genesis 24:12</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) His oldest servant</strong><br>And Abraham said unto his eldest servant of his house, that ruled over all that he had, Put, I pray thee, thy hand under my thigh:<span class="qa-ref">Genesis 24:2</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>17.</span>What did Isaac carry up Mount Moriah, not knowing he was to be the sacrifice?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The wood for the burnt offering</button><button type="button" class="qa-opt"><b>B</b>The altar stones</button><button type="button" class="qa-opt"><b>C</b>The ropes to bind the animal</button><button type="button" class="qa-opt"><b>D</b>The knife and fire</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) The wood for the burnt offering</strong><br>And Abraham said, My son, God will provide himself a lamb for a burnt offering.<span class="qa-ref">Genesis 22:8</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) The wood for the burnt offering</strong><br>And Abraham took the wood of the burnt offering, and laid it upon Isaac his son; and he took the fire in his hand, and a knife; and they went both of them together.<span class="qa-ref">Genesis 22:6</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>18.</span>What fraction of his spoils did Abraham give to Melchizedek, king of Salem?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Half of everything</button><button type="button" class="qa-opt"><b>B</b>A fifth part</button><button type="button" class="qa-opt"><b>C</b>A third part</button><button type="button" class="qa-opt"><b>D</b>A tenth part (a tithe)</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A tenth part (a tithe)</strong><br>And Melchizedek king of Salem brought forth bread and wine: and he was the priest of the most high God.<span class="qa-ref">Genesis 14:18</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A tenth part (a tithe)</strong><br>And blessed be the most high God, which hath delivered thine enemies into thy hand. And he gave him tithes of all.<span class="qa-ref">Genesis 14:20</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>19.</span>In the covenant God made with Abraham in Genesis 15, how many years did God say his descendants would be enslaved in a foreign land?</div>
@@ -803,52 +819,52 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>20.</span>In what New Testament book is Abraham called the father of all who believe?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Romans</button><button type="button" class="qa-opt"><b>B</b>Matthew</button><button type="button" class="qa-opt"><b>C</b>Galatians</button><button type="button" class="qa-opt"><b>D</b>Hebrews</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Romans</strong><br>And the scripture, foreseeing that God would justify the heathen through faith, preached before the gospel unto Abraham.<span class="qa-ref">Galatians 3:8</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Romans</strong><br>And he received the sign of circumcision, a seal of the righteousness of the faith which he had yet being uncircumcised: that he might be the father of all them that believe, though they be not circumcised; that righteousness might be imputed unto them also:<span class="qa-ref">Romans 4:11</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>21.</span>What is Abraham called in James 2:23 and 2 Chronicles 20:7?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The father of the faithful</button><button type="button" class="qa-opt"><b>B</b>The friend of God</button><button type="button" class="qa-opt"><b>C</b>The prophet of God</button><button type="button" class="qa-opt"><b>D</b>The servant of the Most High</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The friend of God</strong><br>By faith Abraham, when he was called to go out into a place which he should after receive for an inheritance, obeyed; and he went out, not knowing whither he went.<span class="qa-ref">Hebrews 11:8</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The friend of God</strong><br>And the scripture was fulfilled which saith, Abraham believed God, and it was imputed unto him for righteousness: and he was called the Friend of God.<span class="qa-ref">James 2:23</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>22.</span>After Lot separated from Abraham, in which city did Abraham eventually dwell?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Hebron by the oaks of Mamre</button><button type="button" class="qa-opt"><b>B</b>Shechem</button><button type="button" class="qa-opt"><b>C</b>Beersheba</button><button type="button" class="qa-opt"><b>D</b>Bethel</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Hebron by the oaks of Mamre</strong><br>And Abraham returned unto his young men, and they rose up and went together to Beersheba.<span class="qa-ref">Genesis 22:19</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Hebron by the oaks of Mamre</strong><br>Then Abram removed his tent, and came and dwelt in the plain of Mamre, which is in Hebron, and built there an altar unto the LORD.<span class="qa-ref">Genesis 13:18</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>23.</span>What did Abram do at Shechem when God appeared to him in Canaan for the first time?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He sacrificed seven bulls</button><button type="button" class="qa-opt"><b>B</b>He planted a tree</button><button type="button" class="qa-opt"><b>C</b>He dug a well</button><button type="button" class="qa-opt"><b>D</b>He built an altar to the LORD</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) He built an altar to the LORD</strong><br>And Abram passed through the land unto the place of Sichem, unto the plain of Moreh.<span class="qa-ref">Genesis 12:6</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) He built an altar to the LORD</strong><br>And the LORD appeared unto Abram, and said, Unto thy seed will I give this land: and there builded he an altar unto the LORD, who appeared unto him.<span class="qa-ref">Genesis 12:7</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>24.</span>When Abram went to Egypt during a famine, what did he tell the Egyptians about Sarai?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>That she was a widow</button><button type="button" class="qa-opt"><b>B</b>That she was his sister</button><button type="button" class="qa-opt"><b>C</b>That she was his daughter</button><button type="button" class="qa-opt"><b>D</b>That she was his servant</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) That she was his sister</strong><br>And there was a famine in the land: and Abram went down into Egypt to sojourn there.<span class="qa-ref">Genesis 12:10</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) That she was his sister</strong><br>Say, I pray thee, thou art my sister: that it may be well with me for thy sake; and my soul shall live because of thee.<span class="qa-ref">Genesis 12:13</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>25.</span>How many trained men did Abraham take to rescue Lot from the four kings?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>38 trained men</button><button type="button" class="qa-opt"><b>B</b>138 trained men</button><button type="button" class="qa-opt"><b>C</b>318 trained men</button><button type="button" class="qa-opt"><b>D</b>518 trained men</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 318 trained men</strong><br>And Abram was very rich in cattle, in silver, and in gold.<span class="qa-ref">Genesis 13:2</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 318 trained men</strong><br>And when Abram heard that his brother was taken captive, he armed his trained servants, born in his own house, three hundred and eighteen, and pursued them unto Dan.<span class="qa-ref">Genesis 14:14</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>26.</span>In what form did God make His covenant with Abraham in Genesis 15?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A pillar of cloud</button><button type="button" class="qa-opt"><b>B</b>A still small voice</button><button type="button" class="qa-opt"><b>C</b>A burning bush</button><button type="button" class="qa-opt"><b>D</b>A smoking furnace and a burning lamp passing between the divided animals</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A smoking furnace and a burning lamp passing between the divided animals</strong><br>And he brought him forth abroad, and said, Look now toward heaven, and tell the stars, if thou be able to number them.<span class="qa-ref">Genesis 15:5</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A smoking furnace and a burning lamp passing between the divided animals</strong><br>And it came to pass, that, when the sun went down, and it was dark, behold a smoking furnace, and a burning lamp that passed between those pieces.<span class="qa-ref">Genesis 15:17</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>27.</span>According to Hebrews 11, what did Abraham believe God could do if he sacrificed Isaac?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Raise him from the dead</button><button type="button" class="qa-opt"><b>B</b>Cancel the covenant and start anew</button><button type="button" class="qa-opt"><b>C</b>Provide another heir through Ishmael</button><button type="button" class="qa-opt"><b>D</b>Give him another son immediately</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Raise him from the dead</strong><br>By faith Abraham, when he was tried, offered up Isaac: and he that had received the promises offered up his only begotten son.<span class="qa-ref">Hebrews 11:17</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Raise him from the dead</strong><br>Accounting that God was able to raise him up, even from the dead; from whence also he received him in a figure.<span class="qa-ref">Hebrews 11:19</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>28.</span>How many sons did Abraham have altogether (including those by Keturah)?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>3 sons</button><button type="button" class="qa-opt"><b>B</b>5 sons</button><button type="button" class="qa-opt"><b>C</b>8 sons</button><button type="button" class="qa-opt"><b>D</b>12 sons</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 8 sons</strong><br>And Abraham took another wife, whose name was Keturah.<span class="qa-ref">Genesis 25:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 8 sons</strong><br>Then again Abraham took a wife, and her name was Keturah. And she bare him Zimran, and Jokshan, and Medan, and Midian, and Ishbak, and Shuah.<span class="qa-ref">Genesis 25:1-2</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>29.</span>In which chapter of Genesis did God first make the covenant of circumcision with Abraham?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Genesis 22</button><button type="button" class="qa-opt"><b>B</b>Genesis 15</button><button type="button" class="qa-opt"><b>C</b>Genesis 12</button><button type="button" class="qa-opt"><b>D</b>Genesis 17</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Genesis 17</strong><br>And he was called the Friend of God.<span class="qa-ref">James 2:23</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Genesis 17</strong><br>This is my covenant, which ye shall keep, between me and you and thy seed after thee; Every man child among you shall be circumcised.<span class="qa-ref">Genesis 17:10</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>30.</span>What promise did God renew with Abraham immediately after the near-sacrifice of Isaac?</div>

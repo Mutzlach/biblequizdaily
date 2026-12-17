@@ -286,6 +286,22 @@
 footer li{margin-bottom:6px!important}
 @media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
 </style>
+<style id="mobile-fix">
+/* phone-width fixes for banners that used fixed desktop widths */
+@media (max-width:640px){
+ div[style*="grid-template-columns: 400px 1fr"]{grid-template-columns:1fr !important}
+ div[style*="grid-template-columns: 400px 1fr"]>div{min-width:0 !important}
+ div[style*="display: flex; gap: 12px; margin-top: 12px;"]{flex-wrap:wrap !important}
+ #esv-strip{flex-direction:column !important;flex-wrap:nowrap !important}
+ #esv-strip>div{width:100% !important;min-width:0 !important;flex:none !important}
+ #esv-strip img#esv-main-img{width:100% !important;height:180px !important;min-height:0 !important;object-fit:cover}
+ #esv-strip>div:last-child{padding:16px 18px !important}
+ #esv-strip>div:last-child{flex-direction:column !important;align-items:stretch !important;gap:12px !important}
+ #esv-strip>div:last-child>div{min-width:0 !important;width:100% !important;flex:none !important}
+ #esv-strip>div:last-child>div:last-child a{display:block !important;text-align:center}
+ div[style*="border-radius:18px"][style*="overflow:hidden"][style*="display:flex"]{flex-wrap:wrap !important}
+}
+</style>
 </head>
 <body>
     <header>
@@ -494,6 +510,18 @@ footer li{margin-bottom:6px!important}
  .xk-fine{display:none!important}
 }
 </style>
+<style id="awin-css">.aw-ring{max-width:760px;margin:0 auto 22px;padding:0 16px;text-align:center}.aw-ring .aw-note{display:inline-block;background:rgba(255,255,255,.96);color:#2d2040;font-size:13px;font-weight:700;line-height:1.3;padding:5px 14px;border-radius:20px;margin:0 0 10px}.aw-ring img{max-width:100%;max-height:260px;width:auto;height:auto}</style>
+<div class="aw-ring" id="aw-ring">
+<p class="aw-note">Sponsored &middot; We may earn a commission if you buy through this link.</p>
+<!-- START ADVERTISER: Elah Ring from awin.com -->
+
+<a rel="sponsored" href="https://www.awin1.com/cread.php?s=5046655&v=131671&q=622401&r=2766858">
+    <img src="https://www.awin1.com/cshow.php?s=5046655&v=131671&q=622401&r=2766858" border="0">
+</a>
+
+<!-- END ADVERTISER: Elah Ring from awin.com -->
+</div>
+
 <div class="container">
         <div class="intro-card">
             <h1>🎄 Christmas Bible Quiz</h1>
@@ -534,17 +562,17 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>3.</span>Who was Zacharias&#x27; son, born before Jesus?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Simon</button><button type="button" class="qa-opt"><b>B</b>James</button><button type="button" class="qa-opt"><b>C</b>John the Baptist</button><button type="button" class="qa-opt"><b>D</b>Joseph</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) John the Baptist</strong><br>And there appeared unto him an angel of the Lord standing on the right side of the altar of incense.<span class="qa-ref">Luke 1:11</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) John the Baptist</strong><br>But the angel said unto him, Fear not, Zacharias: for thy prayer is heard; and thy wife Elisabeth shall bear thee a son, and thou shalt call his name John.<span class="qa-ref">Luke 1:13</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>4.</span>Which angel announced Jesus&#x27; birth to Mary?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Raphael</button><button type="button" class="qa-opt"><b>B</b>Michael</button><button type="button" class="qa-opt"><b>C</b>Uriel</button><button type="button" class="qa-opt"><b>D</b>Gabriel</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Gabriel</strong><br>And the angel said unto her, Fear not, Mary: for thou hast found favour with God.<span class="qa-ref">Luke 1:30</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Gabriel</strong><br>And in the sixth month the angel Gabriel was sent from God unto a city of Galilee, named Nazareth,<span class="qa-ref">Luke 1:26</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>5.</span>What does the name &#x27;Jesus&#x27; mean?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Lord saves</button><button type="button" class="qa-opt"><b>B</b>Mighty God</button><button type="button" class="qa-opt"><b>C</b>Prince of Peace</button><button type="button" class="qa-opt"><b>D</b>God with us</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) The Lord saves</strong><br>And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS.<span class="qa-ref">Luke 1:31</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) The Lord saves</strong><br>And she shall bring forth a son, and thou shalt call his name JESUS: for he shall save his people from their sins.<span class="qa-ref">Matthew 1:21</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>6.</span>How did Mary respond to the angel&#x27;s message?</div>
@@ -554,7 +582,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>7.</span>Who did Mary visit after the angel&#x27;s announcement?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Elisabeth</button><button type="button" class="qa-opt"><b>B</b>Joseph</button><button type="button" class="qa-opt"><b>C</b>Anna</button><button type="button" class="qa-opt"><b>D</b>Her mother</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Elisabeth</strong><br>And Mary arose in those days, and went into the hill country with haste, unto a city of Juda.<span class="qa-ref">Luke 1:39</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Elisabeth</strong><br>And Mary arose in those days, and went into the hill country with haste, into a city of Juda; And entered into the house of Zacharias, and saluted Elisabeth.<span class="qa-ref">Luke 1:39-40</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>8.</span>What happened when Mary greeted Elisabeth?</div>
@@ -569,7 +597,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>10.</span>How did Joseph learn about Mary&#x27;s pregnancy?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>In a dream</button><button type="button" class="qa-opt"><b>B</b>From Elisabeth</button><button type="button" class="qa-opt"><b>C</b>Mary told him</button><button type="button" class="qa-opt"><b>D</b>From a priest</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) In a dream</strong><br>Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife.<span class="qa-ref">Matthew 1:24</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) In a dream</strong><br>But while he thought on these things, behold, the angel of the LORD appeared unto him in a dream, saying, Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost.<span class="qa-ref">Matthew 1:20</span></div>
               </div>
             <a href="christmas-ministry-kit" class="ck-strip" aria-label="Christmas Ministry Kit">
               <img src="christmas-ministry-kit-bundle-cover.jpg" alt="Christmas Ministry Kit Bundle">
@@ -588,7 +616,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>12.</span>Why did Joseph and Mary travel to Bethlehem?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>For the census</button><button type="button" class="qa-opt"><b>B</b>To pay taxes</button><button type="button" class="qa-opt"><b>C</b>To escape Herod</button><button type="button" class="qa-opt"><b>D</b>To visit family</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) For the census</strong><br>And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea.<span class="qa-ref">Luke 2:4</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) For the census</strong><br>And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:) To be taxed with Mary his espoused wife, being great with child.<span class="qa-ref">Luke 2:4-5</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>13.</span>Where was Jesus born?</div>
@@ -613,12 +641,12 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>17.</span>What did the angels say?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Peace on earth</button><button type="button" class="qa-opt"><b>B</b>Hosanna in the highest</button><button type="button" class="qa-opt"><b>C</b>Blessed be the King</button><button type="button" class="qa-opt"><b>D</b>Glory to God in the highest</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Glory to God in the highest</strong><br>And suddenly there was with the angel a multitude of the heavenly host praising God.<span class="qa-ref">Luke 2:13</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Glory to God in the highest</strong><br>Glory to God in the highest, and on earth peace, good will toward men.<span class="qa-ref">Luke 2:14</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>18.</span>What did the shepherds do after hearing the angels?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Praised God</button><button type="button" class="qa-opt"><b>B</b>Told everyone</button><button type="button" class="qa-opt"><b>C</b>Went to find Jesus</button><button type="button" class="qa-opt"><b>D</b>Went home</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Went to find Jesus</strong><br>And they came with haste, and found Mary, and Joseph, and the babe lying in a manger.<span class="qa-ref">Luke 2:16</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Went to find Jesus</strong><br>And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us. And they came with haste, and found Mary, and Joseph, and the babe lying in a manger.<span class="qa-ref">Luke 2:15-16</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>19.</span>When was Jesus circumcised?</div>
@@ -628,7 +656,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>20.</span>What had the Holy Spirit revealed to Simeon?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He would live long</button><button type="button" class="qa-opt"><b>B</b>He would be blessed</button><button type="button" class="qa-opt"><b>C</b>He would see the Messiah</button><button type="button" class="qa-opt"><b>D</b>He would prophesy</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) He would see the Messiah</strong><br>And, behold, there was a man in Jerusalem, whose name was Simeon; and the same man was just and devout.<span class="qa-ref">Luke 2:25</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) He would see the Messiah</strong><br>And it was revealed unto him by the Holy Ghost, that he should not see death, before he had seen the Lord’s Christ.<span class="qa-ref">Luke 2:26</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>21.</span>What did Simeon say when he saw baby Jesus?</div>
@@ -638,7 +666,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>22.</span>How old was Anna the prophetess?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>70 years</button><button type="button" class="qa-opt"><b>B</b>80 years</button><button type="button" class="qa-opt"><b>C</b>84 years</button><button type="button" class="qa-opt"><b>D</b>90 years</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 84 years</strong><br>And there was one Anna, a prophetess, the daughter of Phanuel, of the tribe of Aser.<span class="qa-ref">Luke 2:36</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) 84 years</strong><br>And there was one Anna, a prophetess, the daughter of Phanuel, of the tribe of Aser: she was of a great age, and had lived with an husband seven years from her virginity; And she was a widow of about fourscore and four years, which departed not from the temple, but served God with fastings and prayers night and day.<span class="qa-ref">Luke 2:36-37</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>23.</span>Where did the wise men come from?</div>

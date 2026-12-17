@@ -252,6 +252,22 @@
 footer li{margin-bottom:6px!important}
 @media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
 </style>
+<style id="mobile-fix">
+/* phone-width fixes for banners that used fixed desktop widths */
+@media (max-width:640px){
+ div[style*="grid-template-columns: 400px 1fr"]{grid-template-columns:1fr !important}
+ div[style*="grid-template-columns: 400px 1fr"]>div{min-width:0 !important}
+ div[style*="display: flex; gap: 12px; margin-top: 12px;"]{flex-wrap:wrap !important}
+ #esv-strip{flex-direction:column !important;flex-wrap:nowrap !important}
+ #esv-strip>div{width:100% !important;min-width:0 !important;flex:none !important}
+ #esv-strip img#esv-main-img{width:100% !important;height:180px !important;min-height:0 !important;object-fit:cover}
+ #esv-strip>div:last-child{padding:16px 18px !important}
+ #esv-strip>div:last-child{flex-direction:column !important;align-items:stretch !important;gap:12px !important}
+ #esv-strip>div:last-child>div{min-width:0 !important;width:100% !important;flex:none !important}
+ #esv-strip>div:last-child>div:last-child a{display:block !important;text-align:center}
+ div[style*="border-radius:18px"][style*="overflow:hidden"][style*="display:flex"]{flex-wrap:wrap !important}
+}
+</style>
 </head>
 <body>
         <header>
@@ -539,7 +555,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>9.</span>From where did Jonah pray to the LORD after being swallowed?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>From deep within the fish&#x27;s mouth</button><button type="button" class="qa-opt"><b>B</b>Out of the belly of hell (Sheol)</button><button type="button" class="qa-opt"><b>C</b>From the depths of the open sea</button><button type="button" class="qa-opt"><b>D</b>From the deep waters of the ocean floor</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Out of the belly of hell (Sheol)</strong><br>Then Jonah prayed unto the LORD his God out of the fish&#x27;s belly.<span class="qa-ref">Jonah 2:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) Out of the belly of hell (Sheol)</strong><br>And said, I cried by reason of mine affliction unto the LORD, and he heard me; out of the belly of hell cried I, and thou heardest my voice.<span class="qa-ref">Jonah 2:2</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>10.</span>What did God command the great fish to do at the end of Jonah chapter 2?</div>
@@ -623,7 +639,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>24.</span>What did Jonah ask God to do after Nineveh was spared?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Take away his life, for it is better for him to die than to live</button><button type="button" class="qa-opt"><b>B</b>Destroy Nineveh anyway within forty-one days</button><button type="button" class="qa-opt"><b>C</b>Give him a clear sign of what His will was</button><button type="button" class="qa-opt"><b>D</b>Send him back to preach again in Nineveh</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Take away his life, for it is better for him to die than to live</strong><br>So he called upon the LORD, and said, O LORD, take, I beseech thee, my life from me.<span class="qa-ref">Jonah 4:3</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) Take away his life, for it is better for him to die than to live</strong><br>Therefore now, O LORD, take, I beseech thee, my life from me; for it is better for me to die than to live.<span class="qa-ref">Jonah 4:3</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>25.</span>What did God say to Jonah after the fish vomited him onto dry land?</div>

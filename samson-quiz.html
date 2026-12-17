@@ -436,6 +436,22 @@
 footer li{margin-bottom:6px!important}
 @media(max-width:640px){footer>div>div:first-child{grid-template-columns:1fr 1fr!important;gap:22px!important}footer>div>div:first-child>div:first-child{grid-column:1/-1}}
 </style>
+<style id="mobile-fix">
+/* phone-width fixes for banners that used fixed desktop widths */
+@media (max-width:640px){
+ div[style*="grid-template-columns: 400px 1fr"]{grid-template-columns:1fr !important}
+ div[style*="grid-template-columns: 400px 1fr"]>div{min-width:0 !important}
+ div[style*="display: flex; gap: 12px; margin-top: 12px;"]{flex-wrap:wrap !important}
+ #esv-strip{flex-direction:column !important;flex-wrap:nowrap !important}
+ #esv-strip>div{width:100% !important;min-width:0 !important;flex:none !important}
+ #esv-strip img#esv-main-img{width:100% !important;height:180px !important;min-height:0 !important;object-fit:cover}
+ #esv-strip>div:last-child{padding:16px 18px !important}
+ #esv-strip>div:last-child{flex-direction:column !important;align-items:stretch !important;gap:12px !important}
+ #esv-strip>div:last-child>div{min-width:0 !important;width:100% !important;flex:none !important}
+ #esv-strip>div:last-child>div:last-child a{display:block !important;text-align:center}
+ div[style*="border-radius:18px"][style*="overflow:hidden"][style*="display:flex"]{flex-wrap:wrap !important}
+}
+</style>
 </head>
 <body>
     <header>
@@ -699,7 +715,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>1.</span>From which tribe of Israel was Samson born?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Judah</button><button type="button" class="qa-opt"><b>B</b>Benjamin</button><button type="button" class="qa-opt"><b>C</b>Ephraim</button><button type="button" class="qa-opt"><b>D</b>Dan</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Dan</strong><br>And the angel of the LORD appeared unto the woman, and said unto her, Behold now, thou art barren, and bearest not: but thou shalt conceive, and bear a son.<span class="qa-ref">Judges 13:3</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Dan</strong><br>And there was a certain man of Zorah, of the family of the Danites, whose name was Manoah; and his wife was barren, and bare not.<span class="qa-ref">Judges 13:2</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>2.</span>What special vow was Samson under from birth?</div>
@@ -709,7 +725,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>3.</span>What happened to a young lion that attacked Samson on his way to Timnath?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>It fled when Samson shouted</button><button type="button" class="qa-opt"><b>B</b>The Spirit of the LORD came on Samson and he tore the lion apart</button><button type="button" class="qa-opt"><b>C</b>Samson drove it away with a stone</button><button type="button" class="qa-opt"><b>D</b>His servants killed it</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The Spirit of the LORD came on Samson and he tore the lion apart</strong><br>And the Spirit of the LORD began to move him at times in the camp of Dan between Zorah and Eshtaol.<span class="qa-ref">Judges 13:25</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The Spirit of the LORD came on Samson and he tore the lion apart</strong><br>And the Spirit of the LORD came mightily upon him, and he rent him as he would have rent a kid, and he had nothing in his hand: but he told not his father or his mother what he had done.<span class="qa-ref">Judges 14:6</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>4.</span>With what weapon did Samson kill 1,000 Philistines?</div>
@@ -734,7 +750,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>8.</span>How many times did Delilah ask Samson the secret of his strength before he finally told her?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Three times</button><button type="button" class="qa-opt"><b>B</b>Twice</button><button type="button" class="qa-opt"><b>C</b>Once</button><button type="button" class="qa-opt"><b>D</b>Four times</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Four times</strong><br>And she said, The Philistines be upon thee, Samson. And he awoke out of his sleep, and said, I will go out as at other times before, and shake myself. And he wist not that the LORD was departed from him.<span class="qa-ref">Judges 16:20</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Four times</strong><br>And she said unto him, How canst thou say, I love thee, when thine heart is not with me? thou hast mocked me these three times, and hast not told me wherein thy great strength lieth.<span class="qa-ref">Judges 16:15</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>9.</span>What was the true secret of Samson&#x27;s supernatural strength?</div>
@@ -763,7 +779,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>12.</span>What did the Philistines do with Samson when they had a great feast for their god Dagon?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>They sacrificed him on the altar</button><button type="button" class="qa-opt"><b>B</b>They displayed him in the marketplace</button><button type="button" class="qa-opt"><b>C</b>They released him as an act of mercy</button><button type="button" class="qa-opt"><b>D</b>They brought him out to perform and entertain them</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) They brought him out to perform and entertain them</strong><br>And Samson called unto the LORD, and said, O Lord GOD, remember me, I pray thee, and strengthen me, I pray thee, only this once.<span class="qa-ref">Judges 16:28</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) They brought him out to perform and entertain them</strong><br>And it came to pass, when their hearts were merry, that they said, Call for Samson, that he may make us sport. And they called for Samson out of the prison house; and he made them sport: and they set him between the pillars.<span class="qa-ref">Judges 16:25</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>13.</span>How many Philistines did Samson kill when he pushed down the pillars of Dagon&#x27;s temple?</div>
@@ -783,7 +799,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>16.</span>What did Samson find inside the carcass of the lion he had killed, when he returned to it later?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Birds nesting inside</button><button type="button" class="qa-opt"><b>B</b>Flies and maggots</button><button type="button" class="qa-opt"><b>C</b>It had been eaten by jackals</button><button type="button" class="qa-opt"><b>D</b>A swarm of bees and honey</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A swarm of bees and honey</strong><br>Then went Samson to Gaza, and saw there an harlot, and went in unto her.<span class="qa-ref">Judges 16:1</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) A swarm of bees and honey</strong><br>And after a time he returned to take her, and he turned aside to see the carcase of the lion: and, behold, there was a swarm of bees and honey in the carcase of the lion.<span class="qa-ref">Judges 14:8</span></div>
               </div>
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>17.</span>What riddle did Samson pose at his wedding feast?</div>
@@ -793,17 +809,17 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="0">
                 <div class="qa-q"><span>18.</span>How did Samson destroy the Philistines&#x27; crops in revenge for being denied his wife?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>He sent foxes with torches tied to their tails through the grain</button><button type="button" class="qa-opt"><b>B</b>He diverted the rivers to flood their fields</button><button type="button" class="qa-opt"><b>C</b>He gathered an army to trample the crops</button><button type="button" class="qa-opt"><b>D</b>He burned their fields himself</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) He sent foxes with torches tied to their tails through the grain</strong><br>And Samson said concerning them, Now shall I be more blameless than the Philistines, though I do them a displeasure.<span class="qa-ref">Judges 15:3</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: A) He sent foxes with torches tied to their tails through the grain</strong><br>And Samson went and caught three hundred foxes, and took firebrands, and turned tail to tail, and put a firebrand in the midst between two tails. And when he had set the brands on fire, he let them go into the standing corn of the Philistines, and burnt up both the shocks, and also the standing corn, with the vineyards and olives.<span class="qa-ref">Judges 15:4-5</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>19.</span>How many people were on the roof watching when Samson pushed down the temple?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>About 1,000 people</button><button type="button" class="qa-opt"><b>B</b>About 3,000 people</button><button type="button" class="qa-opt"><b>C</b>About 500 people</button><button type="button" class="qa-opt"><b>D</b>About 5,000 people</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) About 3,000 people</strong><br>And he called for Samson out of the prison house; and he made them sport: and they set him between the pillars.<span class="qa-ref">Judges 16:25</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) About 3,000 people</strong><br>Now the house was full of men and women; and all the lords of the Philistines were there; and there were upon the roof about three thousand men and women, that beheld while Samson made sport.<span class="qa-ref">Judges 16:27</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>20.</span>What was the name of Samson&#x27;s father?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Toah</button><button type="button" class="qa-opt"><b>B</b>Gideon</button><button type="button" class="qa-opt"><b>C</b>Elkanah</button><button type="button" class="qa-opt"><b>D</b>Manoah</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Manoah</strong><br>And the woman bare a son, and called his name Samson: and the child grew, and the LORD blessed him.<span class="qa-ref">Judges 13:24</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) Manoah</strong><br>And there was a certain man of Zorah, of the family of the Danites, whose name was Manoah; and his wife was barren, and bare not.<span class="qa-ref">Judges 13:2</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>21.</span>Where was the Philistine woman from whom Samson first wanted to marry?</div>
@@ -818,7 +834,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>23.</span>After the great victory with the jawbone, what did God miraculously provide for the thirsty Samson?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>A river appeared at his feet</button><button type="button" class="qa-opt"><b>B</b>Rain fell immediately</button><button type="button" class="qa-opt"><b>C</b>An angel brought him water</button><button type="button" class="qa-opt"><b>D</b>God split the hollow place in Lehi and water came out</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) God split the hollow place in Lehi and water came out</strong><br>And he was sore athirst, and called on the LORD, and said, Thou hast given this great deliverance into the hand of thy servant.<span class="qa-ref">Judges 15:18</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: D) God split the hollow place in Lehi and water came out</strong><br>But God clave an hollow place that was in the jaw, and there came water thereout; and when he had drunk, his spirit came again, and he revived: wherefore he called the name thereof Enhakkore, which is in Lehi unto this day.<span class="qa-ref">Judges 15:19</span></div>
               </div>
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>24.</span>In which New Testament book is Samson mentioned as a hero of faith?</div>
@@ -828,12 +844,12 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>25.</span>Which of the following was NOT part of the Nazirite vow Samson was under?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>No wine or strong drink</button><button type="button" class="qa-opt"><b>B</b>No razor to touch his head</button><button type="button" class="qa-opt"><b>C</b>No eating of leavened bread</button><button type="button" class="qa-opt"><b>D</b>No touching a dead body</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) No eating of leavened bread</strong><br>For the child shall be a Nazarite unto God from the womb to the day of his death.<span class="qa-ref">Judges 13:7</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) No eating of leavened bread</strong><br>Now therefore beware, I pray thee, and drink not wine nor strong drink, and eat not any unclean thing: For, lo, thou shalt conceive, and bear a son; and no razor shall come on his head: for the child shall be a Nazarite unto God from the womb: and he shall begin to deliver Israel out of the hand of the Philistines.<span class="qa-ref">Judges 13:4-5</span></div>
               </div>
               <div class="qa-item" data-correct="2">
                 <div class="qa-q"><span>26.</span>What does the name Samson mean in Hebrew?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>Strong like a lion</button><button type="button" class="qa-opt"><b>B</b>Servant of God</button><button type="button" class="qa-opt"><b>C</b>Son of the sun / little sun</button><button type="button" class="qa-opt"><b>D</b>Man of strength</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Son of the sun / little sun</strong><br>And the Spirit of the LORD came mightily upon him, and he rent him as he would have rent a kid, and he had nothing in his hand.<span class="qa-ref">Judges 14:6</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: C) Son of the sun / little sun</strong><br>And the woman bare a son, and called his name Samson: and the child grew, and the LORD blessed him.<span class="qa-ref">Judges 13:24</span></div>
               </div>
               <div class="qa-item" data-correct="3">
                 <div class="qa-q"><span>27.</span>Why did Samson finally give in and tell Delilah the secret of his strength?</div>
@@ -853,7 +869,7 @@ footer li{margin-bottom:6px!important}
               <div class="qa-item" data-correct="1">
                 <div class="qa-q"><span>30.</span>In what valley was the woman Delilah living when Samson fell in love with her?</div>
                 <div class="qa-opts"><button type="button" class="qa-opt"><b>A</b>The Valley of Hinnom</button><button type="button" class="qa-opt"><b>B</b>The Valley of Sorek</button><button type="button" class="qa-opt"><b>C</b>The Valley of Elah</button><button type="button" class="qa-opt"><b>D</b>The Valley of Jezreel</button></div>
-                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The Valley of Sorek</strong><br>And his brethren and all the house of his father came down, and took him, and brought him up, and buried him between Zorah and Eshtaol.<span class="qa-ref">Judges 16:31</span></div>
+                <div class="qa-ans"><span class="qa-verdict ok">✓ Correct!</span><span class="qa-verdict no">✗ Not quite.</span><strong>Answer: B) The Valley of Sorek</strong><br>And it came to pass afterward, that he loved a woman in the valley of Sorek, whose name was Delilah.<span class="qa-ref">Judges 16:4</span></div>
               </div>
             </div>
             <!-- RESULTS (shown after the last answer) -->
